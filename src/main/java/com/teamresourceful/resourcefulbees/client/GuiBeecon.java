@@ -43,7 +43,7 @@ public final class GuiBeecon extends GuiContainer {
         super(menu);
         tile = menu.tile();
         xSize = 180;
-        ySize = 199;
+        ySize = 200;
     }
 
     @Override public void drawScreen(int mouseX, int mouseY, float partialTicks) {
@@ -88,7 +88,7 @@ public final class GuiBeecon extends GuiContainer {
 
     @Override protected void drawGuiContainerForegroundLayer(int mouseX, int mouseY) {
         fontRenderer.drawString(I18n.format("gui.resourcefulbees.ender_beecon"), 110, 6, 0x404040);
-        fontRenderer.drawString(I18n.format("container.inventory"), 36, 107, 0x404040);
+        fontRenderer.drawString(I18n.format("container.inventory"), 10, 104, 0x404040);
         fontRenderer.drawString(Integer.toString(shownRange()), SLIDER_X + 45, SLIDER_Y + 2, 0x683E36);
     }
 

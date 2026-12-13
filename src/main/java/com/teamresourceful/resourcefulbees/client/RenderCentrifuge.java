@@ -15,6 +15,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.client.registry.ClientRegistry;
+import org.lwjgl.opengl.GL11;
 
 public final class RenderCentrifuge<T extends TileEntity> extends TileEntitySpecialRenderer<T> {
     private final boolean crank;
@@ -65,22 +66,25 @@ public final class RenderCentrifuge<T extends TileEntity> extends TileEntitySpec
         }
 
         void render(double x, double y, double z, int step) {
+            int previousTexture = GL11.glGetInteger(GL11.GL_TEXTURE_BINDING_2D);
             GlStateManager.pushMatrix();
+            // Native changes inside this scope leave the Minecraft state cache untouched.
+            GL11.glPushAttrib(GL11.GL_ENABLE_BIT | GL11.GL_CURRENT_BIT | GL11.GL_COLOR_BUFFER_BIT);
             try {
                 GlStateManager.translate(x, y, z);
                 GlStateManager.scale(-1F, -1F, 1F);
                 Minecraft.getMinecraft().getTextureManager().bindTexture(texture);
-                GlStateManager.color(1F, 1F, 1F, 1F);
-                GlStateManager.disableCull();
+                GL11.glColor4f(1F, 1F, 1F, 1F);
+                GL11.glDisable(GL11.GL_CULL_FACE);
                 if (translucent) {
-                    GlStateManager.enableBlend();
-                    GlStateManager.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
+                    GL11.glEnable(GL11.GL_BLEND);
+                    GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
                 }
                 if (itemMesh != null) itemMesh.render();
                 else worldModel.render(step);
             } finally {
-                if (translucent) GlStateManager.disableBlend();
-                GlStateManager.enableCull();
+                GL11.glPopAttrib();
+                GlStateManager.bindTexture(previousTexture);
                 GlStateManager.popMatrix();
             }
         }

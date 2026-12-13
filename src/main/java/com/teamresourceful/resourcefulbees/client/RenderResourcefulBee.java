@@ -220,7 +220,7 @@ public final class RenderResourcefulBee extends RenderLiving<EntityResourcefulBe
             bindTexture(mask);
             int rgb = layer.color().rgb();
             if (layer.effect() == BeeDefinition.Layer.Effect.GLOW) {
-                renderGlow(bee, limb, amount, age, yaw, pitch, scale, rgb);
+                renderGlow(scale, rgb);
             } else {
                 renderColored(bee, limb, amount, age, yaw, pitch, scale, rgb);
             }
@@ -253,8 +253,7 @@ public final class RenderResourcefulBee extends RenderLiving<EntityResourcefulBe
             }
         }
 
-        private void renderGlow(EntityResourcefulBee bee, float limb, float amount, float age, float yaw, float pitch,
-                                float scale, int rgb) {
+        private void renderGlow(float scale, int rgb) {
             // GeckoLib's pinned EMISSIVE entity shader does not sample the lightmap (even with pulse
             // data), apply the damage overlay, or shade by face direction. Keep that scope on the mask.
             // Do not touch GlStateManager's caches: ModelRenderer's draw only changes the model matrix.
@@ -276,7 +275,8 @@ public final class RenderResourcefulBee extends RenderLiving<EntityResourcefulBe
                 OpenGlHelper.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA,
                         GL11.GL_ONE, GL11.GL_ONE_MINUS_SRC_ALPHA);
                 GL11.glColor4f((rgb >> 16 & 255) / 255F, (rgb >> 8 & 255) / 255F, (rgb & 255) / 255F, 1F);
-                getMainModel().render(bee, limb, amount, age, yaw, pitch, scale);
+                // Keep the emissive mask on the exact vertices used by the base pass.
+                model.renderPosed(scale);
             } finally {
                 GL11.glPopAttrib();
             }

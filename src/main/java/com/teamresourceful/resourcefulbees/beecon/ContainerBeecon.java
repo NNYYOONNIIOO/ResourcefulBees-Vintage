@@ -13,9 +13,9 @@ public final class ContainerBeecon extends Container {
     public ContainerBeecon(InventoryPlayer inventory, TileBeecon tile) {
         this.tile = tile;
         for (int row = 0; row < 3; row++) for (int col = 0; col < 9; col++) {
-            addSlotToContainer(new Slot(inventory, col + row * 9 + 9, 36 + col * 18, 118 + row * 18));
+            addSlotToContainer(new Slot(inventory, col + row * 9 + 9, 10 + col * 18, 116 + row * 18));
         }
-        for (int col = 0; col < 9; col++) addSlotToContainer(new Slot(inventory, col, 36 + col * 18, 176));
+        for (int col = 0; col < 9; col++) addSlotToContainer(new Slot(inventory, col, 10 + col * 18, 174));
     }
 
     public TileBeecon tile() { return tile; }
