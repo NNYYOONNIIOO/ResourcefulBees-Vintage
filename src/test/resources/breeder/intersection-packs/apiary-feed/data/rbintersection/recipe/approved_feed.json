@@ -1,0 +1,20 @@
+{
+  "type": "resourcefulbees:breeder",
+  "time": 100,
+  "parent1": {
+    "parent": "minecraft:coal",
+    "feedAmount": 2,
+    "feedItems": {
+      "neoforge:ingredient_type": "neoforge:intersection",
+      "children": [
+        "#rbintersection:breeder_flowers",
+        "#rbintersection:apiary_stock",
+        ["minecraft:poppy", "minecraft:blue_orchid", "minecraft:dandelion"]
+      ]
+    },
+    "returnItem": {"id": "minecraft:glass_bottle"}
+  },
+  "parent2": {"parent": "minecraft:clay_ball", "feedItems": "minecraft:flint"},
+  "optional": "minecraft:prismarine_shard",
+  "outputs": [{"child": {"id": "minecraft:emerald"}, "weight": 1.0, "chance": 1.0}]
+}

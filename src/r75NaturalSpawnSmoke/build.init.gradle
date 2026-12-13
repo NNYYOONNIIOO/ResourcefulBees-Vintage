@@ -1,0 +1,40 @@
+import org.gradle.api.tasks.bundling.Jar
+import org.gradle.api.tasks.compile.JavaCompile
+
+gradle.projectsEvaluated {
+    def project = gradle.rootProject
+    def work = project.findProperty('portWorkDir')
+    def expected = new File(project.projectDir.parentFile.parentFile, 'work/forge-validation/port-build').canonicalFile
+    if (work == null || project.file(work).canonicalFile != expected) {
+        throw new GradleException('Use the established work/forge-validation/port-build directory')
+    }
+    def output = new File(project.buildDir, 'r75-natural-spawn-probe')
+    def probe = project.fileTree('src/r75NaturalSpawnSmoke/probe')
+    def compile = project.tasks.create('compileR75NaturalSpawnProbe', JavaCompile) {
+        dependsOn project.tasks.classes, project.tasks.verifyFfdMapping
+        source probe.matching { include '**/*.java' }
+        classpath = project.sourceSets.main.output + project.configurations.compileClasspath
+        destinationDir = new File(output, 'classes')
+        sourceCompatibility = targetCompatibility = '1.8'
+        options.encoding = 'UTF-8'
+        options.compilerArgs += ['-proc:none']
+    }
+    def jar = project.tasks.create('r75NaturalSpawnProbeJar', Jar) {
+        dependsOn compile
+        from compile.destinationDir
+        from probe.matching { include 'mcmod.info' }
+        archiveName = 'rb-r75-natural-spawn-mcp.jar'
+        destinationDir = output
+        preserveFileTimestamps = false
+        reproducibleFileOrder = true
+    }
+    def mappingsTask = project.tasks.getByName('createMcpToSrg')
+    project.tasks.create('r75NaturalSpawnSrgProbeJar', project.buildscript.classLoader.loadClass('net.minecraftforge.gradle.userdev.tasks.RenameJar')) {
+        dependsOn jar, mappingsTask
+        input jar.archivePath
+        mappings mappingsTask.outputs.files.singleFile
+        setOutput(new File(output, 'srg/rb-r75-natural-spawn.jar'))
+        setClasspath(compile.classpath)
+        setArgs(['--in-jar', '{input}', '--out-jar', '{output}', '--srg-in', '{mappings}', '--live'])
+    }
+}

@@ -1,0 +1,37 @@
+{
+  "identifier": "resourcefulbees:template",
+  "hiveCombs": {
+    "resourcefulbees:t3": {
+      "id": "minecraft:honeycomb"
+    },
+    "resourcefulbees:t4": {
+      "id": "minecraft:honeycomb"
+    },
+    "resourcefulbees:t2": {
+      "id": "minecraft:honeycomb"
+    },
+    "resourcefulbees:t1": {
+      "id": "minecraft:honeycomb"
+    }
+  },
+  "apiaryCombs": {
+    "resourcefulbees:t1": {
+      "id": "minecraft:honeycomb_block"
+    },
+    "resourcefulbees:t4": {
+      "id": "minecraft:honeycomb_block"
+    },
+    "resourcefulbees:t3": {
+      "id": "minecraft:honeycomb_block"
+    },
+    "resourcefulbees:t2": {
+      "id": "minecraft:honeycomb_block"
+    }
+  },
+  "defaultComb": {
+    "id": "minecraft:honeycomb"
+  },
+  "defaultCombBlock": {
+    "id": "minecraft:honeycomb_block"
+  }
+}

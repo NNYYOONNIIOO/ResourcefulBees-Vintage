@@ -1,0 +1,50 @@
+{
+  "displayItem": "minecraft:wither_rose",
+  "potionDamageEffects": [
+    {
+      "effect": "minecraft:blindness",
+      "strength": 3
+    }
+  ],
+  "damageImmunities": [
+    "wither",
+    "inFire"
+  ],
+  "potionImmunities": [
+    "minecraft:weakness",
+    "minecraft:oozing"
+  ],
+  "damageTypes": [
+    {
+      "damageType": "explosive",
+      "amplifier": 3
+    },
+    {
+      "damageType": "setOnFire",
+      "amplifier": 4
+    }
+  ],
+  "specialAbilities": [
+    "resourcefulbees:teleport"
+  ],
+  "particleType": [
+    "minecraft:smoke",
+    "minecraft:soul_fire_flame"
+  ],
+  "auras": [
+    {
+      "aura": "EXPERIENCE",
+      "damageEffect": {
+        "source": "minecraft:in_fire",
+        "hasEntity": false,
+        "strength": 0
+      },
+      "potionEffect": {
+        "effect": "minecraft:health_boost",
+        "strength": 2
+      },
+      "modifier": 3,
+      "calmingDisabled": true
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+// 1.12 Forge's entity tracking and EntityList's persisted ID both key on the
+// Java class. Modern Resourceful Bees uses a different EntityType per species.
+// Generate one thin class per default rather than collapsing all save IDs.
+def definitions = fileTree('upstream/26.3/main/data/resourcefulbees/defaults/default_bees') { include '**/*.json' }
+// Keep the original groups and filename case.
+def extraDefinitions = [
+        dev: fileTree('upstream/26.3/main/data/resourcefulbees/dev') {
+            include 'dev_bees/Kitten.json', 'dev_bees/Oreo.json', 'dev_bees/Yeti.json',
+                    'dev_traits/kitten.json', 'dev_traits/oreo.json', 'dev_honeycombs/oreo.json',
+                    'dev_honeycombs/catnip.json', 'dev_honey/catnip.json',
+                    'dev_bees/Starry.json', 'dev_traits/starry.json', 'dev_honeycombs/starry.json', 'dev_honey/starry.json'
+        },
+        supporter: fileTree('upstream/26.3/main/data/resourcefulbees/supporter') {
+            include 'bees/abbee.json', 'traits/clingy.json', 'honeycombs/abbee.json'
+        }
+]
+def extraResourceDir = 'resourcefulbees-port/defaults'
+def beeId = { File source -> source.name[0..-6].toLowerCase(Locale.ROOT).replace(' ', '_') + '_bee' }
+def idFile = file('gradle/legacy-bee-ids.txt')
+def generatedJava = new File(buildDir, 'generated/sources/legacy-bees')
+def generatedAssets = new File(buildDir, 'generated/legacy-bees')
+def typePackage = 'com.teamresourceful.resourcefulbees.entity'
+def typeDir = typePackage.replace('.', '/')
+def eggTemplate = file('upstream/26.3/main/assets/resourcefulbees/models/item/bee_spawn_egg.json')
+
+task generateLegacyBeeTypes {
+    inputs.file(idFile)
+    inputs.file(eggTemplate)
+    inputs.files(definitions, extraDefinitions.values()).withPathSensitivity(PathSensitivity.RELATIVE)
+    outputs.dirs(generatedJava, generatedAssets)
+    doLast {
+        def ids = idFile.readLines('UTF-8').collect { it.trim() }.findAll { it && !it.startsWith('#') }
+        def known = definitions.files.collect(beeId)
+        def groupById = [:]
+        extraDefinitions.each { group, tree ->
+            def paths = []
+            tree.visit { entry ->
+                if (entry.directory) return
+                paths.add(entry.relativePath.pathString)
+                if (entry.file.parentFile.name in ['dev_bees', 'bees']) {
+                    def id = beeId(entry.file)
+                    known.add(id)
+                    groupById[id] = group
+                }
+            }
+            File index = new File(generatedAssets, "${extraResourceDir}/${group}/defaults.index")
+            index.parentFile.mkdirs()
+            index.setText(paths.sort().join('\n') + '\n', 'UTF-8')
+        }
+        if (ids.size() != known.size() || ids.toSet() != known.toSet() || ids.first() != 'coal_bee') {
+            throw new GradleException('Stable bee IDs do not match the bundled species catalog')
+        }
+        def types = new File(generatedJava, typeDir)
+        def eggs = new File(generatedAssets, 'assets/resourcefulbees/models/item')
+        types.mkdirs()
+        eggs.mkdirs()
+        def entries = []
+        ids.eachWithIndex { path, index ->
+            if (!(path ==~ /[a-z]+(?:_[a-z]+)*_bee/)) throw new GradleException("Invalid bee ID: ${path}")
+            def name = 'Entity' + path.split('_').collect { it.capitalize() }.join('')
+            new File(types, name + '.java').setText("""// Generated from legacy-bee-ids.txt. Do not edit.
+package ${typePackage};
+
+import com.teamresourceful.resourcefulbees.registry.BeeContent;
+import net.minecraft.world.World;
+
+public final class ${name} extends EntityResourcefulBee {
+    public ${name}(World world) { super(world, BeeContent.definition("${path}")); }
+}
+""", 'UTF-8')
+            def gate = groupById.containsKey(path) ? "if (${groupById[path]}) " : ''
+            entries.add("        ${gate}receiver.register(\"${path}\", ${index}, ${name}.class);")
+            java.nio.file.Files.copy(eggTemplate.toPath(), new File(eggs, path + '_spawn_egg.json').toPath(),
+                    java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+        }
+        new File(types, 'BundledBeeTypes.java').setText("""// Generated from legacy-bee-ids.txt. Do not edit.
+package ${typePackage};
+
+public final class BundledBeeTypes {
+    private BundledBeeTypes() {}
+
+    /** The original defaults, without any optional bundle. */
+    public static void register(Receiver receiver) {
+        register(false, false, receiver);
+    }
+
+    public static void register(boolean dev, boolean supporter, Receiver receiver) {
+${entries.join('\n')}
+    }
+
+    @FunctionalInterface
+    public interface Receiver {
+        void register(String path, int discriminator, Class<? extends EntityResourcefulBee> type);
+    }
+}
+""", 'UTF-8')
+    }
+}
+
+sourceSets.main.java.srcDir(generatedJava)
+compileJava.dependsOn generateLegacyBeeTypes
+processResources {
+    dependsOn generateLegacyBeeTypes
+    from(eggTemplate) { into 'assets/resourcefulbees/models/item' }
+    from(generatedAssets)
+    from('upstream/26.3/main') { include 'assets/resourcefulbees/models/item/oreo_cookie.json' }
+    from('upstream/26.3/generated') { include 'assets/resourcefulbees/models/item/strawbeerry_milkshake.json' }
+    extraDefinitions.each { group, tree ->
+        from(tree) { into "${extraResourceDir}/${group}" }
+    }
+}

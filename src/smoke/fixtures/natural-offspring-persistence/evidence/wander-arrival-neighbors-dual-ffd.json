@@ -1,0 +1,676 @@
+{
+  "schema": 1,
+  "scope": "Real 26.3 donor and Forge navigator requests in private worlds on the same stone arenas. Records paths, installation, caching and explicit recomputation, not movement or goal scheduling. The reference records its canReach bit; legacy Path has no such bit.",
+  "reference_26_3": {
+    "version": "2.0.1-alpha.1",
+    "bundle_sha256": "d052f14d7a173734fba553711e5b570162e2f2a313267ee31a21b975a679be64",
+    "inner_sha256": "a362163eec5d1612d520772bc16e5b39c09e3b234fdc045f56bf544284ee8ae6",
+    "compiled_donor_sha256": {
+      "BeePathNavigation.java": "91a42518e2d90004dd55f6f636e2e074ae41381a19a87f7015c4b98ff9663681",
+      "BeeNodeEvaluator.java": "2485a2f4e50efc4dbf7a4db99be51a9c1df7a9b1206996689c4347e736534896"
+    },
+    "probe_sha256": {
+      "WanderArrivalReference.java": "7bf81970dc530aa859c1c384663f5e897d4d96507c34e9cd89de38fbe94ed065",
+      "FlightNavigationReference.java": "c7c81b88f72dc537d1700ff05f7fab3bae81494c566aedd887a392372baa32e9",
+      "LevelUtils.java": "e90ee768a3477bb0e74d9c2c10e0cf8b4590995f592af9b139402a1e6e57d8b9",
+      "FlightTravelReference.java": "2cde7a73f3c5b635e968c4d16112f625ef7459d5095b62445dedee112bf0ac1e",
+      "WanderArrival.java": "a9f7d90a167e4d48753da2fa16ee202328762de4a8d1c7ed8aa03e43bf2ca314"
+    },
+    "log_sha256": "e5a1a1b6d435485bc73c2b5933866ffb544fc76878c77ceb560f5e9b38470d62",
+    "fluid_adapter": "Built-in vanilla water/lava only; no modded-block or NeoForge fluid-hook coverage"
+  },
+  "reference": {
+    "start-adjacent": {
+      "scenario": "start-adjacent",
+      "reach": 1,
+      "nodes": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "installed": true,
+      "referenceReached": true
+    },
+    "open-and-recompute": {
+      "scenario": "open-and-recompute",
+      "reach": 1,
+      "nodes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          0
+        ]
+      ],
+      "installed": true,
+      "sameTargetCache": true,
+      "differentReachCache": true,
+      "deferred": true,
+      "recomputed": [
+        [
+          5,
+          0,
+          0
+        ]
+      ],
+      "referenceReached": true
+    },
+    "supported-open": {
+      "scenario": "supported-open",
+      "reach": 1,
+      "nodes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          3,
+          1,
+          0
+        ],
+        [
+          4,
+          1,
+          0
+        ],
+        [
+          5,
+          1,
+          0
+        ],
+        [
+          6,
+          0,
+          0
+        ]
+      ],
+      "installed": true,
+      "referenceReached": true
+    },
+    "blocked-goal": {
+      "scenario": "blocked-goal",
+      "reach": 1,
+      "nodes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          3,
+          0,
+          0
+        ]
+      ],
+      "installed": true,
+      "referenceReached": true
+    },
+    "diagonal": {
+      "scenario": "diagonal",
+      "reach": 1,
+      "nodes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "installed": true,
+      "referenceReached": true
+    },
+    "stranded": {
+      "scenario": "stranded",
+      "reach": 1,
+      "nodes": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "installed": true,
+      "referenceReached": false
+    },
+    "exact-control": {
+      "scenario": "exact-control",
+      "reach": 0,
+      "nodes": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          0
+        ]
+      ],
+      "installed": true,
+      "referenceReached": true
+    }
+  },
+  "forge": [
+    {
+      "ffd": "1.7.0",
+      "ffd_curse_file": 9963505,
+      "phase": "default",
+      "artifacts": {
+        "port": "4b880e191e054cc04464fb8965cd355d5d7b6f72534df0b9aaba16ee67190be3",
+        "probe": "3a0f87ad65e34f8bdce37f54b32dc53b59ded5165653e9b6e9ca1262fad691da",
+        "ffd": "53ee00500a91a529c0fcab499cc04d0b1dc1c1f99b0ee6ab23467644577e6f59"
+      },
+      "receipt_sha256": "aca317723321ba5083007af7c28635a2fac8a2a60a28bc78d5a6e92c2099fe05",
+      "cases": {
+        "start-adjacent": {
+          "scenario": "start-adjacent",
+          "reach": 1,
+          "nodes": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "installed": true
+        },
+        "open-and-recompute": {
+          "scenario": "open-and-recompute",
+          "reach": 1,
+          "nodes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              4,
+              0,
+              0
+            ],
+            [
+              5,
+              0,
+              0
+            ]
+          ],
+          "installed": true,
+          "sameTargetCache": true,
+          "differentReachCache": true,
+          "deferred": true,
+          "recomputed": [
+            [
+              5,
+              0,
+              0
+            ]
+          ]
+        },
+        "supported-open": {
+          "scenario": "supported-open",
+          "reach": 1,
+          "nodes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              3,
+              1,
+              0
+            ],
+            [
+              4,
+              1,
+              0
+            ],
+            [
+              5,
+              1,
+              0
+            ],
+            [
+              6,
+              0,
+              0
+            ]
+          ],
+          "installed": true
+        },
+        "blocked-goal": {
+          "scenario": "blocked-goal",
+          "reach": 1,
+          "nodes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              3,
+              0,
+              0
+            ]
+          ],
+          "installed": true
+        },
+        "diagonal": {
+          "scenario": "diagonal",
+          "reach": 1,
+          "nodes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "installed": true
+        },
+        "stranded": {
+          "scenario": "stranded",
+          "reach": 1,
+          "nodes": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "installed": true
+        },
+        "exact-control": {
+          "scenario": "exact-control",
+          "reach": 0,
+          "nodes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              4,
+              0,
+              0
+            ],
+            [
+              5,
+              0,
+              0
+            ],
+            [
+              6,
+              0,
+              0
+            ]
+          ],
+          "installed": true
+        }
+      },
+      "differences": {
+        "start-adjacent": [],
+        "open-and-recompute": [],
+        "supported-open": [],
+        "blocked-goal": [],
+        "diagonal": [],
+        "stranded": [],
+        "exact-control": []
+      }
+    },
+    {
+      "ffd": "1.7.1",
+      "ffd_curse_file": 9983436,
+      "phase": "default",
+      "artifacts": {
+        "port": "4b880e191e054cc04464fb8965cd355d5d7b6f72534df0b9aaba16ee67190be3",
+        "probe": "3a0f87ad65e34f8bdce37f54b32dc53b59ded5165653e9b6e9ca1262fad691da",
+        "ffd": "6bf5dce03cca58b9e0a448df329a9401f6b4215b639010e700634f2099e31b76"
+      },
+      "receipt_sha256": "8e009e24750c3a72cebf98ec0c444c5960c49dfbfbc619e7791041ae6bc21d18",
+      "cases": {
+        "start-adjacent": {
+          "scenario": "start-adjacent",
+          "reach": 1,
+          "nodes": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "installed": true
+        },
+        "open-and-recompute": {
+          "scenario": "open-and-recompute",
+          "reach": 1,
+          "nodes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              4,
+              0,
+              0
+            ],
+            [
+              5,
+              0,
+              0
+            ]
+          ],
+          "installed": true,
+          "sameTargetCache": true,
+          "differentReachCache": true,
+          "deferred": true,
+          "recomputed": [
+            [
+              5,
+              0,
+              0
+            ]
+          ]
+        },
+        "supported-open": {
+          "scenario": "supported-open",
+          "reach": 1,
+          "nodes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              3,
+              1,
+              0
+            ],
+            [
+              4,
+              1,
+              0
+            ],
+            [
+              5,
+              1,
+              0
+            ],
+            [
+              6,
+              0,
+              0
+            ]
+          ],
+          "installed": true
+        },
+        "blocked-goal": {
+          "scenario": "blocked-goal",
+          "reach": 1,
+          "nodes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              3,
+              0,
+              0
+            ]
+          ],
+          "installed": true
+        },
+        "diagonal": {
+          "scenario": "diagonal",
+          "reach": 1,
+          "nodes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "installed": true
+        },
+        "stranded": {
+          "scenario": "stranded",
+          "reach": 1,
+          "nodes": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "installed": true
+        },
+        "exact-control": {
+          "scenario": "exact-control",
+          "reach": 0,
+          "nodes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              4,
+              0,
+              0
+            ],
+            [
+              5,
+              0,
+              0
+            ],
+            [
+              6,
+              0,
+              0
+            ]
+          ],
+          "installed": true
+        }
+      },
+      "differences": {
+        "start-adjacent": [],
+        "open-and-recompute": [],
+        "supported-open": [],
+        "blocked-goal": [],
+        "diagonal": [],
+        "stranded": [],
+        "exact-control": []
+      }
+    }
+  ],
+  "reused_reference_sha256": "7123681ef03961c025bc0a603e20cdd1a7dafb49b8a86b8c6410c7a66a9d3cb9",
+  "passed": true
+}

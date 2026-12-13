@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "farmers_future_delight:stripped_oak_log"
+    },
+    {
+      "item": "resourcefulbees:wax"
+    }
+  ],
+  "result": {
+    "item": "resourcefulbees:stripped_waxed_log"
+  }
+}

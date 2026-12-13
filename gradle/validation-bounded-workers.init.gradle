@@ -1,0 +1,17 @@
+import org.gradle.api.tasks.testing.Test
+
+gradle.projectsEvaluated {
+    String requested = gradle.rootProject.findProperty('validationTestForks') ?: '1'
+    if (!(requested in ['1', '2', '3'])) {
+        throw new GradleException('validationTestForks must be 1, 2, or 3')
+    }
+    int forks = Math.min(requested.toInteger(), gradle.startParameter.maxWorkerCount)
+    gradle.rootProject.tasks.withType(Test).all {
+        minHeapSize = '128m'
+        maxHeapSize = '1536m'
+        maxParallelForks = forks
+        forkEvery = 24L
+        jvmArgs '-XX:+UseSerialGC', '-XX:-UsePerfData'
+        doFirst { println "JUnit: up to ${forks} worker(s) capped at 1.5 GiB each, recycle every 24 classes" }
+    }
+}

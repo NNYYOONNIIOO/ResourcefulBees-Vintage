@@ -1,0 +1,6 @@
+{
+  "ingredients": {
+    "bee_jar": "com.teamresourceful.resourcefulbees.breeder.BeeJarIngredient$Factory",
+    "item_tag": "com.teamresourceful.resourcefulbees.data.CraftingItemTagIngredient$Factory"
+  }
+}

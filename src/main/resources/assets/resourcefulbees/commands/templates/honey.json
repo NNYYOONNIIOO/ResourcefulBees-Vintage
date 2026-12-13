@@ -1,0 +1,56 @@
+{
+  "resourcefulbees:bottle/v1": {
+    "color": "blue",
+    "food": {
+      "hunger": 2,
+      "saturation": 4.0,
+      "effects": [
+        {
+          "effect": "minecraft:wither",
+          "duration": 25,
+          "strength": 2,
+          "chance": 0.75
+        },
+        {
+          "effect": "minecraft:invisibility",
+          "duration": 50,
+          "strength": 1
+        }
+      ]
+    },
+    "rarity": "EPIC",
+    "tradeData": {
+      "amount": 1,
+      "secondaryItemCost": 1,
+      "reputationDiscount": 0.0,
+      "maxTrades": 1,
+      "xp": 1
+    }
+  },
+  "resourcefulbees:block/v1": {
+    "color": "blue",
+    "jumpFactor": 2.0,
+    "speedFactor": 8.0,
+    "tradeData": {
+      "amount": 1,
+      "secondaryItemCost": 1,
+      "reputationDiscount": 0.0,
+      "maxTrades": 1,
+      "xp": 1
+    }
+  },
+  "resourcefulbees:fluid/v1": {
+    "attributes": {
+      "lightLevel": 1,
+      "fillSound": "minecraft:item.bucket.fill",
+      "emptySound": "minecraft:item.bucket.empty"
+    },
+    "tradeData": {
+      "amount": 1,
+      "secondaryItemCost": 1,
+      "reputationDiscount": 0.0,
+      "maxTrades": 1,
+      "xp": 1
+    }
+  }
+}

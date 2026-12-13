@@ -1,0 +1,7 @@
+{
+  "values": [
+    {"id":"rbfeed_smoke:unregistered_item","required":false},
+    "minecraft:blue_orchid",
+    {"id":"#rbfeed_smoke:missing_tag","required":false}
+  ]
+}

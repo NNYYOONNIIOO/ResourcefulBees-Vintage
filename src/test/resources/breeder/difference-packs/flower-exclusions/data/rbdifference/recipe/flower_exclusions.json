@@ -1,0 +1,20 @@
+{
+  "type": "resourcefulbees:breeder",
+  "time": 100,
+  "parent1": {
+    "parent": "minecraft:coal",
+    "feedAmount": 2,
+    "feedItems": {
+      "neoforge:ingredient_type": "neoforge:difference",
+      "base": "#rbdifference:feeds",
+      "subtracted": "#rbdifference:excluded_feeds"
+    },
+    "returnItem": {"id": "minecraft:glass_bottle"}
+  },
+  "parent2": {
+    "parent": "minecraft:clay_ball",
+    "feedItems": "minecraft:flint"
+  },
+  "optional": "minecraft:prismarine_shard",
+  "outputs": [{"child": {"id": "minecraft:diamond"}, "weight": 10.0, "chance": 1.0}]
+}

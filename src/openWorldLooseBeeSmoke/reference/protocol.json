@@ -1,0 +1,31 @@
+{
+  "schema": "rb-open-world-loose-bee-protocol/v1",
+  "layer": "overworld/plains",
+  "world_seed": 1313166164,
+  "fresh_normal_save": true,
+  "settings": {
+    "difficulty": "normal", "mode": "survival", "structures": true, "bonus_chest": false,
+    "commands": false, "hardcore": false, "lan": false,
+    "natural_nests": true, "natural_nest_occupant_cap": 2,
+    "optional_dev_bees": true, "optional_supporter_bees": true,
+    "mob_spawning": true, "daylight_cycle": true, "weather_cycle": true,
+    "one_human_player": true, "view_distance": 10, "reference_simulation_distance": 10,
+    "forge_modern_villages": true
+  },
+  "blind_anchor": {
+    "candidate_extent_xz": 256, "candidate_spacing": 64,
+    "candidate_order": ["radius_squared", "z", "x"],
+    "cell_grid_offsets": [-112, -80, -48, -16, 16, 48, 80, 112],
+    "cell_order": ["z", "x"], "cells_in_radius": 52, "plains_at_least": 39,
+    "chooser": "first_dry_clear_plains_center_with_coverage; do_not_replace_after_login"
+  },
+  "window": {
+    "horizontal_block_radius": 128, "arm_clock_period": 24000, "clear_morning_ticks": [0, 1000],
+    "warmup_world_ticks": 1200, "observed_world_ticks": 6000,
+    "zero_control": "confirmed_same_window_native_bat", "periodic_censuses": false
+  },
+  "wall_budget_seconds": {
+    "process_start_to_world_entry": 300, "world_entry_to_anchor": 600,
+    "anchor_to_window_start": 1500, "window_start_to_complete": 600, "normal_shutdown": 120
+  }
+}

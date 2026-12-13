@@ -1,0 +1,296 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "checkout_base": "04bf9af2e3a3ad1fcdf8b6f3d3027dad16178354",
+  "build": {
+    "result": "BUILD SUCCESSFUL",
+    "tasks": [
+      "verifyFfdMapping",
+      "naturalOffspringPersistenceSrgProbeJar"
+    ],
+    "log_sha256": "17999b76c03b5362926439ac3f3016a82b9fc5a76c4c8b48ea392282ad85d480"
+  },
+  "runner_guard_checks": [
+    "existing scratch refused, receipt unchanged",
+    "in-checkout scratch refused before writing",
+    "wrong release bytes refused before staging"
+  ],
+  "stages_in_order": [
+    "birth_end",
+    "explicit_save",
+    "final_anvil",
+    "deserialized_join",
+    "first_live",
+    "after_32_world_ticks"
+  ],
+  "runs": [
+    {
+      "scratch_run": "acceptance-live-02",
+      "passed": true,
+      "receipt_sha256": "cff72ed33a618882e3c8ab5c08e07a86a99e013ce1cd351b5b8c7ebfa716e2e6",
+      "phases": {
+        "write": {
+          "pid": 35828,
+          "jvm_exit": 0,
+          "private_desktop": "WinSta0\\RBJeiSmoke-8e42d8c01c864c8d91e1815b124bd7da",
+          "fixture_spawns": 2,
+          "baby_events": 1,
+          "explicit_save_events": 1
+        },
+        "reopen": {
+          "pid": 31320,
+          "jvm_exit": 0,
+          "private_desktop": "WinSta0\\RBJeiSmoke-f703f28b032b4e5dbe1bdfa861f6c87d",
+          "fixture_spawns": 0,
+          "baby_events": 0,
+          "explicit_save_events": 0
+        }
+      },
+      "initial_distance_sq": 25.0225,
+      "birth_event": {
+        "worldTick": 74,
+        "distanceSq": 0.8648316971060395,
+        "parentAUuid": "28c17341-d622-499b-b7ff-c1dc8b0a7e18",
+        "parentBUuid": "b47dcdba-31fa-4a8f-b054-3cb605e4d7af",
+        "childUuid": "4924e326-fdcc-4388-8198-ca11a42dd3b7",
+        "childSpecies": "resourcefulbees:wither_bee",
+        "playerUuid": "a8fb2f3d-07bf-3248-82a1-a47e36c3a899"
+      },
+      "feed_amounts": {
+        "resourcefulbees:coal_bee": 4,
+        "resourcefulbees:skeleton_bee": 8
+      },
+      "ticks_to_birth": 59,
+      "world_ticks_by_stage": [
+        74,
+        98,
+        102,
+        {
+          "resourcefulbees:coal_bee": 102,
+          "resourcefulbees:skeleton_bee": 102,
+          "resourcefulbees:wither_bee": 102
+        },
+        127,
+        159
+      ],
+      "brood_state": {
+        "resourcefulbees:coal_bee": {
+          "uuid": "28c17341-d622-499b-b7ff-c1dc8b0a7e18",
+          "persistent": false,
+          "inLove": 0,
+          "feedCount": 0,
+          "loveCause": "a8fb2f3d-07bf-3248-82a1-a47e36c3a899",
+          "ages": [
+            5999,
+            5975,
+            5971,
+            5971,
+            5946,
+            5914
+          ],
+          "entity_ticks": [
+            59,
+            83,
+            null,
+            0,
+            25,
+            57
+          ]
+        },
+        "resourcefulbees:skeleton_bee": {
+          "uuid": "b47dcdba-31fa-4a8f-b054-3cb605e4d7af",
+          "persistent": false,
+          "inLove": 0,
+          "feedCount": 0,
+          "loveCause": "a8fb2f3d-07bf-3248-82a1-a47e36c3a899",
+          "ages": [
+            5999,
+            5975,
+            5971,
+            5971,
+            5946,
+            5914
+          ],
+          "entity_ticks": [
+            59,
+            83,
+            null,
+            0,
+            25,
+            57
+          ]
+        },
+        "resourcefulbees:wither_bee": {
+          "uuid": "4924e326-fdcc-4388-8198-ca11a42dd3b7",
+          "persistent": true,
+          "inLove": 0,
+          "feedCount": 0,
+          "loveCause": null,
+          "ages": [
+            -23999,
+            -23975,
+            -23971,
+            -23971,
+            -23946,
+            -23914
+          ],
+          "entity_ticks": [
+            1,
+            25,
+            null,
+            0,
+            25,
+            57
+          ]
+        }
+      },
+      "save_unchanged_between_jvms": true,
+      "level_dat_sha256": "2a252e6f5f656020625cfd07028a128ce7c29c23cba5a423a194e3d259a8309b",
+      "anvil_scan": {
+        "regions": 8,
+        "chunks": 1176
+      }
+    },
+    {
+      "scratch_run": "acceptance-live-03",
+      "passed": true,
+      "receipt_sha256": "01863534bae4e01ce136c7371c4d75caf2141bdd2785c5ec2f6da2e1425a0fcc",
+      "phases": {
+        "write": {
+          "pid": 29908,
+          "jvm_exit": 0,
+          "private_desktop": "WinSta0\\RBJeiSmoke-7ea75a791a734adfaf1ef216686a31a3",
+          "fixture_spawns": 2,
+          "baby_events": 1,
+          "explicit_save_events": 1
+        },
+        "reopen": {
+          "pid": 13012,
+          "jvm_exit": 0,
+          "private_desktop": "WinSta0\\RBJeiSmoke-7fc72d443c704614a904681cd3545be1",
+          "fixture_spawns": 0,
+          "baby_events": 0,
+          "explicit_save_events": 0
+        }
+      },
+      "initial_distance_sq": 25.0225,
+      "birth_event": {
+        "worldTick": 83,
+        "distanceSq": 0.8648316971060395,
+        "parentAUuid": "1794fb7e-633d-4817-a7ac-9522694df3ad",
+        "parentBUuid": "0e319d71-ca3c-4b10-a29c-543ab4167bfa",
+        "childUuid": "44d2d68f-4911-4b5e-ac88-defb86cc798e",
+        "childSpecies": "resourcefulbees:wither_bee",
+        "playerUuid": "a8fb2f3d-07bf-3248-82a1-a47e36c3a899"
+      },
+      "feed_amounts": {
+        "resourcefulbees:coal_bee": 4,
+        "resourcefulbees:skeleton_bee": 8
+      },
+      "ticks_to_birth": 59,
+      "world_ticks_by_stage": [
+        83,
+        107,
+        113,
+        {
+          "resourcefulbees:coal_bee": 113,
+          "resourcefulbees:skeleton_bee": 113,
+          "resourcefulbees:wither_bee": 113
+        },
+        177,
+        209
+      ],
+      "brood_state": {
+        "resourcefulbees:coal_bee": {
+          "uuid": "1794fb7e-633d-4817-a7ac-9522694df3ad",
+          "persistent": false,
+          "inLove": 0,
+          "feedCount": 0,
+          "loveCause": "a8fb2f3d-07bf-3248-82a1-a47e36c3a899",
+          "ages": [
+            5999,
+            5975,
+            5969,
+            5969,
+            5905,
+            5873
+          ],
+          "entity_ticks": [
+            59,
+            83,
+            null,
+            0,
+            64,
+            96
+          ]
+        },
+        "resourcefulbees:skeleton_bee": {
+          "uuid": "0e319d71-ca3c-4b10-a29c-543ab4167bfa",
+          "persistent": false,
+          "inLove": 0,
+          "feedCount": 0,
+          "loveCause": "a8fb2f3d-07bf-3248-82a1-a47e36c3a899",
+          "ages": [
+            5999,
+            5975,
+            5969,
+            5969,
+            5905,
+            5873
+          ],
+          "entity_ticks": [
+            59,
+            83,
+            null,
+            0,
+            64,
+            96
+          ]
+        },
+        "resourcefulbees:wither_bee": {
+          "uuid": "44d2d68f-4911-4b5e-ac88-defb86cc798e",
+          "persistent": true,
+          "inLove": 0,
+          "feedCount": 0,
+          "loveCause": null,
+          "ages": [
+            -23999,
+            -23975,
+            -23969,
+            -23969,
+            -23905,
+            -23873
+          ],
+          "entity_ticks": [
+            1,
+            25,
+            null,
+            0,
+            64,
+            96
+          ]
+        }
+      },
+      "save_unchanged_between_jvms": true,
+      "level_dat_sha256": "15aa33d4c9fdb1eb0ef622ad3ec5182577d59b18df110b456259aaaf6790ba1b",
+      "anvil_scan": {
+        "regions": 8,
+        "chunks": 1176
+      }
+    }
+  ],
+  "port_commit": "1f7a6b0e73aaaff80460883088b4192a5e02e741",
+  "forge": "14.23.5.2859",
+  "java": "1.8.0_202",
+  "ffd_curse_file": 9963505,
+  "artifacts_sha256": {
+    "resourcefulbees-port.jar": "c1220407890e5819a352e8fa1952f03cbefe8bae739cbf7bf1bf63d5b8734ab2",
+    "farmers-future-delight-9963505.jar": "53ee00500a91a529c0fcab499cc04d0b1dc1c1f99b0ee6ab23467644577e6f59",
+    "rb-natural-offspring-persistence-probe.jar": "68301f3d67669081b491805e3970ce1a1eeafe49184e74dd8ae8088e2e5887e1"
+  },
+  "inputs_sha256": {
+    "forge_installer": "dbba1cd1bf34a4b82148bac50a6150f63ffcb2d5dc7d88a0508c27fdcff15b76",
+    "private_launcher": "7de97e7699830251e64e43cb5dd36f4b06bdb6154c7fce65ea1f0e0bca083c21",
+    "java_executable": "c2d63ebea9083233fd24d0b6f149655311592b17bff684e252b8e73b14809f47"
+  }
+}

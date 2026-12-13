@@ -1,0 +1,33 @@
+{
+  "source_commit": "3e7b895b041ce0013e33ff0aaa24d09b1ae25f9b",
+  "reversed_commit": "f502997bdbd77b62b340cb32d12ad0754aa171ff",
+  "patch_sha256": "32674edff6dc92fd26204b2316bf27927556d73cf8c32985b2294892adfebf19",
+  "b_input_path": "D:\\codex\\2026-12-01\\qi-wa\\work\\forge-validation\\port-build\\build\\libs\\resourcefulbees-1.12.2-0.1.0-dev.jar",
+  "b_sha256": "aa5c1e38d32ee5524351a8293b77587ac9056395e5e7d642e5ec721e36edc46f",
+  "a_sha256": "1b70dd316b172c28e17d0e8ab4d031fd6087c1002a50302a015b273055092956",
+  "ffd_version": "1.7.1",
+  "ffd_file": 9983436,
+  "ffd_sha256": "6bf5dce03cca58b9e0a448df329a9401f6b4215b639010e700634f2099e31b76",
+  "mapping_sha256": "a5bafa003ef412676b1fab23fb068cec6cd36bd27fe3251e69e7f995bd361bf3",
+  "javac": "javac 1.8.0_202",
+  "cached_sha256": {
+    "C:\\Users\\wubid\\.gradle\\caches\\forge_gradle\\minecraft_user_repo\\net\\minecraftforge\\forge\\1.12.2-14.23.5.2859_mapped_snapshot_20171003-1.12\\forge-1.12.2-14.23.5.2859_mapped_snapshot_20171003-1.12.jar": "7ae7275f240a61d09f64a3bd3386e3de8fad32c0ef713e439f432882f5822f38",
+    "C:\\Users\\wubid\\.gradle\\caches\\forge_gradle\\maven_downloader\\net\\md-5\\SpecialSource\\1.8.3\\SpecialSource-1.8.3-shaded.jar": "9105207cc68fbba768b314fa8584f7c63de2cf664f1fd50aaab4a386975a88bd",
+    "C:\\Users\\wubid\\.gradle\\caches\\forge_gradle\\mcp_repo\\de\\oceanlabs\\mcp\\mcp_config\\1.12.2\\joined\\downloadServer\\server.jar": "fe1f9274e6dad9191bf6e6e8e36ee6ebc737f373603df0946aafcded0d53167e",
+    "C:\\Users\\wubid\\.gradle\\caches\\modules-2\\files-2.1\\com.google.code.findbugs\\jsr305\\3.0.2\\25ea2e8b0c338a877313bd4672d3fe056ea78f0d\\jsr305-3.0.2.jar": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7"
+  },
+  "b_class_rebuild_byte_identical": true,
+  "changed_zip_members": {
+    "com/teamresourceful/resourcefulbees/trade/BeekeeperHarvestGoal.class": {
+      "A": "7e7a6c927c55dd9c43ab86dc7db9a5dd081e2f9a58356445312a71743a50ba5b",
+      "B": "7d4dde7eb990350a0dee50f6d548c14460995a5bfee934e4fafc75bb2b0f13df"
+    },
+    "com/teamresourceful/resourcefulbees/trade/FfdBeekeeperWork.class": {
+      "A": "9bf3385f697d4d79e7bd75ddf0d4f916d90e25fb4d2007553e9ef12ab044e83b",
+      "B": "338a8bc308accc95396293376d17d7f1561f5b7f9c393abf526e5aa0d8676ae5"
+    }
+  },
+  "same_raw_local_and_uncompressed_entries": 2813,
+  "zip_entries": 2815,
+  "a_jar": "D:\\codex\\2026-12-01\\qi-wa\\work\\forge-validation\\tmp\\r75-beekeeper-control\\r76-a\\resourcefulbees-r75-beekeeper-control-a-srg.jar"
+}

@@ -1,0 +1,42 @@
+{
+  "parent": "resourcefulbees:resourcefulbees/root",
+  "criteria": {
+    "has_honeycomb": {
+      "conditions": {
+        "items": [
+          {
+            "type": "resourcefulbees:item_tag",
+            "tag": "c:honeycombs"
+          }
+        ]
+      },
+      "trigger": "resourcefulbees:changed_inventory_stack"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.resourcefulbees.honeycomb.description"
+    },
+    "icon": {
+      "item": "farmers_future_delight:honeycomb"
+    },
+    "title": {
+      "translate": "advancements.resourcefulbees.honeycomb.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_honeycomb"
+    ]
+  ],
+  "conditions": [
+    {
+      "type": "minecraft:item_exists",
+      "item": "resourcefulbees:gold_rose_bush"
+    },
+    {
+      "type": "minecraft:item_exists",
+      "item": "farmers_future_delight:honeycomb"
+    }
+  ]
+}

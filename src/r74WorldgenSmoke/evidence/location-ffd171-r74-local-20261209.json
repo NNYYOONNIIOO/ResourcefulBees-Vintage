@@ -1,0 +1,31 @@
+{
+  "schema": "rb-r74-location-receipt/v1",
+  "run": "468aebd562744622a2477fb1b7ed8b3c",
+  "sha256": {
+    "installer": "dbba1cd1bf34a4b82148bac50a6150f63ffcb2d5dc7d88a0508c27fdcff15b76",
+    "port": "30e3c53edc4a4f5336ea702fee1490bf041912a64461a44667db91f553259b8f",
+    "ffd": "6bf5dce03cca58b9e0a448df329a9401f6b4215b639010e700634f2099e31b76",
+    "probe": "0428097c4cb00d55550e64cd782c29f70fc6839602287d40bce955fc04dbd834"
+  },
+  "status": "PASS",
+  "error": null,
+  "launch_attempted": true,
+  "exit_code": 0,
+  "child_exit_confirmed": true,
+  "inputs_unchanged": true,
+  "publication_failures": {},
+  "java_version": "java version \"1.8.0_202\"",
+  "desktop_witness": "Input desktop: Default; private child desktop: WinSta0\\RBJeiSmoke-519227a77d1c426eb0ae79e7c7ec92b4\r\nPrivate child PID: 25388\r\nPrivate child exit: 0\r\n",
+  "trace": {
+    "file": "location-ffd171-r74-local-20261209-trace.json",
+    "sha256": "e38ad62f0bdc960d34d19c7c8a6521c23ccfa389e45bc9c4e5cd693af9eb1445"
+  },
+  "pid": 25388,
+  "save_sha256": {
+    "level.dat": "70110878e86d933926f775faace651453be8a3aaf998602dd37fda34d4a9931c",
+    "region/r.-1.0.mca": "1fcccbb547e6c71844e64961f5631e43435eea9694559d0292957ac2fc4b3872",
+    "region/r.0.0.mca": "f7259a5c610f92fe15538d179bd2ef3e96d662c2671728ee080b7c0b06e36d5a",
+    "region/r.10.10.mca": "7e8f0241a885f91d23064d2e6e8fc4c6b6584514e9f1438573224c3efc619a74"
+  },
+  "disposition": "discard_after_receipt"
+}

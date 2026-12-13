@@ -1,0 +1,38 @@
+import org.gradle.api.tasks.bundling.Jar
+import org.gradle.api.tasks.compile.JavaCompile
+
+gradle.projectsEvaluated {
+    def p = gradle.rootProject
+    def work = p.findProperty('portWorkDir')
+    def expected = new File(p.projectDir.parentFile.parentFile, 'work/forge-validation/port-build').canonicalFile
+    if (work == null || p.file(work).canonicalFile != expected) {
+        throw new GradleException('Use the established work/forge-validation/port-build directory')
+    }
+    def output = new File(p.buildDir, 'r75-honey-fall-probe')
+    def compile = p.tasks.create('compileR75HoneyFallProbe', JavaCompile) {
+        dependsOn p.tasks.classes, p.tasks.verifyFfdMapping
+        source p.fileTree('src/r75HoneyFallSmoke/java') { include '**/*.java' }
+        classpath = p.sourceSets.main.output + p.configurations.compileClasspath
+        destinationDir = new File(output, 'classes')
+        sourceCompatibility = targetCompatibility = '1.8'
+        options.encoding = 'UTF-8'
+        options.compilerArgs += ['-proc:none']
+    }
+    def jar = p.tasks.create('r75HoneyFallProbeJar', Jar) {
+        dependsOn compile
+        from compile.destinationDir
+        archiveName = 'rb-r75-honey-fall-mcp.jar'
+        destinationDir = output
+        preserveFileTimestamps = false
+        reproducibleFileOrder = true
+    }
+    def mappingsTask = p.tasks.getByName('createMcpToSrg')
+    p.tasks.create('r75HoneyFallSrgProbeJar', p.buildscript.classLoader.loadClass('net.minecraftforge.gradle.userdev.tasks.RenameJar')) {
+        dependsOn jar, mappingsTask
+        input jar.archivePath
+        mappings mappingsTask.outputs.files.singleFile
+        setOutput(new File(output, 'srg/rb-r75-honey-fall.jar'))
+        setClasspath(compile.classpath)
+        setArgs(['--in-jar', '{input}', '--out-jar', '{output}', '--srg-in', '{mappings}', '--live'])
+    }
+}

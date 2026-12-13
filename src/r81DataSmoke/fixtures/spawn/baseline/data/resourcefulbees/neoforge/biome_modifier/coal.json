@@ -1,0 +1,5 @@
+{
+  "type": "resourcefulbees:spawns",
+  "whitelist": "#minecraft:is_overworld",
+  "spawn": {"type": "resourcefulbees:coal_bee", "weight": 53, "count": 2}
+}

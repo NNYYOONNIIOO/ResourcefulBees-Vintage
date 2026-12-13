@@ -1,0 +1,37 @@
+{
+  "parent": "resourcefulbees:resourcefulbees/root",
+  "criteria": {
+    "has_wax": {
+      "conditions": {
+        "items": [
+          {
+            "item": "resourcefulbees:wax"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.resourcefulbees.wax.description"
+    },
+    "icon": {
+      "item": "resourcefulbees:wax"
+    },
+    "title": {
+      "translate": "advancements.resourcefulbees.wax.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_wax"
+    ]
+  ],
+  "conditions": [
+    {
+      "type": "minecraft:item_exists",
+      "item": "resourcefulbees:gold_rose_bush"
+    }
+  ]
+}

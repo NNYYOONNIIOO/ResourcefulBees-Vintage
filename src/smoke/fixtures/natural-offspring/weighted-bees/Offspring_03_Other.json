@@ -1,0 +1,4 @@
+{
+  "resourcefulbees:core/v1": {"flower": "minecraft:poppy"},
+  "resourcefulbees:rendering/v1": {"texture": "dragon/ender_dragon_bee", "model": "resourcefulbees:dragon"}
+}

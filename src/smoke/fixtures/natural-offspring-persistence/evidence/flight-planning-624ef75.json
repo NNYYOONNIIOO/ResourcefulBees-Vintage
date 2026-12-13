@@ -1,0 +1,365 @@
+{
+  "schema": 1,
+  "scope": "Exact-goal path search and ordinary node classification, not travel or a ticking 26.3 world",
+  "forge": {
+    "version": "14.23.5.2859",
+    "ffd_version": "1.7.0",
+    "port_commit": "624ef75aee95c811d53cc25888767804cf19a4c1",
+    "jar_sha256": "865fb44bfa7337f97bef063dfe0e5c6c12c11bf580c86b62676d854f05f74c88",
+    "receipt_sha256": "a3077a20e42292a1d728094015ca04b9a446134127fb1201965d2acf68512c93"
+  },
+  "reference_26_3": {
+    "version": "2.0.1-alpha.1",
+    "bundle_sha256": "d052f14d7a173734fba553711e5b570162e2f2a313267ee31a21b975a679be64",
+    "inner_sha256": "a362163eec5d1612d520772bc16e5b39c09e3b234fdc045f56bf544284ee8ae6",
+    "compiled_donor_sha256": {
+      "BeePathNavigation.java": "91a42518e2d90004dd55f6f636e2e074ae41381a19a87f7015c4b98ff9663681",
+      "BeeNodeEvaluator.java": "2485a2f4e50efc4dbf7a4db99be51a9c1df7a9b1206996689c4347e736534896"
+    },
+    "probe_sha256": {
+      "FlightPlannerReference.java": "fd5285f82620529cd4f63bcd1dc798b0a7891805476a9853819d9ca1ebfd425f",
+      "FlightNavigationReference.java": "c7c81b88f72dc537d1700ff05f7fab3bae81494c566aedd887a392372baa32e9",
+      "LevelUtils.java": "e90ee768a3477bb0e74d9c2c10e0cf8b4590995f592af9b139402a1e6e57d8b9"
+    },
+    "log_sha256": "29ccad20895c18d5eea7bc91854ca9d2c57218d24ea8207a10e97f85c08671c0",
+    "fluid_adapter": "Built-in vanilla water/lava only; no modded-block or NeoForge fluid-hook coverage"
+  },
+  "paths": {
+    "rb_wall": {
+      "first_different_node": null,
+      "forge": [
+        {
+          "x": 0,
+          "y": 1,
+          "z": 0,
+          "type": "WALKABLE"
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": 1,
+          "type": "WALKABLE"
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "z": 2,
+          "type": "WALKABLE"
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "z": 3,
+          "type": "WALKABLE"
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "z": 3,
+          "type": "WALKABLE"
+        },
+        {
+          "x": 4,
+          "y": 1,
+          "z": 3,
+          "type": "WALKABLE"
+        },
+        {
+          "x": 5,
+          "y": 1,
+          "z": 2,
+          "type": "WALKABLE"
+        },
+        {
+          "x": 6,
+          "y": 1,
+          "z": 1,
+          "type": "WALKABLE"
+        },
+        {
+          "x": 7,
+          "y": 1,
+          "z": 0,
+          "type": "WALKABLE"
+        }
+      ],
+      "donor_26_3": [
+        {
+          "x": 0,
+          "y": 1,
+          "z": 0,
+          "type": "WALKABLE",
+          "node_malus": 8.0,
+          "g": 0.0
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": 1,
+          "type": "WALKABLE",
+          "node_malus": 8.0,
+          "g": 2.4142137
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "z": 2,
+          "type": "WALKABLE",
+          "node_malus": 6.0,
+          "g": 4.8284273
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "z": 3,
+          "type": "WALKABLE",
+          "node_malus": 6.0,
+          "g": 6.8284273
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "z": 3,
+          "type": "WALKABLE",
+          "node_malus": 5.0,
+          "g": 9.828427
+        },
+        {
+          "x": 4,
+          "y": 1,
+          "z": 3,
+          "type": "WALKABLE",
+          "node_malus": 3.0,
+          "g": 11.828427
+        },
+        {
+          "x": 5,
+          "y": 1,
+          "z": 2,
+          "type": "WALKABLE",
+          "node_malus": 2.0,
+          "g": 14.2426405
+        },
+        {
+          "x": 6,
+          "y": 1,
+          "z": 1,
+          "type": "WALKABLE",
+          "node_malus": 1.0,
+          "g": 16.656853
+        },
+        {
+          "x": 7,
+          "y": 1,
+          "z": 0,
+          "type": "WALKABLE",
+          "node_malus": 1.0,
+          "g": 19.071066
+        }
+      ],
+      "forge_arrival_tick": -1,
+      "forge_wall_hits": 143
+    },
+    "rb_open": {
+      "first_different_node": null,
+      "forge": [
+        {
+          "x": 0,
+          "y": 1,
+          "z": 0,
+          "type": "WALKABLE"
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": 0,
+          "type": "WALKABLE"
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "z": 0,
+          "type": "WALKABLE"
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "z": 0,
+          "type": "WALKABLE"
+        },
+        {
+          "x": 4,
+          "y": 1,
+          "z": 0,
+          "type": "WALKABLE"
+        },
+        {
+          "x": 5,
+          "y": 1,
+          "z": 0,
+          "type": "WALKABLE"
+        },
+        {
+          "x": 6,
+          "y": 1,
+          "z": 0,
+          "type": "WALKABLE"
+        },
+        {
+          "x": 7,
+          "y": 1,
+          "z": 0,
+          "type": "WALKABLE"
+        }
+      ],
+      "donor_26_3": [
+        {
+          "x": 0,
+          "y": 1,
+          "z": 0,
+          "type": "WALKABLE",
+          "node_malus": 5.0,
+          "g": 0.0
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": 0,
+          "type": "WALKABLE",
+          "node_malus": 8.0,
+          "g": 2.0
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "z": 0,
+          "type": "WALKABLE",
+          "node_malus": 8.0,
+          "g": 4.0
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "z": 0,
+          "type": "WALKABLE",
+          "node_malus": 8.0,
+          "g": 6.0
+        },
+        {
+          "x": 4,
+          "y": 1,
+          "z": 0,
+          "type": "WALKABLE",
+          "node_malus": 8.0,
+          "g": 8.0
+        },
+        {
+          "x": 5,
+          "y": 1,
+          "z": 0,
+          "type": "WALKABLE",
+          "node_malus": 6.0,
+          "g": 10.0
+        },
+        {
+          "x": 6,
+          "y": 1,
+          "z": 0,
+          "type": "WALKABLE",
+          "node_malus": 3.0,
+          "g": 12.0
+        },
+        {
+          "x": 7,
+          "y": 1,
+          "z": 0,
+          "type": "WALKABLE",
+          "node_malus": 1.0,
+          "g": 14.0
+        }
+      ],
+      "forge_arrival_tick": 36,
+      "forge_wall_hits": 0
+    }
+  },
+  "classification": {
+    "stone_below": {
+      "donor": "WALKABLE",
+      "vanilla_flyer": "WALKABLE",
+      "donor_malus": 0.0,
+      "vanilla_malus": 0.0
+    },
+    "water_below": {
+      "donor": "OPEN",
+      "vanilla_flyer": "OPEN",
+      "donor_malus": 0.0,
+      "vanilla_malus": 0.0
+    },
+    "fire_below": {
+      "donor": "FIRE",
+      "vanilla_flyer": "FIRE",
+      "donor_malus": -1.0,
+      "vanilla_malus": -1.0
+    },
+    "lava_below": {
+      "donor": "FIRE",
+      "vanilla_flyer": "FIRE",
+      "donor_malus": -1.0,
+      "vanilla_malus": -1.0
+    },
+    "wither_rose_below": {
+      "donor": "DAMAGE_CAUTIOUS",
+      "vanilla_flyer": "WALKABLE",
+      "donor_malus": 0.0,
+      "vanilla_malus": 0.0
+    },
+    "pointed_dripstone_below": {
+      "donor": "DAMAGE_CAUTIOUS",
+      "vanilla_flyer": "WALKABLE",
+      "donor_malus": 0.0,
+      "vanilla_malus": 0.0
+    },
+    "sweet_berry_bush_below": {
+      "donor": "WALKABLE",
+      "vanilla_flyer": "DAMAGING",
+      "donor_malus": 0.0,
+      "vanilla_malus": -1.0
+    },
+    "cactus_below": {
+      "donor": "WALKABLE",
+      "vanilla_flyer": "DAMAGING",
+      "donor_malus": 0.0,
+      "vanilla_malus": -1.0
+    },
+    "cocoa_below": {
+      "donor": "COCOA",
+      "vanilla_flyer": "COCOA",
+      "donor_malus": -1.0,
+      "vanilla_malus": -1.0
+    },
+    "trapdoor_below": {
+      "donor": "WALKABLE",
+      "vanilla_flyer": "WALKABLE",
+      "donor_malus": 0.0,
+      "vanilla_malus": 0.0
+    },
+    "fence_below": {
+      "donor": "FENCE",
+      "vanilla_flyer": "FENCE",
+      "donor_malus": -1.0,
+      "vanilla_malus": -1.0
+    },
+    "bee_on_fence_below": {
+      "donor": "OPEN",
+      "vanilla_flyer": "OPEN",
+      "donor_malus": 0.0,
+      "vanilla_malus": 0.0
+    },
+    "wither_rose_below_fire_beside": {
+      "donor": "DAMAGE_CAUTIOUS",
+      "vanilla_flyer": "FIRE_IN_NEIGHBOR",
+      "donor_malus": 0.0,
+      "vanilla_malus": 8.0
+    }
+  }
+}

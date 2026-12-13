@@ -1,0 +1,521 @@
+{
+  "schema": 1,
+  "scope": "Controlled updates of the installed goal with real loaded pigs. Forge uses the Honey Dipper; 26.3 runs the unchanged goal and replays only the two bee writes from the pinned item. No test of full goal-selector timing, live movement trajectory, or save/reopen.",
+  "reference_26_3": {
+    "version": "2.0.1-alpha.1",
+    "bundle_sha256": "d052f14d7a173734fba553711e5b570162e2f2a313267ee31a21b975a679be64",
+    "inner_sha256": "a362163eec5d1612d520772bc16e5b39c09e3b234fdc045f56bf544284ee8ae6",
+    "compiled_donor_sha256": {
+      "BeePathNavigation.java": "91a42518e2d90004dd55f6f636e2e074ae41381a19a87f7015c4b98ff9663681",
+      "BeeNodeEvaluator.java": "2485a2f4e50efc4dbf7a4db99be51a9c1df7a9b1206996689c4347e736534896",
+      "ModBeePollinateGoal.java": "d67c0724abda3b5886616565b76ccd93126d383bc3e2022cc046a4825eaf5268"
+    },
+    "item_contract_sha256": {
+      "src/main/java/com/teamresourceful/resourcefulbees/common/items/HoneyDipperItem.java": "97919ee0c66cf204e7221f8a6d955c15dac338b3584ff10e7a3747640f60bd62",
+      "src/main/java/com/teamresourceful/resourcefulbees/common/entities/entity/ResourcefulBee.java": "574777e8a64b9fb450c2d55059b26b4e7fa305c3d80fa406a0bd1f02e52dda76"
+    },
+    "probe_sha256": {
+      "EntityFlowerReference.java": "7aa4c67ee4bb401a6058e0f5bbee801ce6c6e45508358c60115121c33824b40e",
+      "FlightNavigationReference.java": "c7c81b88f72dc537d1700ff05f7fab3bae81494c566aedd887a392372baa32e9",
+      "LevelUtils.java": "e90ee768a3477bb0e74d9c2c10e0cf8b4590995f592af9b139402a1e6e57d8b9",
+      "FlightTravelReference.java": "ae8f9f38fc8c05ceaf0ace6344d97cab034c48512f315c613fc80a7e5487cc51",
+      "BeeConfig.java": "4a7436b71a6e0922bfc9707c3898aa7d35823f4057f23317d8d2971046cd40bf",
+      "GeneralConfig.java": "604581f893b1d93b97f45c5c91dea26c9c54feb59c67a49f55230f99ca9f6e53",
+      "BeeEntityAccessor.java": "466a3aa08d20447ccb8fde7ae9290725d0188e0d52057f2112cc33db4f387a88",
+      "BeeInvoker.java": "9911b266c82f957071dd2ea8e86ce20a0fd96f57b9fbd63189fc40c7acdcd45f",
+      "ResourcefulBee.java": "c0fc2def9ee50d638f1f3924fdd420b9bb675bf71d1dff1090078f4e5d559088"
+    },
+    "log_sha256": "ed5e0fbccb496b8fe1c7746acfe62c6c5d32ad429d01506f9278cf277c7cb6f3",
+    "fluid_adapter": "Built-in vanilla water/lava only; no modded-block or NeoForge fluid-hook coverage"
+  },
+  "reference": {
+    "default": {
+      "search": {
+        "elapsed": 0,
+        "dwell": 0,
+        "active": true,
+        "nectar": false,
+        "cooldown": 0,
+        "saved": "first",
+        "target": "first",
+        "movement": false
+      },
+      "before-order": {
+        "elapsed": 6,
+        "dwell": 0,
+        "active": true,
+        "nectar": false,
+        "cooldown": 0,
+        "saved": "first",
+        "target": "first",
+        "movement": false
+      },
+      "order": {
+        "elapsed": 6,
+        "dwell": 0,
+        "active": true,
+        "nectar": false,
+        "cooldown": 0,
+        "saved": "second",
+        "target": "second",
+        "movement": false
+      },
+      "off-cadence": {
+        "elapsed": 7,
+        "dwell": 0,
+        "active": true,
+        "nectar": false,
+        "cooldown": 0,
+        "saved": "second",
+        "target": "second",
+        "movement": false
+      },
+      "on-cadence": {
+        "elapsed": 8,
+        "dwell": 0,
+        "active": true,
+        "nectar": false,
+        "cooldown": 0,
+        "saved": "moved",
+        "target": "second",
+        "movement": false
+      },
+      "update-600": {
+        "elapsed": 600,
+        "dwell": 0,
+        "active": true,
+        "nectar": false,
+        "cooldown": 0,
+        "saved": "moved",
+        "target": "second",
+        "movement": false
+      },
+      "update-601": {
+        "elapsed": 601,
+        "dwell": 0,
+        "active": true,
+        "nectar": false,
+        "cooldown": 0,
+        "saved": "none",
+        "target": "none",
+        "movement": false
+      },
+      "after-stop": {
+        "elapsed": 601,
+        "dwell": 0,
+        "active": false,
+        "nectar": false,
+        "cooldown": 200,
+        "saved": "none",
+        "target": "none",
+        "movement": false
+      },
+      "dead-before-check": {
+        "elapsed": 0,
+        "dwell": 0,
+        "active": true,
+        "nectar": false,
+        "cooldown": 0,
+        "saved": "first",
+        "target": "first",
+        "movement": false
+      },
+      "dead-after-check": {
+        "elapsed": 0,
+        "dwell": 0,
+        "active": true,
+        "nectar": false,
+        "cooldown": 0,
+        "saved": "none",
+        "target": "first",
+        "movement": false
+      }
+    },
+    "manual": {
+      "search": {
+        "elapsed": 0,
+        "dwell": 0,
+        "active": true,
+        "nectar": false,
+        "cooldown": 0,
+        "saved": "first",
+        "target": "first",
+        "movement": false
+      },
+      "before-order": {
+        "elapsed": 6,
+        "dwell": 0,
+        "active": true,
+        "nectar": false,
+        "cooldown": 0,
+        "saved": "first",
+        "target": "first",
+        "movement": false
+      },
+      "order": {
+        "elapsed": 6,
+        "dwell": 0,
+        "active": true,
+        "nectar": false,
+        "cooldown": 0,
+        "saved": "second",
+        "target": "second",
+        "movement": false
+      },
+      "off-cadence": {
+        "elapsed": 7,
+        "dwell": 0,
+        "active": true,
+        "nectar": false,
+        "cooldown": 0,
+        "saved": "second",
+        "target": "second",
+        "movement": false
+      },
+      "on-cadence": {
+        "elapsed": 8,
+        "dwell": 0,
+        "active": true,
+        "nectar": false,
+        "cooldown": 0,
+        "saved": "moved",
+        "target": "second",
+        "movement": false
+      },
+      "update-600": {
+        "elapsed": 600,
+        "dwell": 0,
+        "active": true,
+        "nectar": false,
+        "cooldown": 0,
+        "saved": "moved",
+        "target": "second",
+        "movement": false
+      },
+      "update-601": {
+        "elapsed": 601,
+        "dwell": 0,
+        "active": true,
+        "nectar": false,
+        "cooldown": 0,
+        "saved": "moved",
+        "target": "second",
+        "movement": false
+      },
+      "after-stop": {
+        "elapsed": 601,
+        "dwell": 0,
+        "active": true,
+        "nectar": false,
+        "cooldown": 0,
+        "saved": "moved",
+        "target": "second",
+        "movement": false
+      },
+      "dead-before-check": {
+        "elapsed": 0,
+        "dwell": 0,
+        "active": true,
+        "nectar": false,
+        "cooldown": 0,
+        "saved": "first",
+        "target": "first",
+        "movement": false
+      },
+      "dead-after-check": {
+        "elapsed": 0,
+        "dwell": 0,
+        "active": true,
+        "nectar": false,
+        "cooldown": 0,
+        "saved": "none",
+        "target": "first",
+        "movement": false
+      }
+    }
+  },
+  "baseline": [
+    {
+      "mode": "default",
+      "ffd": "1.7.0",
+      "ffd_curse_file": 9963505,
+      "artifacts": {
+        "port": "7316a95f0f2133efed1bab7ba30684d974db9be72d452f1f518132be377b18ab",
+        "probe": "cfb57312c9e6c2ae1c907510b1b81d7c5064d167b56b6e731c9becc106071526",
+        "ffd": "53ee00500a91a529c0fcab499cc04d0b1dc1c1f99b0ee6ab23467644577e6f59"
+      },
+      "receipt_sha256": "66a19492ac9e49e4875ca421e0464e19db161e97ab44a89c028fcdbc03340779",
+      "frames": {
+        "search": {
+          "elapsed": 0,
+          "dwell": 0,
+          "active": true,
+          "nectar": false,
+          "cooldown": 0,
+          "saved": "none",
+          "target": "first",
+          "movement": false,
+          "cached": "none"
+        },
+        "before-order": {
+          "elapsed": 6,
+          "dwell": 6,
+          "active": true,
+          "nectar": false,
+          "cooldown": 0,
+          "saved": "none",
+          "target": "first",
+          "movement": true,
+          "cached": "none"
+        },
+        "order": {
+          "elapsed": 0,
+          "dwell": 0,
+          "active": true,
+          "nectar": false,
+          "cooldown": 0,
+          "saved": "none",
+          "target": "second",
+          "movement": false,
+          "cached": "none"
+        },
+        "off-cadence": {
+          "elapsed": 1,
+          "dwell": 1,
+          "active": true,
+          "nectar": false,
+          "cooldown": 0,
+          "saved": "none",
+          "target": "second",
+          "movement": true,
+          "cached": "none"
+        },
+        "on-cadence": {
+          "elapsed": 2,
+          "dwell": 2,
+          "active": true,
+          "nectar": false,
+          "cooldown": 0,
+          "saved": "none",
+          "target": "second",
+          "movement": true,
+          "cached": "none"
+        },
+        "update-600": {
+          "elapsed": 600,
+          "dwell": 2,
+          "active": true,
+          "nectar": false,
+          "cooldown": 0,
+          "saved": "none",
+          "target": "second",
+          "movement": false,
+          "cached": "none"
+        },
+        "update-601": {
+          "elapsed": 601,
+          "dwell": 2,
+          "active": true,
+          "nectar": false,
+          "cooldown": 0,
+          "saved": "none",
+          "target": "second",
+          "movement": false,
+          "cached": "none"
+        },
+        "after-stop": {
+          "elapsed": 601,
+          "dwell": 0,
+          "active": false,
+          "nectar": false,
+          "cooldown": 200,
+          "saved": "none",
+          "target": "none",
+          "movement": false,
+          "cached": "none"
+        },
+        "dead-before-check": {
+          "elapsed": 0,
+          "dwell": 0,
+          "active": true,
+          "nectar": false,
+          "cooldown": 0,
+          "saved": "none",
+          "target": "first",
+          "movement": false,
+          "cached": "none"
+        },
+        "dead-after-check": {
+          "elapsed": 0,
+          "dwell": 0,
+          "active": true,
+          "nectar": false,
+          "cooldown": 0,
+          "saved": "none",
+          "target": "none",
+          "movement": false,
+          "cached": "none"
+        }
+      },
+      "differences": [
+        "search:saved",
+        "before-order:dwell",
+        "before-order:saved",
+        "before-order:movement",
+        "order:elapsed",
+        "order:saved",
+        "off-cadence:elapsed",
+        "off-cadence:dwell",
+        "off-cadence:saved",
+        "off-cadence:movement",
+        "on-cadence:elapsed",
+        "on-cadence:dwell",
+        "on-cadence:saved",
+        "on-cadence:movement",
+        "update-600:dwell",
+        "update-600:saved",
+        "update-601:dwell",
+        "update-601:target",
+        "dead-before-check:saved",
+        "dead-after-check:target"
+      ]
+    },
+    {
+      "mode": "manual",
+      "ffd": "1.7.0",
+      "ffd_curse_file": 9963505,
+      "artifacts": {
+        "port": "7316a95f0f2133efed1bab7ba30684d974db9be72d452f1f518132be377b18ab",
+        "probe": "cfb57312c9e6c2ae1c907510b1b81d7c5064d167b56b6e731c9becc106071526",
+        "ffd": "53ee00500a91a529c0fcab499cc04d0b1dc1c1f99b0ee6ab23467644577e6f59"
+      },
+      "receipt_sha256": "3fd0c6514ae7c205dce3a859ec6f6772bd0368c1c0a66f02c890fcdc0d68b9f2",
+      "frames": {
+        "search": {
+          "elapsed": 0,
+          "dwell": 0,
+          "active": true,
+          "nectar": false,
+          "cooldown": 0,
+          "saved": "none",
+          "target": "first",
+          "movement": false,
+          "cached": "first"
+        },
+        "before-order": {
+          "elapsed": 6,
+          "dwell": 0,
+          "active": true,
+          "nectar": false,
+          "cooldown": 0,
+          "saved": "none",
+          "target": "first",
+          "movement": false,
+          "cached": "first"
+        },
+        "order": {
+          "elapsed": 6,
+          "dwell": 0,
+          "active": true,
+          "nectar": false,
+          "cooldown": 0,
+          "saved": "none",
+          "target": "second",
+          "movement": false,
+          "cached": "second"
+        },
+        "off-cadence": {
+          "elapsed": 7,
+          "dwell": 0,
+          "active": true,
+          "nectar": false,
+          "cooldown": 0,
+          "saved": "none",
+          "target": "second",
+          "movement": false,
+          "cached": "second"
+        },
+        "on-cadence": {
+          "elapsed": 8,
+          "dwell": 0,
+          "active": true,
+          "nectar": false,
+          "cooldown": 0,
+          "saved": "none",
+          "target": "second",
+          "movement": false,
+          "cached": "second"
+        },
+        "update-600": {
+          "elapsed": 600,
+          "dwell": 0,
+          "active": true,
+          "nectar": false,
+          "cooldown": 0,
+          "saved": "none",
+          "target": "second",
+          "movement": false,
+          "cached": "moved"
+        },
+        "update-601": {
+          "elapsed": 601,
+          "dwell": 0,
+          "active": true,
+          "nectar": false,
+          "cooldown": 0,
+          "saved": "none",
+          "target": "second",
+          "movement": false,
+          "cached": "moved"
+        },
+        "after-stop": {
+          "elapsed": 601,
+          "dwell": 0,
+          "active": true,
+          "nectar": false,
+          "cooldown": 0,
+          "saved": "none",
+          "target": "second",
+          "movement": false,
+          "cached": "moved"
+        },
+        "dead-before-check": {
+          "elapsed": 0,
+          "dwell": 0,
+          "active": true,
+          "nectar": false,
+          "cooldown": 0,
+          "saved": "none",
+          "target": "first",
+          "movement": false,
+          "cached": "first"
+        },
+        "dead-after-check": {
+          "elapsed": 0,
+          "dwell": 0,
+          "active": true,
+          "nectar": false,
+          "cooldown": 0,
+          "saved": "none",
+          "target": "none",
+          "movement": false,
+          "cached": "none"
+        }
+      },
+      "differences": [
+        "search:saved",
+        "before-order:saved",
+        "order:saved",
+        "off-cadence:saved",
+        "on-cadence:saved",
+        "update-600:saved",
+        "update-601:saved",
+        "after-stop:saved",
+        "dead-before-check:saved",
+        "dead-after-check:target"
+      ]
+    }
+  ],
+  "candidates": [],
+  "passed": null
+}

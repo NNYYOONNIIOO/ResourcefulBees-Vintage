@@ -1,0 +1,419 @@
+{
+  "scope": "mapped_only_srg_class_extract_red_green",
+  "not_stock_run": true,
+  "inputs_sha256": {
+    "rb-hive-direct-r62-be90cdbe-srg.jar": "be90cdbe29bfd244ef5f67d9886644e0dad24cd5349f25a081c0816433ffc317",
+    "resourcefulbees-1.12.2-r62-a7a1f8a8.jar": "a7a1f8a8690e3a541a90194c5517dc4a2736eb5e74ecc3ad78c6e8ca3ef45e01",
+    "resourcefulbees-1.12.2-r61-caa22635.jar": "caa22635cda33b65e614d510658edc4d6fba97eb7ed2939a359595c0ac5fea86",
+    "ffd": "6bf5dce03cca58b9e0a448df329a9401f6b4215b639010e700634f2099e31b76",
+    "mapping": "a5bafa003ef412676b1fab23fb068cec6cd36bd27fe3251e69e7f995bd361bf3",
+    "mapped": "7ae7275f240a61d09f64a3bd3386e3de8fad32c0ef713e439f432882f5822f38",
+    "ffd-mapped": "ce0574bcd7133ab1999a084412f23b1f552c2cc139e269462fb10943570d98f7",
+    "specialsource": "9105207cc68fbba768b314fa8584f7c63de2cf664f1fd50aaab4a386975a88bd"
+  },
+  "probe_sha256": "1edae34e55f02cc2e17d797a8b8aef3d99d4b3c4ab18066853951364de8e7d5f",
+  "sources_sha256": {
+    "WanderSelectionWitness.java": "4ca8fda4585480da9722e18e60250007cf6fadd4d166d26fed868ee91ebc4aef",
+    "OfflineWander.java": "1409c4d9fce5ecb054a8e23ca3b8192499c090a595d6305a7a3386b4f024114d"
+  },
+  "observations": {
+    "red": {
+      "artifact_sha256": "caa22635cda33b65e614d510658edc4d6fba97eb7ed2939a359595c0ac5fea86",
+      "srg_class_sha256": "dde59568a81d3ad8ce02bcd27e41c9afcfb5988146594770b342e4c4c10832a9",
+      "mapped_class_sha256": "f8635a235a825584c0bac290c45b7dc12d60c1da7305f9df7b93dd373a6a4b9a",
+      "rows": [
+        {
+          "id": "near-y25",
+          "xyz": [
+            0.5,
+            0.25,
+            0.5
+          ],
+          "feet": [
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            0,
+            0,
+            0
+          ],
+          "hive": [
+            21,
+            -6,
+            0
+          ],
+          "floor_dy": -1,
+          "feet_d2": 477,
+          "legacy_d2": 477,
+          "request": [
+            2,
+            0,
+            4
+          ],
+          "next_random": 2106563691
+        },
+        {
+          "id": "exact-y25",
+          "xyz": [
+            0.5,
+            0.25,
+            0.5
+          ],
+          "feet": [
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            0,
+            0,
+            0
+          ],
+          "hive": [
+            18,
+            12,
+            4
+          ],
+          "floor_dy": -1,
+          "feet_d2": 484,
+          "legacy_d2": 484,
+          "request": [
+            4,
+            0,
+            -2
+          ],
+          "next_random": 2106563691
+        },
+        {
+          "id": "near-y75",
+          "xyz": [
+            0.5,
+            0.75,
+            0.5
+          ],
+          "feet": [
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            0,
+            1,
+            0
+          ],
+          "hive": [
+            21,
+            -6,
+            0
+          ],
+          "floor_dy": -1,
+          "feet_d2": 477,
+          "legacy_d2": 490,
+          "request": [
+            4,
+            0,
+            -3
+          ],
+          "next_random": 2106563691
+        },
+        {
+          "id": "exact-y75",
+          "xyz": [
+            0.5,
+            0.75,
+            0.5
+          ],
+          "feet": [
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            0,
+            1,
+            0
+          ],
+          "hive": [
+            18,
+            12,
+            4
+          ],
+          "floor_dy": -1,
+          "feet_d2": 484,
+          "legacy_d2": 461,
+          "request": [
+            2,
+            0,
+            4
+          ],
+          "next_random": 2106563691
+        },
+        {
+          "id": "near-next-y25",
+          "xyz": [
+            0.5,
+            1.25,
+            0.5
+          ],
+          "feet": [
+            0,
+            1,
+            0
+          ],
+          "legacy": [
+            0,
+            1,
+            0
+          ],
+          "hive": [
+            21,
+            -6,
+            0
+          ],
+          "floor_dy": 0,
+          "feet_d2": 490,
+          "legacy_d2": 490,
+          "request": [
+            4,
+            1,
+            -3
+          ],
+          "next_random": 2106563691
+        },
+        {
+          "id": "exact-next-y25",
+          "xyz": [
+            0.5,
+            1.25,
+            0.5
+          ],
+          "feet": [
+            0,
+            1,
+            0
+          ],
+          "legacy": [
+            0,
+            1,
+            0
+          ],
+          "hive": [
+            18,
+            12,
+            4
+          ],
+          "floor_dy": 0,
+          "feet_d2": 461,
+          "legacy_d2": 461,
+          "request": [
+            2,
+            1,
+            4
+          ],
+          "next_random": 2106563691
+        }
+      ]
+    },
+    "green": {
+      "artifact_sha256": "a7a1f8a8690e3a541a90194c5517dc4a2736eb5e74ecc3ad78c6e8ca3ef45e01",
+      "srg_class_sha256": "9f7cec20d03244e8f5f0dda34631019fe0e96e5136775f897fd08018ede3a4da",
+      "mapped_class_sha256": "b817ab4d74a7f9a3addd9f0f226a7a58154dd3fcc92776ca3da3b9be8bba8009",
+      "rows": [
+        {
+          "id": "near-y25",
+          "xyz": [
+            0.5,
+            0.25,
+            0.5
+          ],
+          "feet": [
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            0,
+            0,
+            0
+          ],
+          "hive": [
+            21,
+            -6,
+            0
+          ],
+          "floor_dy": -1,
+          "feet_d2": 477,
+          "legacy_d2": 477,
+          "request": [
+            2,
+            0,
+            4
+          ],
+          "next_random": 2106563691
+        },
+        {
+          "id": "exact-y25",
+          "xyz": [
+            0.5,
+            0.25,
+            0.5
+          ],
+          "feet": [
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            0,
+            0,
+            0
+          ],
+          "hive": [
+            18,
+            12,
+            4
+          ],
+          "floor_dy": -1,
+          "feet_d2": 484,
+          "legacy_d2": 484,
+          "request": [
+            4,
+            0,
+            -2
+          ],
+          "next_random": 2106563691
+        },
+        {
+          "id": "near-y75",
+          "xyz": [
+            0.5,
+            0.75,
+            0.5
+          ],
+          "feet": [
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            0,
+            1,
+            0
+          ],
+          "hive": [
+            21,
+            -6,
+            0
+          ],
+          "floor_dy": -1,
+          "feet_d2": 477,
+          "legacy_d2": 490,
+          "request": [
+            2,
+            0,
+            4
+          ],
+          "next_random": 2106563691
+        },
+        {
+          "id": "exact-y75",
+          "xyz": [
+            0.5,
+            0.75,
+            0.5
+          ],
+          "feet": [
+            0,
+            0,
+            0
+          ],
+          "legacy": [
+            0,
+            1,
+            0
+          ],
+          "hive": [
+            18,
+            12,
+            4
+          ],
+          "floor_dy": -1,
+          "feet_d2": 484,
+          "legacy_d2": 461,
+          "request": [
+            4,
+            0,
+            -2
+          ],
+          "next_random": 2106563691
+        },
+        {
+          "id": "near-next-y25",
+          "xyz": [
+            0.5,
+            1.25,
+            0.5
+          ],
+          "feet": [
+            0,
+            1,
+            0
+          ],
+          "legacy": [
+            0,
+            1,
+            0
+          ],
+          "hive": [
+            21,
+            -6,
+            0
+          ],
+          "floor_dy": 0,
+          "feet_d2": 490,
+          "legacy_d2": 490,
+          "request": [
+            4,
+            1,
+            -3
+          ],
+          "next_random": 2106563691
+        },
+        {
+          "id": "exact-next-y25",
+          "xyz": [
+            0.5,
+            1.25,
+            0.5
+          ],
+          "feet": [
+            0,
+            1,
+            0
+          ],
+          "legacy": [
+            0,
+            1,
+            0
+          ],
+          "hive": [
+            18,
+            12,
+            4
+          ],
+          "floor_dy": 0,
+          "feet_d2": 461,
+          "legacy_d2": 461,
+          "request": [
+            2,
+            1,
+            4
+          ],
+          "next_random": 2106563691
+        }
+      ]
+    }
+  }
+}

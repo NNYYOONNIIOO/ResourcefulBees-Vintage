@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " G ",
+    "RMR",
+    " G "
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "M": {
+      "item": "resourcefulbees:waxed_machine_block"
+    }
+  },
+  "result": {
+    "item": "resourcefulbees:energy_fill_upgrade"
+  }
+}

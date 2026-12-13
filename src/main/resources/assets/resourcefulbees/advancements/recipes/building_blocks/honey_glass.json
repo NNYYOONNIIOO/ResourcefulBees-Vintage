@@ -1,0 +1,39 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_honey_block": {
+      "conditions": {
+        "items": [
+          {
+            "type": "resourcefulbees:item_tag",
+            "tag": "c:honey_blocks"
+          }
+        ]
+      },
+      "trigger": "resourcefulbees:changed_inventory_stack"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "resourcefulbees:honey_glass"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_honey_block"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "resourcefulbees:honey_glass"
+    ]
+  },
+  "conditions": [
+    {
+      "type": "resourcefulbees:recipe_book_recipe_exists",
+      "recipe": "resourcefulbees:honey_glass"
+    }
+  ]
+}

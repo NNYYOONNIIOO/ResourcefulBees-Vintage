@@ -1,0 +1,29 @@
+import org.gradle.api.tasks.bundling.Jar
+
+// Test-only client mod: keep both MCP and SRG artifacts out of the release JAR.
+gradle.projectsEvaluated {
+    def p = gradle.rootProject
+    if (!p.hasProperty('portWorkDir') ||
+            p.file(p.property('portWorkDir')).canonicalFile.toPath().startsWith(p.projectDir.canonicalFile.toPath())) {
+        throw new GradleException('Use an external -PportWorkDir for the Beekeeper appearance probe')
+    }
+    def source = p.sourceSets.create('beekeeperAppearanceProbe') {
+        java.srcDir('src/beekeeperAppearanceSmoke/forge/java')
+        compileClasspath += p.sourceSets.main.output + p.configurations.compileClasspath
+    }
+    def probe = p.tasks.create('appearanceProbeJar', Jar) {
+        from source.output
+        archiveName = 'beekeeper-appearance-probe.jar'
+        destinationDir = new File(p.buildDir, 'appearance-probe')
+    }
+    def remap = p.buildscript.classLoader.loadClass('net.minecraftforge.gradle.userdev.tasks.RenameJar')
+    def mcpToSrg = p.tasks.getByName('createMcpToSrg')
+    p.tasks.create('appearanceSrgProbeJar', remap) {
+        dependsOn probe, mcpToSrg
+        input probe.archivePath
+        mappings mcpToSrg.outputs.files.singleFile
+        setOutput(new File(p.buildDir, 'appearance-probe/srg/beekeeper-appearance-probe.jar'))
+        setClasspath(source.compileClasspath)
+        setArgs(['--in-jar', '{input}', '--out-jar', '{output}', '--srg-in', '{mappings}', '--live'])
+    }
+}

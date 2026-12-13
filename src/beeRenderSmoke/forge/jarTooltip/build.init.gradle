@@ -1,0 +1,37 @@
+// Opt-in test-only sidecar; no public tasks, dependencies, or release contents are changed.
+gradle.projectsEvaluated {
+    def p = gradle.rootProject
+    if (!p.hasProperty('portWorkDir')) throw new GradleException('Set an external -PportWorkDir')
+    def repo = p.projectDir.canonicalFile.toPath()
+    def scratch = p.file(p.property('portWorkDir')).canonicalFile.toPath()
+    if (scratch.startsWith(repo) || repo.startsWith(scratch)) throw new GradleException('Use external build scratch')
+    File output = new File(p.buildDir, 'bee-jar-tooltip-probe')
+    def compileProbe = p.tasks.create('compileBeeJarTooltipProbe', JavaCompile) {
+        dependsOn p.tasks.classes
+        source p.file('src/beeRenderSmoke/forge/jarTooltip/BeeJarTooltipProbe.java')
+        source p.files('src/beeRenderSmoke/forge/jarTooltip/BeeJarCaptureZhCn.java',
+                       'src/beeRenderSmoke/forge/jarTooltip/BeeJarIconPixels.java',
+                       'src/beeRenderSmoke/forge/jarTooltip/BeeJarIconWitness.java',
+                       'src/beeRenderSmoke/forge/jarTooltip/BeeJarContextsWitness.java')
+        classpath = p.sourceSets.main.compileClasspath + p.sourceSets.main.output
+        destinationDir = new File(output, 'classes')
+        sourceCompatibility = targetCompatibility = '1.8'
+        options.encoding = 'UTF-8'
+    }
+    def probe = p.tasks.create('beeJarTooltipProbeJar', Jar) {
+        dependsOn compileProbe
+        from compileProbe.destinationDir
+        destinationDir = output
+        archiveName = 'rb-bee-jar-tooltip-probe.jar'
+    }
+    def remap = p.buildscript.classLoader.loadClass('net.minecraftforge.gradle.userdev.tasks.RenameJar')
+    def mcpToSrg = p.tasks.getByName('createMcpToSrg')
+    p.tasks.create('beeJarTooltipSrgProbeJar', remap) {
+        dependsOn probe, mcpToSrg
+        input probe.archivePath
+        mappings mcpToSrg.outputs.files.singleFile
+        setOutput(new File(output, 'srg/rb-bee-jar-tooltip-probe.jar'))
+        setClasspath(compileProbe.classpath)
+        setArgs(['--in-jar', '{input}', '--out-jar', '{output}', '--srg-in', '{mappings}', '--live'])
+    }
+}

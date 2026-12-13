@@ -1,0 +1,34 @@
+import org.gradle.api.tasks.bundling.Jar
+
+// Optional stock-SRG client witness. No production classes or resources are packaged.
+gradle.projectsEvaluated {
+    def p = gradle.rootProject
+    if (!p.hasProperty('portWorkDir')) throw new GradleException('Set an external -PportWorkDir')
+    def repo = p.projectDir.canonicalFile.toPath()
+    def scratch = p.file(p.property('portWorkDir')).canonicalFile.toPath()
+    if (scratch.startsWith(repo) || repo.startsWith(scratch)) throw new GradleException('Use external build scratch')
+    def output = new File(p.buildDir, 'bee-geometry-pack-probe')
+    def compileProbe = p.tasks.create('compileBeeGeometryPackProbe', JavaCompile) {
+        source p.file('src/beeGeometryPackSmoke/BeeGeometryPackProbe.java')
+        classpath = p.sourceSets.main.compileClasspath // Vanilla static owners; production is observed reflectively.
+        destinationDir = new File(output, 'classes')
+        sourceCompatibility = targetCompatibility = '1.8'
+        options.encoding = 'UTF-8'
+    }
+    def probe = p.tasks.create('beeGeometryPackProbeJar', Jar) {
+        dependsOn compileProbe
+        from compileProbe.destinationDir
+        destinationDir = output
+        archiveName = 'rb-bee-geometry-pack-probe.jar'
+    }
+    def mcpToSrg = p.tasks.getByName('createMcpToSrg')
+    def remap = p.buildscript.classLoader.loadClass('net.minecraftforge.gradle.userdev.tasks.RenameJar')
+    p.tasks.create('beeGeometryPackSrgProbeJar', remap) {
+        dependsOn probe, mcpToSrg
+        input probe.archivePath
+        mappings mcpToSrg.outputs.files.singleFile
+        setOutput(new File(output, 'srg/rb-bee-geometry-pack-probe.jar'))
+        setClasspath(compileProbe.classpath)
+        setArgs(['--in-jar', '{input}', '--out-jar', '{output}', '--srg-in', '{mappings}', '--live'])
+    }
+}

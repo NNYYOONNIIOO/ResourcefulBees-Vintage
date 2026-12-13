@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "scope": "Natural unassigned block flower visits in Forge; real OpenAL source parameters, not speaker output. The pinned 26.3 client supplies parsed range/linear attenuation semantics; no 26.3 world or client playback. Does not compare sound scheduling, UI subtitles or manual-mode AI.",
+  "reference_sha256": "920b703e07419fb3557ca76dbf4817cf233e6956969a2b0fa450149834aea147",
+  "ffd_clip_sha1": {
+    "53ee00500a91a529c0fcab499cc04d0b1dc1c1f99b0ee6ab23467644577e6f59": {
+      "farmers_future_delight:mob/bee/pollinate1": "0185a95af09199750da74d9ac8b61fd5f9e351ae",
+      "farmers_future_delight:mob/bee/pollinate2": "cac18dd78797e5396d38bf8856f4b615ee3dd94c",
+      "farmers_future_delight:mob/bee/pollinate3": "d5643d66f5c0b412f2213c7d6ac63d961244967a",
+      "farmers_future_delight:mob/bee/pollinate4": "20b3a807754f6daf5778057c94bcc898d97884b9"
+    },
+    "6bf5dce03cca58b9e0a448df329a9401f6b4215b639010e700634f2099e31b76": {
+      "farmers_future_delight:mob/bee/pollinate1": "0185a95af09199750da74d9ac8b61fd5f9e351ae",
+      "farmers_future_delight:mob/bee/pollinate2": "cac18dd78797e5396d38bf8856f4b615ee3dd94c",
+      "farmers_future_delight:mob/bee/pollinate3": "d5643d66f5c0b412f2213c7d6ac63d961244967a",
+      "farmers_future_delight:mob/bee/pollinate4": "20b3a807754f6daf5778057c94bcc898d97884b9"
+    }
+  },
+  "baseline": [
+    {
+      "ffd": "1.7.0",
+      "ffd_curse_file": 9963505,
+      "artifacts": {
+        "port": "9aaeff42bf445b06d1b4b046974444e7a2e443379230c3c262d17b723ebc774e",
+        "probe": "224923058edbe4c10cf41ccd070251374215bf95b6498f08037efc170c965fe2",
+        "ffd": "53ee00500a91a529c0fcab499cc04d0b1dc1c1f99b0ee6ab23467644577e6f59"
+      },
+      "receipt_sha256": "ad85037ff4003569fb3797c5ca3342a3924194bd00bcf1e0954d3753fa96aa4b",
+      "frames": [
+        {
+          "stage": "resourceful-far",
+          "worldTicks": 344,
+          "source": {
+            "event": "farmers_future_delight:entity.bee.pollinate",
+            "clip": "farmers_future_delight:mob/bee/pollinate4",
+            "category": "neutral",
+            "backend": "paulscode.sound.libraries.LibraryLWJGLOpenAL",
+            "x": 969.125,
+            "z": 26.75,
+            "distance": 14.390536,
+            "radius": 16.0,
+            "gain": 0.10059148,
+            "volume": 0.8,
+            "pitch": 1.0,
+            "attenuation": 2
+          }
+        },
+        {
+          "stage": "resourceful-near",
+          "worldTicks": 470,
+          "source": {
+            "event": "farmers_future_delight:entity.bee.pollinate",
+            "clip": "farmers_future_delight:mob/bee/pollinate1",
+            "category": "neutral",
+            "backend": "paulscode.sound.libraries.LibraryLWJGLOpenAL",
+            "x": 969.625,
+            "z": 26.75,
+            "distance": 5.912912,
+            "radius": 16.0,
+            "gain": 0.630443,
+            "volume": 0.8,
+            "pitch": 1.0,
+            "attenuation": 2
+          }
+        },
+        {
+          "stage": "ffd-near",
+          "worldTicks": 603,
+          "source": {
+            "event": "farmers_future_delight:entity.bee.pollinate",
+            "clip": "farmers_future_delight:mob/bee/pollinate4",
+            "category": "neutral",
+            "backend": "paulscode.sound.libraries.LibraryLWJGLOpenAL",
+            "x": 969.375,
+            "z": 36.125,
+            "distance": 6.2378407,
+            "radius": 16.0,
+            "gain": 0.61013496,
+            "volume": 0.8,
+            "pitch": 1.0,
+            "attenuation": 2
+          }
+        }
+      ]
+    },
+    {
+      "ffd": "1.7.1",
+      "ffd_curse_file": 9983436,
+      "artifacts": {
+        "port": "9aaeff42bf445b06d1b4b046974444e7a2e443379230c3c262d17b723ebc774e",
+        "probe": "224923058edbe4c10cf41ccd070251374215bf95b6498f08037efc170c965fe2",
+        "ffd": "6bf5dce03cca58b9e0a448df329a9401f6b4215b639010e700634f2099e31b76"
+      },
+      "receipt_sha256": "9678042c469e4bb45dbd6bb7e2775082920a42d87f96e96f4ffc965959cbeb49",
+      "frames": [
+        {
+          "stage": "resourceful-far",
+          "worldTicks": 277,
+          "source": {
+            "event": "farmers_future_delight:entity.bee.pollinate",
+            "clip": "farmers_future_delight:mob/bee/pollinate4",
+            "category": "neutral",
+            "backend": "paulscode.sound.libraries.LibraryLWJGLOpenAL",
+            "x": 969.375,
+            "z": 26.5,
+            "distance": 14.1386,
+            "radius": 16.0,
+            "gain": 0.11633748,
+            "volume": 0.8,
+            "pitch": 1.0,
+            "attenuation": 2
+          }
+        },
+        {
+          "stage": "resourceful-near",
+          "worldTicks": 413,
+          "source": {
+            "event": "farmers_future_delight:entity.bee.pollinate",
+            "clip": "farmers_future_delight:mob/bee/pollinate4",
+            "category": "neutral",
+            "backend": "paulscode.sound.libraries.LibraryLWJGLOpenAL",
+            "x": 969.375,
+            "z": 26.625,
+            "distance": 6.157569,
+            "radius": 16.0,
+            "gain": 0.61515194,
+            "volume": 0.8,
+            "pitch": 1.0,
+            "attenuation": 2
+          }
+        },
+        {
+          "stage": "ffd-near",
+          "worldTicks": 507,
+          "source": {
+            "event": "farmers_future_delight:entity.bee.pollinate",
+            "clip": "farmers_future_delight:mob/bee/pollinate2",
+            "category": "neutral",
+            "backend": "paulscode.sound.libraries.LibraryLWJGLOpenAL",
+            "x": 969.375,
+            "z": 36.375,
+            "distance": 6.2278132,
+            "radius": 16.0,
+            "gain": 0.61076164,
+            "volume": 0.8,
+            "pitch": 1.0,
+            "attenuation": 2
+          }
+        }
+      ]
+    }
+  ],
+  "candidates": [],
+  "passed": null
+}

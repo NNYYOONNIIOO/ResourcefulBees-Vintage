@@ -1,0 +1,15 @@
+{
+  "type": "forge:ore_shapeless",
+  "ingredients": [
+    {
+      "type": "forge:ore_dict",
+      "ore": "logWood"
+    },
+    {
+      "item": "resourcefulbees:wax"
+    }
+  ],
+  "result": {
+    "item": "resourcefulbees:waxed_log"
+  }
+}

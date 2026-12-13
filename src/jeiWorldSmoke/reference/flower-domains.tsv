@@ -1,0 +1,32 @@
+bee	block_tag	entity_tag	block_ids	entity_ids
+resourcefulbees:abbee_bee	minecraft:beds	-	minecraft:black_bed,minecraft:blue_bed,minecraft:brown_bed,minecraft:cyan_bed,minecraft:gray_bed,minecraft:green_bed,minecraft:light_blue_bed,minecraft:light_gray_bed,minecraft:lime_bed,minecraft:magenta_bed,minecraft:orange_bed,minecraft:pink_bed,minecraft:purple_bed,minecraft:red_bed,minecraft:white_bed,minecraft:yellow_bed	
+resourcefulbees:beeper_bee	minecraft:flowers	-	minecraft:allium,minecraft:azure_bluet,minecraft:blue_orchid,minecraft:cactus_flower,minecraft:cherry_leaves,minecraft:chorus_flower,minecraft:closed_eyeblossom,minecraft:cornflower,minecraft:dandelion,minecraft:flowering_azalea,minecraft:flowering_azalea_leaves,minecraft:golden_dandelion,minecraft:lilac,minecraft:lily_of_the_valley,minecraft:mangrove_propagule,minecraft:open_eyeblossom,minecraft:orange_tulip,minecraft:oxeye_daisy,minecraft:peony,minecraft:pink_petals,minecraft:pink_tulip,minecraft:pitcher_plant,minecraft:poppy,minecraft:red_tulip,minecraft:rose_bush,minecraft:spore_blossom,minecraft:sunflower,minecraft:torchflower,minecraft:white_tulip,minecraft:wildflowers,minecraft:wither_rose	
+resourcefulbees:brown_mushroom_bee	-	-	minecraft:brown_mushroom	
+resourcefulbees:coal_bee	-	-	minecraft:coal_block	
+resourcefulbees:courier_bee	minecraft:flowers	-	minecraft:allium,minecraft:azure_bluet,minecraft:blue_orchid,minecraft:cactus_flower,minecraft:cherry_leaves,minecraft:chorus_flower,minecraft:closed_eyeblossom,minecraft:cornflower,minecraft:dandelion,minecraft:flowering_azalea,minecraft:flowering_azalea_leaves,minecraft:golden_dandelion,minecraft:lilac,minecraft:lily_of_the_valley,minecraft:mangrove_propagule,minecraft:open_eyeblossom,minecraft:orange_tulip,minecraft:oxeye_daisy,minecraft:peony,minecraft:pink_petals,minecraft:pink_tulip,minecraft:pitcher_plant,minecraft:poppy,minecraft:red_tulip,minecraft:rose_bush,minecraft:spore_blossom,minecraft:sunflower,minecraft:torchflower,minecraft:white_tulip,minecraft:wildflowers,minecraft:wither_rose	
+resourcefulbees:crimson_fungus_bee	minecraft:mushroom_grow_block	-		
+resourcefulbees:diamond_bee	c:storage_blocks/diamond	-	minecraft:diamond_block	
+resourcefulbees:dragon_bee	-	-	minecraft:obsidian	
+resourcefulbees:dungeon_bee	-	-	minecraft:spawner	
+resourcefulbees:emerald_bee	c:storage_blocks/emerald	-	minecraft:emerald_block	
+resourcefulbees:ender_bee	-	-	minecraft:chorus_flower	
+resourcefulbees:gold_bee	c:storage_blocks/gold	-	minecraft:gold_block	
+resourcefulbees:icy_bee	-	-	minecraft:water	
+resourcefulbees:iron_bee	c:storage_blocks/iron	-	minecraft:iron_block	
+resourcefulbees:kitten_bee	minecraft:beds	-	minecraft:black_bed,minecraft:blue_bed,minecraft:brown_bed,minecraft:cyan_bed,minecraft:gray_bed,minecraft:green_bed,minecraft:light_blue_bed,minecraft:light_gray_bed,minecraft:lime_bed,minecraft:magenta_bed,minecraft:orange_bed,minecraft:pink_bed,minecraft:purple_bed,minecraft:red_bed,minecraft:white_bed,minecraft:yellow_bed	
+resourcefulbees:lapis_bee	c:storage_blocks/lapis	-	minecraft:lapis_block	
+resourcefulbees:nether_quartz_bee	c:storage_blocks/quartz	-		
+resourcefulbees:netherite_bee	c:storage_blocks/netherite	-	minecraft:netherite_block	
+resourcefulbees:oreo_bee	minecraft:flowers	-	minecraft:allium,minecraft:azure_bluet,minecraft:blue_orchid,minecraft:cactus_flower,minecraft:cherry_leaves,minecraft:chorus_flower,minecraft:closed_eyeblossom,minecraft:cornflower,minecraft:dandelion,minecraft:flowering_azalea,minecraft:flowering_azalea_leaves,minecraft:golden_dandelion,minecraft:lilac,minecraft:lily_of_the_valley,minecraft:mangrove_propagule,minecraft:open_eyeblossom,minecraft:orange_tulip,minecraft:oxeye_daisy,minecraft:peony,minecraft:pink_petals,minecraft:pink_tulip,minecraft:pitcher_plant,minecraft:poppy,minecraft:red_tulip,minecraft:rose_bush,minecraft:spore_blossom,minecraft:sunflower,minecraft:torchflower,minecraft:white_tulip,minecraft:wildflowers,minecraft:wither_rose	
+resourcefulbees:pigman_bee	-	-	minecraft:nether_wart	
+resourcefulbees:red_mushroom_bee	minecraft:mushroom_grow_block	-		
+resourcefulbees:redstone_bee	c:storage_blocks/redstone	-	minecraft:redstone_block	
+resourcefulbees:rgbee_bee	minecraft:flowers	-	minecraft:allium,minecraft:azure_bluet,minecraft:blue_orchid,minecraft:cactus_flower,minecraft:cherry_leaves,minecraft:chorus_flower,minecraft:closed_eyeblossom,minecraft:cornflower,minecraft:dandelion,minecraft:flowering_azalea,minecraft:flowering_azalea_leaves,minecraft:golden_dandelion,minecraft:lilac,minecraft:lily_of_the_valley,minecraft:mangrove_propagule,minecraft:open_eyeblossom,minecraft:orange_tulip,minecraft:oxeye_daisy,minecraft:peony,minecraft:pink_petals,minecraft:pink_tulip,minecraft:pitcher_plant,minecraft:poppy,minecraft:red_tulip,minecraft:rose_bush,minecraft:spore_blossom,minecraft:sunflower,minecraft:torchflower,minecraft:white_tulip,minecraft:wildflowers,minecraft:wither_rose	
+resourcefulbees:skeleton_bee	-	-	minecraft:bone_block	
+resourcefulbees:slimy_bee	c:mushrooms	-	minecraft:brown_mushroom,minecraft:red_mushroom	
+resourcefulbees:starry_bee	-	-	minecraft:beacon	
+resourcefulbees:warped_fungus_bee	minecraft:mushroom_grow_block	-		
+resourcefulbees:wither_bee	-	-	minecraft:wither_rose	
+resourcefulbees:yeti_bee	minecraft:flowers	-	minecraft:allium,minecraft:azure_bluet,minecraft:blue_orchid,minecraft:cactus_flower,minecraft:cherry_leaves,minecraft:chorus_flower,minecraft:closed_eyeblossom,minecraft:cornflower,minecraft:dandelion,minecraft:flowering_azalea,minecraft:flowering_azalea_leaves,minecraft:golden_dandelion,minecraft:lilac,minecraft:lily_of_the_valley,minecraft:mangrove_propagule,minecraft:open_eyeblossom,minecraft:orange_tulip,minecraft:oxeye_daisy,minecraft:peony,minecraft:pink_petals,minecraft:pink_tulip,minecraft:pitcher_plant,minecraft:poppy,minecraft:red_tulip,minecraft:rose_bush,minecraft:spore_blossom,minecraft:sunflower,minecraft:torchflower,minecraft:white_tulip,minecraft:wildflowers,minecraft:wither_rose	
+resourcefulbees:zombee_bee	minecraft:bee_growables	-	minecraft:beetroots,minecraft:carrots,minecraft:cave_vines,minecraft:cave_vines_plant,minecraft:melon_stem,minecraft:pitcher_crop,minecraft:potatoes,minecraft:pumpkin_stem,minecraft:sweet_berry_bush,minecraft:torchflower_crop,minecraft:wheat	
+PASS RB26 DEFAULT FLOWER DOMAINS

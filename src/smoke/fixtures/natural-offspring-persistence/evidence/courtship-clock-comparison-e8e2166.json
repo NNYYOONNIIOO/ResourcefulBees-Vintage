@@ -1,0 +1,605 @@
+{
+  "schema": 1,
+  "passed": true,
+  "forge": "14.23.5.2859",
+  "java": "1.8.0_202",
+  "inputs_sha256": {
+    "forge_installer": "dbba1cd1bf34a4b82148bac50a6150f63ffcb2d5dc7d88a0508c27fdcff15b76",
+    "private_launcher": "7de97e7699830251e64e43cb5dd36f4b06bdb6154c7fce65ea1f0e0bca083c21",
+    "java_executable": "c2d63ebea9083233fd24d0b6f149655311592b17bff684e252b8e73b14809f47"
+  },
+  "probe_sha256": "f22ca108701045bcdb5cc8ebc79c0cf4a396f27d2140cfd044391191a1f1255a",
+  "build_and_packaging": {
+    "junit": {
+      "tests": 474,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "identical_asset_members": 1304,
+    "changed_release_members": [
+      "com/teamresourceful/resourcefulbees/entity/BeeInContainer.class",
+      "com/teamresourceful/resourcefulbees/hive/HiveOccupant.class",
+      "com/teamresourceful/resourcefulbees/hive/TileResourcefulNest.class"
+    ],
+    "tool_tests": 17,
+    "build_log_sha256": "8f96785f25053cc614b0d0d8c5b7727ff9ddef034bba25d380bae0999f9a51e6"
+  },
+  "donor_reference": {
+    "version": "Minecraft 26.3 / Resourceful Bees 2.0.1-alpha.1",
+    "method": "Hash-pinned vanilla JAR javap and local Resourceful Bees source inspection; no donor world launch.",
+    "vanilla_inner_jar_sha256": "a362163eec5d1612d520772bc16e5b39c09e3b234fdc045f56bf544284ee8ae6",
+    "rb_source_sha256": {
+      "components/Occupant.java": "fc8e9241d4de5bfc2c6adf81f5f67fb4646e854e381c626c14e76d36ff9f6443",
+      "entities/entity/CustomBeeEntity.java": "310014066aaad92511de49811c8c05a9bd6b74809b5f2a10572588713465ef4a",
+      "blockentities/TieredBeehiveBlockEntity.java": "6783e8370566709749a96f03f1393e42388f5d06e59e32a4e3707dab368d0c01"
+    },
+    "dispatch": {
+      "tiered_hive": [
+        "BeehiveBlockEntity$Occupant.setBeeReleaseData → Bee.setInLoveTime",
+        "CustomBeeEntity overrides setInLoveTime with no effect; native Bee applies the deduction."
+      ],
+      "custom_storage": [
+        "Occupant.setBeeReleaseData → Bee.setInLoveTime; if custom, then CustomBeeEntity.setLoveTime",
+        "The second method writes via the superclass, so both kinds of bee apply exactly one deduction."
+      ]
+    }
+  },
+  "runs": {
+    "baseline_controller": {
+      "port_commit": "53fc912e9bc85dd888e4a9004384936f91f723bb",
+      "port_sha256": "a0d60357beff8c043a845a205f04d427dd999c5fb2c456a902a369f12b7f02ae",
+      "ffd_version": "1.7.0",
+      "ffd_curse_file": 9963505,
+      "ffd_sha256": "53ee00500a91a529c0fcab499cc04d0b1dc1c1f99b0ee6ab23467644577e6f59",
+      "passed": false,
+      "raw_receipt_sha256": "596b4d80c5c6252c7a8fc981fbfccb6663044b52002f6a8f25f55c19610da584",
+      "exit_codes": {
+        "write": 0,
+        "reopen": 0
+      },
+      "private_runtime_removed": true
+    },
+    "baseline_storage": {
+      "port_commit": "53fc912e9bc85dd888e4a9004384936f91f723bb",
+      "port_sha256": "a0d60357beff8c043a845a205f04d427dd999c5fb2c456a902a369f12b7f02ae",
+      "ffd_version": "1.7.0",
+      "ffd_curse_file": 9963505,
+      "ffd_sha256": "53ee00500a91a529c0fcab499cc04d0b1dc1c1f99b0ee6ab23467644577e6f59",
+      "passed": false,
+      "raw_receipt_sha256": "179a4f48db858a6b2175042f624051685b3280fbb6c1c88e7180a8e249f37186",
+      "exit_codes": {
+        "write": 0
+      },
+      "private_runtime_removed": true
+    },
+    "fixed_ffd_1_7_0": {
+      "port_commit": "e8e2166667fdeb15a2d8c4d56b8efbaf33acabba",
+      "port_sha256": "c4965b4023e539b787db0cb066b0fd2b0ce55dfaa2c5797e276d8155e3a40f08",
+      "ffd_version": "1.7.0",
+      "ffd_curse_file": 9963505,
+      "ffd_sha256": "53ee00500a91a529c0fcab499cc04d0b1dc1c1f99b0ee6ab23467644577e6f59",
+      "passed": true,
+      "raw_receipt_sha256": "0c1564d801d40f169e54d2e10256ed15878381e0946c1724792782214105fd9e",
+      "exit_codes": {
+        "write": 0,
+        "reopen": 0
+      },
+      "private_runtime_removed": true
+    },
+    "fixed_ffd_1_7_1": {
+      "port_commit": "e8e2166667fdeb15a2d8c4d56b8efbaf33acabba",
+      "port_sha256": "c4965b4023e539b787db0cb066b0fd2b0ce55dfaa2c5797e276d8155e3a40f08",
+      "ffd_version": "1.7.1",
+      "ffd_curse_file": 9983436,
+      "ffd_sha256": "6bf5dce03cca58b9e0a448df329a9401f6b4215b639010e700634f2099e31b76",
+      "passed": true,
+      "raw_receipt_sha256": "c0af6a1119f27e8e34734c29b6851a8b9ad195c5601aad361db971c86f2aba1f",
+      "exit_codes": {
+        "write": 0,
+        "reopen": 0
+      },
+      "private_runtime_removed": true
+    },
+    "fixed_interrupted_ffd_1_7_1": {
+      "port_commit": "e8e2166667fdeb15a2d8c4d56b8efbaf33acabba",
+      "port_sha256": "c4965b4023e539b787db0cb066b0fd2b0ce55dfaa2c5797e276d8155e3a40f08",
+      "ffd_version": "1.7.1",
+      "ffd_curse_file": 9983436,
+      "ffd_sha256": "6bf5dce03cca58b9e0a448df329a9401f6b4215b639010e700634f2099e31b76",
+      "passed": true,
+      "raw_receipt_sha256": "237614733deebf2e3ef4a1592b724268a296e00f14bcb891d50e4c73a8bb8536",
+      "exit_codes": {
+        "write": 86,
+        "reopen": 0
+      },
+      "private_runtime_removed": true
+    }
+  },
+  "storage_cases": {
+    "apiary_courting": {
+      "route": "apiary",
+      "phase": "COURTING",
+      "worldTicks": 300,
+      "storageTicks": 300,
+      "expectedAge": 0,
+      "expectedLove": 300,
+      "initialLove": 600,
+      "baseline_love": 0,
+      "fixed_ffd_1_7_0_love": 300,
+      "fixed_ffd_1_7_1_love": 300,
+      "lock_feed_and_attribution_unchanged": true
+    },
+    "apiary_locked": {
+      "route": "apiary",
+      "phase": "LOCKED",
+      "worldTicks": 300,
+      "storageTicks": 300,
+      "expectedAge": -6,
+      "expectedLove": 0,
+      "initialLove": 0,
+      "baseline_love": 0,
+      "fixed_ffd_1_7_0_love": 0,
+      "fixed_ffd_1_7_1_love": 0,
+      "lock_feed_and_attribution_unchanged": true
+    },
+    "apiary_unlocked": {
+      "route": "apiary",
+      "phase": "UNLOCKED",
+      "worldTicks": 300,
+      "storageTicks": 300,
+      "expectedAge": 0,
+      "expectedLove": 0,
+      "initialLove": 0,
+      "baseline_love": 0,
+      "fixed_ffd_1_7_0_love": 0,
+      "fixed_ffd_1_7_1_love": 0,
+      "lock_feed_and_attribution_unchanged": true
+    },
+    "box_courting": {
+      "route": "box",
+      "phase": "COURTING",
+      "worldTicks": 12,
+      "storageTicks": 12,
+      "expectedAge": 0,
+      "expectedLove": 588,
+      "initialLove": 600,
+      "baseline_love": 576,
+      "fixed_ffd_1_7_0_love": 588,
+      "fixed_ffd_1_7_1_love": 588,
+      "lock_feed_and_attribution_unchanged": true
+    },
+    "box_locked": {
+      "route": "box",
+      "phase": "LOCKED",
+      "worldTicks": 12,
+      "storageTicks": 12,
+      "expectedAge": -6,
+      "expectedLove": 0,
+      "initialLove": 0,
+      "baseline_love": 0,
+      "fixed_ffd_1_7_0_love": 0,
+      "fixed_ffd_1_7_1_love": 0,
+      "lock_feed_and_attribution_unchanged": true
+    },
+    "box_unlocked": {
+      "route": "box",
+      "phase": "UNLOCKED",
+      "worldTicks": 12,
+      "storageTicks": 12,
+      "expectedAge": 0,
+      "expectedLove": 0,
+      "initialLove": 0,
+      "baseline_love": 0,
+      "fixed_ffd_1_7_0_love": 0,
+      "fixed_ffd_1_7_1_love": 0,
+      "lock_feed_and_attribution_unchanged": true
+    },
+    "ffd_jar_courting": {
+      "route": "ffd_jar",
+      "phase": "COURTING",
+      "worldTicks": 12,
+      "storageTicks": 12,
+      "expectedAge": 0,
+      "expectedLove": 588,
+      "initialLove": 600,
+      "baseline_love": 588,
+      "fixed_ffd_1_7_0_love": 588,
+      "fixed_ffd_1_7_1_love": 588,
+      "lock_feed_and_attribution_unchanged": true
+    },
+    "ffd_jar_locked": {
+      "route": "ffd_jar",
+      "phase": "LOCKED",
+      "worldTicks": 12,
+      "storageTicks": 12,
+      "expectedAge": -6,
+      "expectedLove": 0,
+      "initialLove": 0,
+      "baseline_love": 0,
+      "fixed_ffd_1_7_0_love": 0,
+      "fixed_ffd_1_7_1_love": 0,
+      "lock_feed_and_attribution_unchanged": true
+    },
+    "ffd_nest_courting": {
+      "route": "ffd_nest",
+      "phase": "COURTING",
+      "worldTicks": 12,
+      "storageTicks": 24,
+      "expectedAge": 0,
+      "expectedLove": 576,
+      "initialLove": 600,
+      "baseline_love": 576,
+      "fixed_ffd_1_7_0_love": 576,
+      "fixed_ffd_1_7_1_love": 576,
+      "lock_feed_and_attribution_unchanged": true
+    },
+    "flow_courting": {
+      "route": "flow",
+      "phase": "COURTING",
+      "worldTicks": 300,
+      "storageTicks": 300,
+      "expectedAge": 0,
+      "expectedLove": 300,
+      "initialLove": 600,
+      "baseline_love": 0,
+      "fixed_ffd_1_7_0_love": 300,
+      "fixed_ffd_1_7_1_love": 300,
+      "lock_feed_and_attribution_unchanged": true
+    },
+    "flow_locked": {
+      "route": "flow",
+      "phase": "LOCKED",
+      "worldTicks": 300,
+      "storageTicks": 300,
+      "expectedAge": -6,
+      "expectedLove": 0,
+      "initialLove": 0,
+      "baseline_love": 0,
+      "fixed_ffd_1_7_0_love": 0,
+      "fixed_ffd_1_7_1_love": 0,
+      "lock_feed_and_attribution_unchanged": true
+    },
+    "flow_unlocked": {
+      "route": "flow",
+      "phase": "UNLOCKED",
+      "worldTicks": 300,
+      "storageTicks": 300,
+      "expectedAge": 0,
+      "expectedLove": 0,
+      "initialLove": 0,
+      "baseline_love": 0,
+      "fixed_ffd_1_7_0_love": 0,
+      "fixed_ffd_1_7_1_love": 0,
+      "lock_feed_and_attribution_unchanged": true
+    },
+    "jar_courting": {
+      "route": "jar",
+      "phase": "COURTING",
+      "worldTicks": 12,
+      "storageTicks": 12,
+      "expectedAge": 0,
+      "expectedLove": 588,
+      "initialLove": 600,
+      "baseline_love": 576,
+      "fixed_ffd_1_7_0_love": 588,
+      "fixed_ffd_1_7_1_love": 588,
+      "lock_feed_and_attribution_unchanged": true
+    },
+    "jar_locked": {
+      "route": "jar",
+      "phase": "LOCKED",
+      "worldTicks": 12,
+      "storageTicks": 12,
+      "expectedAge": -6,
+      "expectedLove": 0,
+      "initialLove": 0,
+      "baseline_love": 0,
+      "fixed_ffd_1_7_0_love": 0,
+      "fixed_ffd_1_7_1_love": 0,
+      "lock_feed_and_attribution_unchanged": true
+    },
+    "jar_unlocked": {
+      "route": "jar",
+      "phase": "UNLOCKED",
+      "worldTicks": 12,
+      "storageTicks": 12,
+      "expectedAge": 0,
+      "expectedLove": 0,
+      "initialLove": 0,
+      "baseline_love": 0,
+      "fixed_ffd_1_7_0_love": 0,
+      "fixed_ffd_1_7_1_love": 0,
+      "lock_feed_and_attribution_unchanged": true
+    },
+    "nest_courting": {
+      "route": "nest",
+      "phase": "COURTING",
+      "worldTicks": 12,
+      "storageTicks": 24,
+      "expectedAge": 0,
+      "expectedLove": 600,
+      "initialLove": 600,
+      "baseline_love": 576,
+      "fixed_ffd_1_7_0_love": 600,
+      "fixed_ffd_1_7_1_love": 600,
+      "lock_feed_and_attribution_unchanged": true
+    },
+    "nest_locked": {
+      "route": "nest",
+      "phase": "LOCKED",
+      "worldTicks": 12,
+      "storageTicks": 24,
+      "expectedAge": -6,
+      "expectedLove": 0,
+      "initialLove": 0,
+      "baseline_love": 0,
+      "fixed_ffd_1_7_0_love": 0,
+      "fixed_ffd_1_7_1_love": 0,
+      "lock_feed_and_attribution_unchanged": true
+    },
+    "nest_unlocked": {
+      "route": "nest",
+      "phase": "UNLOCKED",
+      "worldTicks": 12,
+      "storageTicks": 24,
+      "expectedAge": 0,
+      "expectedLove": 0,
+      "initialLove": 0,
+      "baseline_love": 0,
+      "fixed_ffd_1_7_0_love": 0,
+      "fixed_ffd_1_7_1_love": 0,
+      "lock_feed_and_attribution_unchanged": true
+    }
+  },
+  "controller_cases": {
+    "baseline_controller": {
+      "explicit_world_tick": 99,
+      "disk_world_tick": 108,
+      "disk_chunk": {
+        "region": "r.1.0.mca",
+        "x": 62,
+        "z": 1,
+        "lastUpdate": 108
+      },
+      "saved_occupant": {
+        "x": 1005,
+        "y": 73,
+        "z": 27,
+        "ticks": 33,
+        "threshold": 150,
+        "colony": "a261ba58-491a-4424-af17-878c4d98b85b",
+        "bee": {
+          "uuid": "a84d2675-ad7f-45d1-b09d-1bfb678f52ea",
+          "species": "resourcefulbees:courier_bee",
+          "loveCause": "a8fb2f3d-07bf-3248-82a1-a47e36c3a899",
+          "age": 0,
+          "inLove": 600,
+          "feedCount": 1,
+          "persistent": true,
+          "ticksExisted": null
+        },
+        "locked": true
+      },
+      "release": {
+        "worldTick": 225,
+        "openedAt": 148,
+        "heldAt": 149,
+        "joinedAt": 150,
+        "joinCount": 1,
+        "confirmedLive": false,
+        "ageLocked": true,
+        "bee": {
+          "uuid": "a84d2675-ad7f-45d1-b09d-1bfb678f52ea",
+          "species": "resourcefulbees:courier_bee",
+          "loveCause": "a8fb2f3d-07bf-3248-82a1-a47e36c3a899",
+          "age": 0,
+          "inLove": 300,
+          "feedCount": 1,
+          "persistent": true,
+          "ticksExisted": 0
+        }
+      },
+      "write_reopen_world_hashes_match": true,
+      "world_sha256_before_reopen": {
+        "level.dat": "c796b5f64c82b5dd0d30a398d1b38764cfd768c8b4f0b579e8dcb79a29aeaf07",
+        "region/r.-1.-1.mca": "f03d498983abd4afee7d5d78faff5a86d8633f69e1ca6a41a16f9d83c9e9582d",
+        "region/r.-1.0.mca": "9f3ec9ee0335edfce396947b327577eea05e190d20c1ac3f9766fedba4f5faab",
+        "region/r.0.-1.mca": "eb5e4b2f3f0e1c09a02b0bbd650e5915b0b79c3dd9f15c38f69393739bf1271b",
+        "region/r.0.0.mca": "54b2c1a59344aad432cfcb7949f19785df943ce3a8ce7d3e3b400406405050b5",
+        "region/r.0.1.mca": "a51d66e3ba9d780a3e02801526efc6d6ae8b4192722210278cdc2bbb8a3e2241",
+        "region/r.1.-1.mca": "ea2ba270ce6e709f81432c9f058a43d07ed98b9f3a61e3b6151e2dd430e3e804",
+        "region/r.1.0.mca": "005804fe879348fb6862581ad8e98b8b4612c8fcee27fbf5cf4344e7ae29c112",
+        "region/r.1.1.mca": "2c6407193a8802428e34e6a6bb20e5d9852c9040ebf69e05a254f599cff58fb6",
+        "region/r.2.-1.mca": "5de3cd65aa113afcb6c5ce3915fb36824ad7f5983e88d13b4ace1a4b37b8b8e4",
+        "region/r.2.0.mca": "6780c53be20e40ed8942503035bb259df511aa19f07318760111239a2a43a01b"
+      }
+    },
+    "fixed_ffd_1_7_0": {
+      "explicit_world_tick": 409,
+      "disk_world_tick": 410,
+      "disk_chunk": {
+        "region": "r.1.0.mca",
+        "x": 62,
+        "z": 1,
+        "lastUpdate": 410
+      },
+      "saved_occupant": {
+        "x": 1001,
+        "y": 73,
+        "z": 27,
+        "ticks": 25,
+        "threshold": 150,
+        "colony": "b992d970-8a46-4296-8a1f-842383a48687",
+        "bee": {
+          "uuid": "21797d85-7ee2-4ed7-b41a-19d8e2bb823b",
+          "species": "resourcefulbees:courier_bee",
+          "loveCause": "a8fb2f3d-07bf-3248-82a1-a47e36c3a899",
+          "age": 0,
+          "inLove": 600,
+          "feedCount": 1,
+          "persistent": true,
+          "ticksExisted": null
+        },
+        "locked": true
+      },
+      "release": {
+        "worldTick": 535,
+        "openedAt": 148,
+        "heldAt": 149,
+        "joinedAt": 150,
+        "joinCount": 1,
+        "confirmedLive": true,
+        "ageLocked": true,
+        "bee": {
+          "uuid": "21797d85-7ee2-4ed7-b41a-19d8e2bb823b",
+          "species": "resourcefulbees:courier_bee",
+          "loveCause": "a8fb2f3d-07bf-3248-82a1-a47e36c3a899",
+          "age": 0,
+          "inLove": 450,
+          "feedCount": 1,
+          "persistent": true,
+          "ticksExisted": 0
+        }
+      },
+      "write_reopen_world_hashes_match": true,
+      "world_sha256_before_reopen": {
+        "level.dat": "017fc8e10697847228a25c9fc8ba5a79acfc08ad86b64c2467cb946f9c12411b",
+        "region/r.-1.-1.mca": "106296e27e993caebd9483c4db750afed327b26412296bd6567ec2f51c594aac",
+        "region/r.-1.0.mca": "c6c1078010c1040ee2a57720a94e2f2e20be03629996615f8fe3ea54c8e08e05",
+        "region/r.0.-1.mca": "31169d8740fd33cbb5e5a8f76196bb432906f1c76a0129418926ebed7abc02c3",
+        "region/r.0.0.mca": "3d4ed95d8d6f1e2da0ee7c04ab5d214b40315836351e9482baf899ef1cabb188",
+        "region/r.0.1.mca": "0a9456d1e6bb16209e0735d2ef572dab4b35399408d8e2ee8ba16a7c40196f80",
+        "region/r.1.-1.mca": "bc4f78234f6d48156e8c8c91144bba966671708c4d2bae7fadd35a54415d9582",
+        "region/r.1.0.mca": "930cb77ec4edd58cba434a31c3f2dc5d6cdf610580d77ba2ae1f21d08d473cb5",
+        "region/r.1.1.mca": "7e2fb361868d7d688ede24f384a91e3bca2387fe310d415e0ed868d4c9786f60",
+        "region/r.2.-1.mca": "a0a58460ab0480b2f921d664310a499bbf8a4ba0d952b7df8e3976a2ac5239ad",
+        "region/r.2.0.mca": "17c7d88f30d0a388db5d9f9f6087f5494acd59f0253811092ec624b11e34abd7"
+      }
+    },
+    "fixed_ffd_1_7_1": {
+      "explicit_world_tick": 409,
+      "disk_world_tick": 419,
+      "disk_chunk": {
+        "region": "r.1.0.mca",
+        "x": 62,
+        "z": 1,
+        "lastUpdate": 419
+      },
+      "saved_occupant": {
+        "x": 1001,
+        "y": 73,
+        "z": 28,
+        "ticks": 34,
+        "threshold": 150,
+        "colony": "9b3279aa-b160-46c4-a0a8-181220879395",
+        "bee": {
+          "uuid": "6b146c7c-67f5-4f6d-93bf-a7acd47ed1bd",
+          "species": "resourcefulbees:courier_bee",
+          "loveCause": "a8fb2f3d-07bf-3248-82a1-a47e36c3a899",
+          "age": 0,
+          "inLove": 600,
+          "feedCount": 1,
+          "persistent": true,
+          "ticksExisted": null
+        },
+        "locked": true
+      },
+      "release": {
+        "worldTick": 535,
+        "openedAt": 148,
+        "heldAt": 149,
+        "joinedAt": 150,
+        "joinCount": 1,
+        "confirmedLive": true,
+        "ageLocked": true,
+        "bee": {
+          "uuid": "6b146c7c-67f5-4f6d-93bf-a7acd47ed1bd",
+          "species": "resourcefulbees:courier_bee",
+          "loveCause": "a8fb2f3d-07bf-3248-82a1-a47e36c3a899",
+          "age": 0,
+          "inLove": 450,
+          "feedCount": 1,
+          "persistent": true,
+          "ticksExisted": 0
+        }
+      },
+      "write_reopen_world_hashes_match": true,
+      "world_sha256_before_reopen": {
+        "level.dat": "29fcce9d43f6073110902180fdfa569fa740306b0acd318a6833ad3b471a0f00",
+        "region/r.-1.-1.mca": "b895517e7f88d8c4e4562f88d54126168fb9c884edfbc927a15db27cf7e56fb3",
+        "region/r.-1.0.mca": "3d781a48fcbff8cc4d6fe853976650ac2e1993e5d256737c026270f29ae31beb",
+        "region/r.0.-1.mca": "a1fa249869e276eba78b1dd45f44d36a5ff9e07ca738413aa6b8dc18198c0e1b",
+        "region/r.0.0.mca": "fec2858adbfd6cf4ff19e810bd5c280077ddaadb1b2f89140596e3c1d98fdc79",
+        "region/r.0.1.mca": "2438d4468f7a41c92c3652370fd4b5eb56694cc3206eaaf7377e0d1da7a473db",
+        "region/r.1.-1.mca": "ea72e31e25e24fd22e8c855b2581f3966bf7cb353f08ff377d54a1c92d3b66c1",
+        "region/r.1.0.mca": "263da970f3441057e68b3a616c9bb3adcb8bdf344d568e89171d05513726334f",
+        "region/r.1.1.mca": "82a9923361cc1f5f4c6ec607e9b16681e19e3a4f2c1885e45d343095742bd6fb",
+        "region/r.2.-1.mca": "d6dc525c2a9e02dd1335e81b926f68296f1eebfa43082116e970dc6eb53e0dd8",
+        "region/r.2.0.mca": "7f317ae32cb6350944e08564c47961b5cfdb9c8cd3f75b0e658176f175d32094"
+      }
+    },
+    "fixed_interrupted_ffd_1_7_1": {
+      "explicit_world_tick": 109,
+      "disk_world_tick": 109,
+      "disk_chunk": {
+        "region": "r.1.0.mca",
+        "x": 63,
+        "z": 1,
+        "lastUpdate": 109
+      },
+      "saved_occupant": {
+        "x": 1008,
+        "y": 73,
+        "z": 26,
+        "ticks": 24,
+        "threshold": 150,
+        "colony": "982a4005-e480-4830-a2e6-c89675280848",
+        "bee": {
+          "uuid": "c9329a9d-75a0-42e5-a8b9-bac3a58787e1",
+          "species": "resourcefulbees:courier_bee",
+          "loveCause": "a8fb2f3d-07bf-3248-82a1-a47e36c3a899",
+          "age": 0,
+          "inLove": 600,
+          "feedCount": 1,
+          "persistent": true,
+          "ticksExisted": null
+        },
+        "locked": true
+      },
+      "release": {
+        "worldTick": 235,
+        "openedAt": 148,
+        "heldAt": 149,
+        "joinedAt": 150,
+        "joinCount": 1,
+        "confirmedLive": true,
+        "ageLocked": true,
+        "bee": {
+          "uuid": "c9329a9d-75a0-42e5-a8b9-bac3a58787e1",
+          "species": "resourcefulbees:courier_bee",
+          "loveCause": "a8fb2f3d-07bf-3248-82a1-a47e36c3a899",
+          "age": 0,
+          "inLove": 450,
+          "feedCount": 1,
+          "persistent": true,
+          "ticksExisted": 0
+        }
+      },
+      "write_reopen_world_hashes_match": true,
+      "world_sha256_before_reopen": {
+        "level.dat": "46be387e52fe53bda7e833bdfaa0c257483ec98c10fef8bd751f4180f51b2b0d",
+        "region/r.-1.-1.mca": "8f9b26328edcf55dd45bfe2534f1c208c1bce0c4a15c0de2154df57ead09df16",
+        "region/r.-1.0.mca": "b4924c9d56eea0e5fdba2a6d24e13464a38bca35651aa5a8031c5ca9b4b2101e",
+        "region/r.0.-1.mca": "77f83029b40c16081ef6b166c80eccd25ee7fd9cebaf8f998fb9c197611ebf5f",
+        "region/r.0.0.mca": "e5e652f3cf3f3208c95b886b8281f63bce417994fde691f6a7b8557ec9cdac17",
+        "region/r.0.1.mca": "12dfc1aef4ebf56c02adc73a3078167081ac1bfb0361009678816b5997f7250d",
+        "region/r.1.-1.mca": "e6bb0363ceaa1cbb245065a10fe129f46cf4ecd8de9cb91830e5b3ab5ec7c47d",
+        "region/r.1.0.mca": "e862869fc368b04e6ced5624dc9d31f2d4e4be4345986d9fa60f906537cd646d",
+        "region/r.1.1.mca": "caf9ee3d6238a2b9937220408f3080d2eaccdd7ece1b932889b9772ce462b30f",
+        "region/r.2.-1.mca": "f09dae6946319322af128ecb47dcfd75908c27cc84c3b6e0a3f7fe0e20b5c601",
+        "region/r.2.0.mca": "907d08c07f817ae945dab597c45c213a0d4d6421ba3a1da04a3a10c716fe8842"
+      }
+    }
+  }
+}

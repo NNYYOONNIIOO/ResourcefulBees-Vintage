@@ -1,0 +1,447 @@
+{
+  "schema": "rb-natural-retarget-journey-reference-summary-v1",
+  "sourceReceipt": {
+    "file": "natural-retarget-26.3-anchor24-rerun.json",
+    "sha256": "15dc36c2f1f32d117c4229f14c5b02adbf0e99c0ad737cbe99f10a36fb0a72ff"
+  },
+  "evidence": "vanilla 26.3 with unchanged donor goals and a scope-limited adapter",
+  "passed": true,
+  "validationStartedAt": "2026-12-07T08:55:29.158+08:00",
+  "validationEndedAt": "2026-12-07T08:55:40.263+08:00",
+  "gameSession": {
+    "observationsEndedAt": "2026-12-07T00:55:38.056607500Z",
+    "center": [
+      969,
+      66,
+      26
+    ],
+    "jvmMainEnteredAt": "2026-12-07T00:55:31.962561300Z",
+    "event": "session",
+    "privateGameTest": true,
+    "operatorPosition": [
+      967.5,
+      66.0,
+      27.5
+    ],
+    "seed": 109
+  },
+  "logSha256": "97a5509a61c0999c90adee81595519ea0b738331f78a69063900400d356cd529",
+  "seed": 109,
+  "horizon": 1749,
+  "inputs": [
+    [
+      "even_id",
+      100000,
+      24,
+      "native"
+    ],
+    [
+      "odd_id",
+      100001,
+      24,
+      "native"
+    ]
+  ],
+  "pins": {
+    "bundle": "d052f14d7a173734fba553711e5b570162e2f2a313267ee31a21b975a679be64",
+    "inner": "a362163eec5d1612d520772bc16e5b39c09e3b234fdc045f56bf544284ee8ae6",
+    "annotations": "ebc7aec252ed0c7d2d04c039d7f00e69f7b86b1f493c741d67b3ef31b986b054",
+    "donor": {
+      "src/main/java/com/teamresourceful/resourcefulbees/common/entities/pathfinding/BeePathNavigation.java": "91a42518e2d90004dd55f6f636e2e074ae41381a19a87f7015c4b98ff9663681",
+      "src/main/java/com/teamresourceful/resourcefulbees/common/entities/pathfinding/BeeNodeEvaluator.java": "2485a2f4e50efc4dbf7a4db99be51a9c1df7a9b1206996689c4347e736534896",
+      "src/main/java/com/teamresourceful/resourcefulbees/common/lib/util/LevelUtils.java": "2e4b308df435daca41de4ca02815dc67693f6dad1c5bb377ccf9c8b2382516b1",
+      "src/main/java/com/teamresourceful/resourcefulbees/common/setup/data/beedata/CombatData.java": "8a22f0a3ec321e78ba676e004256076fed6a22a93e92797ee0d9eed6dba230c9",
+      "src/main/resources/data/resourcefulbees/defaults/default_bees/Diamond.json": "f9e03f916427da5df0d812be86efc8aaee5c2e66486eaae7b1002a060788fbd4",
+      "src/main/java/com/teamresourceful/resourcefulbees/common/entities/goals/ModBeePollinateGoal.java": "d67c0724abda3b5886616565b76ccd93126d383bc3e2022cc046a4825eaf5268",
+      "src/main/resources/data/resourcefulbees/defaults/default_bees/Coal.json": "0c440ffbb0a10b41a94b3b7431a082edeb2bc894dd6f1794bf4b96f76b83ef2f",
+      "src/main/java/com/teamresourceful/resourcefulbees/common/items/HoneyDipperItem.java": "97919ee0c66cf204e7221f8a6d955c15dac338b3584ff10e7a3747640f60bd62",
+      "src/main/java/com/teamresourceful/resourcefulbees/common/entities/entity/ResourcefulBee.java": "574777e8a64b9fb450c2d55059b26b4e7fa305c3d80fa406a0bd1f02e52dda76",
+      "src/main/resources/META-INF/accesstransformer.cfg": "204976e4a20767d82e6164d8aadb02439ce9f20e0556bb696d5724c5ac36b3a9",
+      "src/main/java/com/teamresourceful/resourcefulbees/common/entities/goals/BeeWanderGoal.java": "4610c2a6f87e0894ff3fdda6a6fac1c4376705b31d54bd4451b23af65053b420",
+      "src/main/java/com/teamresourceful/resourcefulbees/common/lib/util/MathUtils.java": "ad48456e5b78d551773a084ff42ce704ae6f9248bb62d8f02d051d2dc4e42d21",
+      "src/main/java/com/teamresourceful/resourcefulbees/common/lib/util/RandomPositionGenerator.java": "e11f3f03e0d3f4e08ab72180b199032e35e375fcda96aa6d71f4596488045689",
+      "src/main/java/com/teamresourceful/resourcefulbees/common/registries/RegistryHandler.java": "c0e141c6464e76f12e692531abecbc36d4cc627083f6b565e3fdfeb977084cf2",
+      "src/main/java/com/teamresourceful/resourcefulbees/common/entities/entity/CustomBeeEntity.java": "310014066aaad92511de49811c8c05a9bd6b74809b5f2a10572588713465ef4a"
+    },
+    "compiledDonorPaths": [
+      "src/main/java/com/teamresourceful/resourcefulbees/common/entities/pathfinding/BeePathNavigation.java",
+      "src/main/java/com/teamresourceful/resourcefulbees/common/entities/pathfinding/BeeNodeEvaluator.java",
+      "src/main/java/com/teamresourceful/resourcefulbees/common/entities/goals/ModBeePollinateGoal.java",
+      "src/main/java/com/teamresourceful/resourcefulbees/common/entities/goals/BeeWanderGoal.java",
+      "src/main/java/com/teamresourceful/resourcefulbees/common/lib/util/MathUtils.java",
+      "src/main/java/com/teamresourceful/resourcefulbees/common/lib/util/RandomPositionGenerator.java"
+    ],
+    "source": {
+      "retarget-journey/run-26.3-retarget-journey.py": "01a9efaf6378a4eb86c10b5a96bdb08465350a71017a6eb9d3cc818971183514",
+      "retarget-journey/RetargetJourneyReference.java": "d9e63859872c74820a924d9f906b79dc42aed53cbf1287a29d8150b69c28e294",
+      "retarget-journey/ResourcefulBee.java": "4780574521629533a397dff105376e424ce70878c654e487464331ffbc0d620b",
+      "retarget-journey/JourneyReferenceAccess.java": "02b12f09ba5ef8404b6a1ed8a91540f7bd0658edb162624e255550bfd0c7a8e7",
+      "FlightTravelReference.java": "ae8f9f38fc8c05ceaf0ace6344d97cab034c48512f315c613fc80a7e5487cc51",
+      "FlightNavigationReference.java": "c7c81b88f72dc537d1700ff05f7fab3bae81494c566aedd887a392372baa32e9",
+      "LevelUtils.java": "e90ee768a3477bb0e74d9c2c10e0cf8b4590995f592af9b139402a1e6e57d8b9",
+      "wander/UtilityClassException.java": "4f6f96c7765e3493de22f7c1fe458d431ae4970cb43b1922be175d012576f57a",
+      "pollination/BeeConfig.java": "4a7436b71a6e0922bfc9707c3898aa7d35823f4057f23317d8d2971046cd40bf",
+      "pollination/GeneralConfig.java": "604581f893b1d93b97f45c5c91dea26c9c54feb59c67a49f55230f99ca9f6e53",
+      "pollination/BeeEntityAccessor.java": "466a3aa08d20447ccb8fde7ae9290725d0188e0d52057f2112cc33db4f387a88",
+      "pollination/BeeInvoker.java": "9911b266c82f957071dd2ea8e86ce20a0fd96f57b9fbd63189fc40c7acdcd45f",
+      "flight_reference_runtime.py": "86dcdf14e5018b0d137f416194ee449af1e848dfff035ee10b773714c87c40ae"
+    }
+  },
+  "cases": {
+    "even_id": {
+      "frameCount": 1751,
+      "rawOpeningFrames": [
+        {
+          "case": "even_id",
+          "phase": "initial",
+          "tick": 0,
+          "id": 100000,
+          "age": 0,
+          "worldTick": 2834,
+          "pos": [
+            969.5,
+            66.0,
+            26.5
+          ],
+          "motion": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "yaw": 0.0,
+          "pitch": 0.0,
+          "headYaw": 4.487635,
+          "onGround": false,
+          "verticalCollision": false,
+          "horizontalCollision": false,
+          "noGravity": false,
+          "visiting": false,
+          "nectar": false,
+          "cooldown": 24,
+          "flower": [
+            971,
+            65,
+            26
+          ],
+          "home": [
+            965,
+            65,
+            28
+          ],
+          "dwell": 0,
+          "elapsed": 0,
+          "pathTarget": null,
+          "pathIndex": null,
+          "pathLength": null,
+          "pathReachable": null,
+          "pathDone": null,
+          "moveGoal": null,
+          "hoverTarget": null,
+          "moveDestination": null,
+          "speedModifier": 0.0,
+          "rng": "net.minecraft.world.level.levelgen.LegacyRandomSource"
+        },
+        {
+          "case": "even_id",
+          "phase": "tick",
+          "tick": 1,
+          "id": 100000,
+          "age": 1,
+          "worldTick": 2835,
+          "pos": [
+            969.5,
+            66.0,
+            26.5
+          ],
+          "motion": [
+            0.0,
+            -0.0728000020980835,
+            0.0
+          ],
+          "yaw": 0.0,
+          "pitch": 0.0,
+          "headYaw": 0.0,
+          "onGround": false,
+          "verticalCollision": false,
+          "horizontalCollision": false,
+          "noGravity": false,
+          "visiting": false,
+          "nectar": false,
+          "cooldown": 23,
+          "flower": [
+            971,
+            65,
+            26
+          ],
+          "home": [
+            965,
+            65,
+            28
+          ],
+          "dwell": 0,
+          "elapsed": 0,
+          "pathTarget": null,
+          "pathIndex": null,
+          "pathLength": null,
+          "pathReachable": null,
+          "pathDone": null,
+          "moveGoal": null,
+          "hoverTarget": null,
+          "moveDestination": null,
+          "speedModifier": 0.0
+        },
+        {
+          "case": "even_id",
+          "phase": "tick",
+          "tick": 2,
+          "id": 100000,
+          "age": 2,
+          "worldTick": 2836,
+          "pos": [
+            969.5,
+            66.0,
+            26.5
+          ],
+          "motion": [
+            0.0,
+            -0.0728000020980835,
+            0.0
+          ],
+          "yaw": 0.0,
+          "pitch": 0.0,
+          "headYaw": 0.0,
+          "onGround": true,
+          "verticalCollision": true,
+          "horizontalCollision": false,
+          "noGravity": false,
+          "visiting": false,
+          "nectar": false,
+          "cooldown": 22,
+          "flower": [
+            971,
+            65,
+            26
+          ],
+          "home": [
+            965,
+            65,
+            28
+          ],
+          "dwell": 0,
+          "elapsed": 0,
+          "pathTarget": null,
+          "pathIndex": null,
+          "pathLength": null,
+          "pathReachable": null,
+          "pathDone": null,
+          "moveGoal": null,
+          "hoverTarget": null,
+          "moveDestination": null,
+          "speedModifier": 0.0
+        }
+      ],
+      "eventTicks": {
+        "firstMoved": 18,
+        "firstVerticalCollision": 2,
+        "firstWander": 18,
+        "firstVisit": 32,
+        "retargeted": 32,
+        "cooldownFirst": 34,
+        "firstPostOrderWander": 36,
+        "cooldownZero": 233,
+        "secondVisit": 286,
+        "firstDwell": 834,
+        "firstDwellOver400": null,
+        "addressCleared": 1486,
+        "secondStopped": 1488,
+        "nectar": null,
+        "id": 100000,
+        "initialCooldown": 24,
+        "startTick": 2834,
+        "peakDwell": 326,
+        "finalTick": 1749,
+        "outcome": "cleared_then_stopped"
+      }
+    },
+    "odd_id": {
+      "frameCount": 1201,
+      "rawOpeningFrames": [
+        {
+          "case": "odd_id",
+          "phase": "initial",
+          "tick": 0,
+          "id": 100001,
+          "age": 0,
+          "worldTick": 4583,
+          "pos": [
+            969.5,
+            66.0,
+            26.5
+          ],
+          "motion": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "yaw": 0.0,
+          "pitch": 0.0,
+          "headYaw": 0.2845231,
+          "onGround": false,
+          "verticalCollision": false,
+          "horizontalCollision": false,
+          "noGravity": false,
+          "visiting": false,
+          "nectar": false,
+          "cooldown": 24,
+          "flower": [
+            971,
+            65,
+            26
+          ],
+          "home": [
+            965,
+            65,
+            28
+          ],
+          "dwell": 0,
+          "elapsed": 0,
+          "pathTarget": null,
+          "pathIndex": null,
+          "pathLength": null,
+          "pathReachable": null,
+          "pathDone": null,
+          "moveGoal": null,
+          "hoverTarget": null,
+          "moveDestination": null,
+          "speedModifier": 0.0,
+          "rng": "net.minecraft.world.level.levelgen.LegacyRandomSource"
+        },
+        {
+          "case": "odd_id",
+          "phase": "tick",
+          "tick": 1,
+          "id": 100001,
+          "age": 1,
+          "worldTick": 4584,
+          "pos": [
+            969.5,
+            66.0,
+            26.5
+          ],
+          "motion": [
+            0.0,
+            -0.0728000020980835,
+            0.0
+          ],
+          "yaw": 0.0,
+          "pitch": 0.0,
+          "headYaw": 0.0,
+          "onGround": false,
+          "verticalCollision": false,
+          "horizontalCollision": false,
+          "noGravity": false,
+          "visiting": false,
+          "nectar": false,
+          "cooldown": 23,
+          "flower": [
+            971,
+            65,
+            26
+          ],
+          "home": [
+            965,
+            65,
+            28
+          ],
+          "dwell": 0,
+          "elapsed": 0,
+          "pathTarget": null,
+          "pathIndex": null,
+          "pathLength": null,
+          "pathReachable": null,
+          "pathDone": null,
+          "moveGoal": null,
+          "hoverTarget": null,
+          "moveDestination": null,
+          "speedModifier": 0.0
+        },
+        {
+          "case": "odd_id",
+          "phase": "tick",
+          "tick": 2,
+          "id": 100001,
+          "age": 2,
+          "worldTick": 4585,
+          "pos": [
+            969.5,
+            66.0,
+            26.5
+          ],
+          "motion": [
+            0.0,
+            -0.0728000020980835,
+            0.0
+          ],
+          "yaw": 0.0,
+          "pitch": 0.0,
+          "headYaw": 0.0,
+          "onGround": true,
+          "verticalCollision": true,
+          "horizontalCollision": false,
+          "noGravity": false,
+          "visiting": false,
+          "nectar": false,
+          "cooldown": 22,
+          "flower": [
+            971,
+            65,
+            26
+          ],
+          "home": [
+            965,
+            65,
+            28
+          ],
+          "dwell": 0,
+          "elapsed": 0,
+          "pathTarget": null,
+          "pathIndex": null,
+          "pathLength": null,
+          "pathReachable": null,
+          "pathDone": null,
+          "moveGoal": null,
+          "hoverTarget": null,
+          "moveDestination": null,
+          "speedModifier": 0.0
+        }
+      ],
+      "eventTicks": {
+        "firstMoved": 21,
+        "firstVerticalCollision": 2,
+        "firstWander": 21,
+        "firstVisit": 31,
+        "retargeted": 31,
+        "cooldownFirst": 33,
+        "firstPostOrderWander": 35,
+        "cooldownZero": 232,
+        "secondVisit": 233,
+        "firstDwell": 397,
+        "firstDwellOver400": 1197,
+        "addressCleared": null,
+        "secondStopped": 1199,
+        "nectar": 1199,
+        "id": 100001,
+        "initialCooldown": 24,
+        "startTick": 4583,
+        "peakDwell": 401,
+        "finalTick": 1199,
+        "outcome": "nectar_at_replacement"
+      }
+    }
+  },
+  "relocatedJavaLfSha256": {
+    "JourneyReferenceAccess.java": "575398ce4673d8fb97247017a28100bc4d7c8e14e617421704e6d4ecf4d82c12",
+    "ResourcefulBee.java": "4d452ac9d217240c17c559c2982fa417a3d783efc6d893b3205c10dd62514b63",
+    "RetargetJourneyReference.java": "e317528dd774266aeb2bf3789b8f2fbb8dd17ce1571a5792f839bba1e5cfdc80"
+  }
+}

@@ -1,0 +1,14 @@
+diff --git a/src/main/java/com/teamresourceful/resourcefulbees/worldgen/NestTerrain.java b/src/main/java/com/teamresourceful/resourcefulbees/worldgen/NestTerrain.java
+--- a/src/main/java/com/teamresourceful/resourcefulbees/worldgen/NestTerrain.java
++++ b/src/main/java/com/teamresourceful/resourcefulbees/worldgen/NestTerrain.java
+@@ -83,3 +83,9 @@
+                 || Fluid.at(state) != Fluid.NONE) return true;
+-        return supportsFfd(block.getRegistryName());
++        ResourceLocation id = block.getRegistryName();
++        // Fixed 26.3 adds both Resourceful Bees logs to #minecraft:logs, which the nest support tag includes.
++        if (id != null && ResourcefulBees.MOD_ID.equals(id.getResourceDomain())) {
++            String path = id.getResourcePath();
++            return "waxed_log".equals(path) || "stripped_waxed_log".equals(path);
++        }
++        return supportsFfd(id);
+     }

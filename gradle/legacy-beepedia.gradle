@@ -1,0 +1,9 @@
+def beepediaModels = file('upstream/26.3/generated/assets/resourcefulbees/models/item')
+def legacyBeepediaResources = file("$buildDir/legacy-beepedia-resources")
+
+tasks.create('copyLegacyBeepediaModels', Copy) {
+    from(beepediaModels) { include 'beepedia.json', 'beepedia_creative.json' }
+    into(new File(legacyBeepediaResources, 'assets/resourcefulbees/models/item'))
+}
+sourceSets.main.resources.srcDir legacyBeepediaResources
+processResources.dependsOn copyLegacyBeepediaModels

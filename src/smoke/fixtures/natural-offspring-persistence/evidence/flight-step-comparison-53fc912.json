@@ -1,0 +1,803 @@
+{
+  "passed": true,
+  "cases": {
+    "above_limit": {
+      "requested": [
+        0.64,
+        -0.08,
+        0.0
+      ],
+      "grounded_before": true,
+      "before": {
+        "delta": [
+          0.16500000298026407,
+          0.0,
+          0.0
+        ],
+        "end_box": [
+          0.6500000059604645,
+          0.0,
+          0.32500000298023224,
+          1.0,
+          0.30000001192092896,
+          0.6749999970197678
+        ],
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "horizontal": true,
+        "vertical": true,
+        "on_ground": true
+      },
+      "after": {
+        "delta": [
+          0.16500000298026407,
+          0.0,
+          0.0
+        ],
+        "end_box": [
+          0.6500000059604645,
+          0.0,
+          0.32500000298023224,
+          1.0,
+          0.30000001192092896,
+          0.6749999970197678
+        ],
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "horizontal": true,
+        "vertical": true,
+        "on_ground": true
+      },
+      "reference_26_3": {
+        "delta": [
+          0.16500000298026407,
+          0.0,
+          0.0
+        ],
+        "end_box": [
+          0.6500000059604645,
+          0.0,
+          0.32500000298023224,
+          1.0,
+          0.30000001192092896,
+          0.6749999970197678
+        ],
+        "horizontal": true,
+        "vertical": true,
+        "on_ground": true,
+        "velocity_at_move_end": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_step": 0.6,
+        "selected_height": null,
+        "tried_heights": []
+      },
+      "corrected": false,
+      "forge_ticks": [
+        3,
+        4
+      ]
+    },
+    "airborne_no_retry": {
+      "requested": [
+        0.64,
+        0.0,
+        0.0
+      ],
+      "grounded_before": false,
+      "before": {
+        "delta": [
+          0.16500000298026407,
+          0.0,
+          0.0
+        ],
+        "end_box": [
+          0.6500000059604645,
+          0.12000000000000455,
+          0.32500000298023224,
+          1.0,
+          0.4200000119209335,
+          0.6749999970197678
+        ],
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "horizontal": true,
+        "vertical": false,
+        "on_ground": false
+      },
+      "after": {
+        "delta": [
+          0.16500000298026407,
+          0.0,
+          0.0
+        ],
+        "end_box": [
+          0.6500000059604645,
+          0.12000000000000455,
+          0.32500000298023224,
+          1.0,
+          0.4200000119209335,
+          0.6749999970197678
+        ],
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "horizontal": true,
+        "vertical": false,
+        "on_ground": false
+      },
+      "reference_26_3": {
+        "delta": [
+          0.16500000298026407,
+          0.0,
+          0.0
+        ],
+        "end_box": [
+          0.6500000059604645,
+          0.12000000000000455,
+          0.32500000298023224,
+          1.0,
+          0.4200000119209335,
+          0.6749999970197678
+        ],
+        "horizontal": true,
+        "vertical": false,
+        "on_ground": false,
+        "velocity_at_move_end": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_step": 0.6,
+        "selected_height": null,
+        "tried_heights": []
+      },
+      "corrected": false,
+      "forge_ticks": [
+        3,
+        4
+      ]
+    },
+    "ffd_native": {
+      "requested": [
+        0.64,
+        -0.55,
+        0.0
+      ],
+      "grounded_before": false,
+      "before": {
+        "delta": [
+          0.6399999999999864,
+          0.48749999999999716,
+          0.0
+        ],
+        "end_box": [
+          1.1250000029801868,
+          0.9375,
+          0.32500000298023224,
+          1.4749999970197223,
+          1.237500011920929,
+          0.6749999970197678
+        ],
+        "velocity": [
+          0.582400016784668,
+          0.0,
+          0.0
+        ],
+        "horizontal": false,
+        "vertical": true,
+        "on_ground": true
+      },
+      "after": {
+        "delta": [
+          0.6399999999999864,
+          0.48749999999999716,
+          0.0
+        ],
+        "end_box": [
+          1.1250000029801868,
+          0.9375,
+          0.32500000298023224,
+          1.4749999970197223,
+          1.237500011920929,
+          0.6749999970197678
+        ],
+        "velocity": [
+          0.582400016784668,
+          0.0,
+          0.0
+        ],
+        "horizontal": false,
+        "vertical": true,
+        "on_ground": true
+      },
+      "reference_26_3": null,
+      "corrected": false,
+      "forge_ticks": [
+        3,
+        4
+      ]
+    },
+    "grounded_slab": {
+      "requested": [
+        0.64,
+        0.0,
+        0.0
+      ],
+      "grounded_before": true,
+      "before": {
+        "delta": [
+          0.6399999999999864,
+          0.5,
+          0.0
+        ],
+        "end_box": [
+          1.1250000029801868,
+          0.5,
+          0.32500000298023224,
+          1.4749999970197223,
+          0.800000011920929,
+          0.6749999970197678
+        ],
+        "velocity": [
+          0.3494400405883789,
+          0.0,
+          0.0
+        ],
+        "horizontal": false,
+        "vertical": true,
+        "on_ground": false
+      },
+      "after": {
+        "delta": [
+          0.6399999999999864,
+          0.5,
+          0.0
+        ],
+        "end_box": [
+          1.1250000029801868,
+          0.5,
+          0.32500000298023224,
+          1.4749999970197223,
+          0.800000011920929,
+          0.6749999970197678
+        ],
+        "velocity": [
+          0.3494400405883789,
+          0.0,
+          0.0
+        ],
+        "horizontal": false,
+        "vertical": true,
+        "on_ground": false
+      },
+      "reference_26_3": {
+        "delta": [
+          0.64,
+          0.5,
+          0.0
+        ],
+        "end_box": [
+          1.1250000029802005,
+          0.5,
+          0.32500000298023224,
+          1.474999997019736,
+          0.800000011920929,
+          0.6749999970197678
+        ],
+        "horizontal": false,
+        "vertical": true,
+        "on_ground": false,
+        "velocity_at_move_end": [
+          0.64,
+          0.0,
+          0.0
+        ],
+        "max_step": 0.6,
+        "selected_height": 0.5,
+        "tried_heights": [
+          0.5
+        ]
+      },
+      "corrected": false,
+      "forge_ticks": [
+        3,
+        4
+      ]
+    },
+    "grounded_z_first": {
+      "requested": [
+        0.22,
+        -0.08,
+        0.31
+      ],
+      "grounded_before": true,
+      "before": {
+        "delta": [
+          0.22000000000002728,
+          0.0,
+          0.1250000029802294
+        ],
+        "end_box": [
+          0.745000002980305,
+          0.0,
+          0.6500000059604645,
+          1.0949999970198405,
+          0.30000001192092896,
+          1.0
+        ],
+        "velocity": [
+          0.12012001395225524,
+          0.0,
+          0.0
+        ],
+        "horizontal": true,
+        "vertical": true,
+        "on_ground": true
+      },
+      "after": {
+        "delta": [
+          0.12500000298018676,
+          0.0,
+          0.3100000000000023
+        ],
+        "end_box": [
+          0.6500000059604645,
+          0.0,
+          0.8350000029802374,
+          1.0,
+          0.30000001192092896,
+          1.1849999970197729
+        ],
+        "velocity": [
+          0.0,
+          0.0,
+          0.16926001965999604
+        ],
+        "horizontal": true,
+        "vertical": true,
+        "on_ground": true
+      },
+      "reference_26_3": {
+        "delta": [
+          0.12500000298018676,
+          0.0,
+          0.31
+        ],
+        "end_box": [
+          0.6500000059604645,
+          0.0,
+          0.8350000029802351,
+          1.0,
+          0.30000001192092896,
+          1.1849999970197707
+        ],
+        "horizontal": true,
+        "vertical": true,
+        "on_ground": true,
+        "velocity_at_move_end": [
+          0.0,
+          0.0,
+          0.31
+        ],
+        "max_step": 0.6,
+        "selected_height": null,
+        "tried_heights": []
+      },
+      "corrected": true,
+      "forge_ticks": [
+        3,
+        4
+      ]
+    },
+    "landing_slab": {
+      "requested": [
+        0.64,
+        -0.43,
+        0.0
+      ],
+      "grounded_before": false,
+      "before": {
+        "delta": [
+          0.6399999999999864,
+          0.23000000000000398,
+          0.0
+        ],
+        "end_box": [
+          1.1250000029801868,
+          0.5,
+          0.32500000298023224,
+          1.4749999970197223,
+          0.800000011920929,
+          0.6749999970197678
+        ],
+        "velocity": [
+          0.582400016784668,
+          0.0,
+          0.0
+        ],
+        "horizontal": false,
+        "vertical": true,
+        "on_ground": true
+      },
+      "after": {
+        "delta": [
+          0.6399999999999864,
+          0.23000000000000398,
+          0.0
+        ],
+        "end_box": [
+          1.1250000029801868,
+          0.5,
+          0.32500000298023224,
+          1.4749999970197223,
+          0.800000011920929,
+          0.6749999970197678
+        ],
+        "velocity": [
+          0.582400016784668,
+          0.0,
+          0.0
+        ],
+        "horizontal": false,
+        "vertical": true,
+        "on_ground": true
+      },
+      "reference_26_3": {
+        "delta": [
+          0.64,
+          0.23000000000000398,
+          0.0
+        ],
+        "end_box": [
+          1.1250000029802005,
+          0.5,
+          0.32500000298023224,
+          1.474999997019736,
+          0.800000011920929,
+          0.6749999970197678
+        ],
+        "horizontal": false,
+        "vertical": true,
+        "on_ground": true,
+        "velocity_at_move_end": [
+          0.64,
+          0.0,
+          0.0
+        ],
+        "max_step": 0.6,
+        "selected_height": 0.5,
+        "tried_heights": [
+          0.0,
+          0.5
+        ]
+      },
+      "corrected": false,
+      "forge_ticks": [
+        3,
+        4
+      ]
+    },
+    "landing_too_high": {
+      "requested": [
+        0.64,
+        -0.55,
+        0.0
+      ],
+      "grounded_before": false,
+      "before": {
+        "delta": [
+          0.6399999999999864,
+          0.48749999999999716,
+          0.0
+        ],
+        "end_box": [
+          1.1250000029801868,
+          0.9375,
+          0.32500000298023224,
+          1.4749999970197223,
+          1.237500011920929,
+          0.6749999970197678
+        ],
+        "velocity": [
+          0.582400016784668,
+          0.0,
+          0.0
+        ],
+        "horizontal": false,
+        "vertical": true,
+        "on_ground": true
+      },
+      "after": {
+        "delta": [
+          0.16500000298026407,
+          -0.45000000000000284,
+          0.0
+        ],
+        "end_box": [
+          0.6500000059604645,
+          0.0,
+          0.32500000298023224,
+          1.0,
+          0.30000001192092896,
+          0.6749999970197678
+        ],
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "horizontal": true,
+        "vertical": true,
+        "on_ground": true
+      },
+      "reference_26_3": {
+        "delta": [
+          0.16500000298026407,
+          -0.45000000000000284,
+          0.0
+        ],
+        "end_box": [
+          0.6500000059604645,
+          0.0,
+          0.32500000298023224,
+          1.0,
+          0.30000001192092896,
+          0.6749999970197678
+        ],
+        "horizontal": true,
+        "vertical": true,
+        "on_ground": true,
+        "velocity_at_move_end": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_step": 0.6,
+        "selected_height": null,
+        "tried_heights": [
+          0.0
+        ]
+      },
+      "corrected": true,
+      "forge_ticks": [
+        3,
+        4
+      ]
+    },
+    "low_ceiling": {
+      "requested": [
+        0.64,
+        -0.08,
+        0.0
+      ],
+      "grounded_before": true,
+      "before": {
+        "delta": [
+          0.16500000298026407,
+          0.0,
+          0.0
+        ],
+        "end_box": [
+          0.6500000059604645,
+          0.0,
+          0.32500000298023224,
+          1.0,
+          0.30000001192092896,
+          0.6749999970197678
+        ],
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "horizontal": true,
+        "vertical": true,
+        "on_ground": true
+      },
+      "after": {
+        "delta": [
+          0.16500000298026407,
+          0.0,
+          0.0
+        ],
+        "end_box": [
+          0.6500000059604645,
+          0.0,
+          0.32500000298023224,
+          1.0,
+          0.30000001192092896,
+          0.6749999970197678
+        ],
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "horizontal": true,
+        "vertical": true,
+        "on_ground": true
+      },
+      "reference_26_3": {
+        "delta": [
+          0.16500000298026407,
+          0.0,
+          0.0
+        ],
+        "end_box": [
+          0.6500000059604645,
+          0.0,
+          0.32500000298023224,
+          1.0,
+          0.30000001192092896,
+          0.6749999970197678
+        ],
+        "horizontal": true,
+        "vertical": true,
+        "on_ground": true,
+        "velocity_at_move_end": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_step": 0.6,
+        "selected_height": null,
+        "tried_heights": [
+          0.5
+        ]
+      },
+      "corrected": false,
+      "forge_ticks": [
+        3,
+        4
+      ]
+    },
+    "multiple_heights": {
+      "requested": [
+        0.64,
+        -0.08,
+        0.38
+      ],
+      "grounded_before": true,
+      "before": {
+        "delta": [
+          0.6399999999999864,
+          0.5,
+          0.38000000000000256
+        ],
+        "end_box": [
+          1.1250000029801868,
+          0.5,
+          0.8650000029802314,
+          1.4749999970197223,
+          0.800000011920929,
+          1.214999997019767
+        ],
+        "velocity": [
+          0.3494400405883789,
+          0.0,
+          0.20748002409934999
+        ],
+        "horizontal": false,
+        "vertical": true,
+        "on_ground": true
+      },
+      "after": {
+        "delta": [
+          0.6399999999999864,
+          0.0625,
+          0.16500000298023565
+        ],
+        "end_box": [
+          1.1250000029801868,
+          0.0625,
+          0.6500000059604645,
+          1.4749999970197223,
+          0.36250001192092896,
+          1.0
+        ],
+        "velocity": [
+          0.3494400405883789,
+          0.0,
+          0.0
+        ],
+        "horizontal": true,
+        "vertical": true,
+        "on_ground": true
+      },
+      "reference_26_3": {
+        "delta": [
+          0.64,
+          0.0625,
+          0.16500000298023565
+        ],
+        "end_box": [
+          1.1250000029802005,
+          0.0625,
+          0.6500000059604645,
+          1.474999997019736,
+          0.36250001192092896,
+          1.0
+        ],
+        "horizontal": true,
+        "vertical": true,
+        "on_ground": true,
+        "velocity_at_move_end": [
+          0.64,
+          0.0,
+          0.0
+        ],
+        "max_step": 0.6,
+        "selected_height": 0.0625,
+        "tried_heights": [
+          0.0625
+        ]
+      },
+      "corrected": true,
+      "forge_ticks": [
+        3,
+        4
+      ]
+    }
+  },
+  "baseline": "d0fe3f9d84094e2a689dc6d311d1aee51ef2e9fa",
+  "candidate": "53fc912e9bc85dd888e4a9004384936f91f723bb",
+  "minecraft_sha256": "a362163eec5d1612d520772bc16e5b39c09e3b234fdc045f56bf544284ee8ae6",
+  "reference_log_sha256": "a53debcd4302060caff83d3c491ee03c191f8d9ac96454e2dff7e1ea7c74bd06",
+  "probe_sha256": "3115db37711b443839ec663e731594f7bee4a228f2681d51528f5ef9b3955f4b",
+  "ffd_sha256": "53ee00500a91a529c0fcab499cc04d0b1dc1c1f99b0ee6ab23467644577e6f59",
+  "port_sha256": {
+    "before": "31e1c3b002d1a4a8517d962a3594105de4f45e92a7f33b4739ea0dafc61463f6",
+    "after": "a0d60357beff8c043a845a205f04d427dd999c5fb2c456a902a369f12b7f02ae"
+  },
+  "receipts_sha256": {
+    "before": "e4672a0bab5537cd9847ca19834c6127b47aefb5b4a19ea93096b8d2fad6de90",
+    "after": "1c511aec2973fa2f5a4cd771b47aaf57fa8a7a6f2cab9e0a9a619a620497ab2e"
+  },
+  "jvm_exit": {
+    "before": {
+      "write": 0,
+      "reopen": 0
+    },
+    "after": {
+      "write": 0,
+      "reopen": 0
+    }
+  },
+  "airborne_corner_controls_unchanged": [
+    "ffd_native",
+    "slab_over",
+    "slab_side",
+    "tie",
+    "x_dominant",
+    "z_negative",
+    "z_positive"
+  ],
+  "ffd_1_7_1": {
+    "ffd_curse_file": 9983436,
+    "ffd_sha256": "6bf5dce03cca58b9e0a448df329a9401f6b4215b639010e700634f2099e31b76",
+    "same_step_and_air_observations": true,
+    "storage_cases_passed": 17,
+    "nonzero_feeds_and_courtship": true,
+    "jvm_exit": {
+      "write": 0,
+      "reopen": 0
+    },
+    "receipt_sha256": "8fa4fcc6af9d1c31dde3edca2a469fa31b9ec196c48161ef83e5f34efc4be034"
+  },
+  "all_three_runtime_profiles_removed": true,
+  "packaged_assets_unchanged": 1304
+}

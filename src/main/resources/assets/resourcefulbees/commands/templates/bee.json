@@ -1,0 +1,68 @@
+{
+  "resourcefulbees:trait/v1": {},
+  "resourcefulbees:rendering/v1": {
+    "layers": [
+      {
+        "color": "rainbow"
+      },
+      {
+        "color": "cyan",
+        "layerEffect": "GLOW"
+      }
+    ],
+    "colors": {
+      "spawnEgg": "antiquewhite",
+      "jarColor": "cadetblue"
+    },
+    "model": "resourcefulbees:geo/base.geo.json",
+    "animation": "resourcefulbees:animation/bee.animation.json"
+  },
+  "resourcefulbees:mutation/v1": {
+    "count": 5,
+    "mutation": "resourcefulbees:mutations/template"
+  },
+  "resourcefulbees:breeding/v1": {
+    "families": [
+      {
+        "weight": 75.0,
+        "chance": 0.67,
+        "parent1": "resourcefulbees:diamond",
+        "parent2": "resourcefulbees:coal"
+      },
+      {
+        "weight": 24.0,
+        "chance": 0.67,
+        "parent1": "resourcefulbees:diamond",
+        "parent2": "resourcefulbees:diamond"
+      }
+    ],
+    "feedItems": [
+      "minecraft:poppy",
+      "minecraft:carrot"
+    ],
+    "feedReturnItem": {
+      "id": "minecraft:water_bucket"
+    },
+    "feedAmount": 2,
+    "childGrowthDelay": -45000,
+    "breedDelay": 2400
+  },
+  "resourcefulbees:core/v1": {
+    "honeycombVariation": "resourcefulbees:dummy_honeycomb",
+    "flower": [
+      "minecraft:diamond_block",
+      "minecraft:emerald_block"
+    ],
+    "entityFlower": [
+      "minecraft:cow",
+      "minecraft:sheep"
+    ],
+    "maxTimeInHive": 4000,
+    "lore": [
+      "This is a bee template",
+      "This bee is a dummy and does not exist",
+      "Let\u0027s hope this works..."
+    ]
+  },
+  "resourcefulbees:combat/v1": {}
+}

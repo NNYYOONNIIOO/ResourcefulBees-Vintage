@@ -1,0 +1,37 @@
+{
+  "parent": "resourcefulbees:resourcefulbees/t1_apiary",
+  "criteria": {
+    "has_t2_apiary": {
+      "conditions": {
+        "items": [
+          {
+            "item": "resourcefulbees:apiary/2"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.resourcefulbees.t2_apiary.description"
+    },
+    "icon": {
+      "item": "resourcefulbees:apiary/2"
+    },
+    "title": {
+      "translate": "advancements.resourcefulbees.t2_apiary.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_t2_apiary"
+    ]
+  ],
+  "conditions": [
+    {
+      "type": "minecraft:item_exists",
+      "item": "resourcefulbees:gold_rose_bush"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"type": "resourcefulbees:breeder", "time": 100, "parent1": {"parent": "resourcefulbees:bee_jar", "feedItems": "minecraft:stick", "feedAmount": 1}, "parent2": {"parent": "resourcefulbees:bee_jar", "feedItems": "minecraft:stick", "feedAmount": 1}, "outputs": [{"child": "minecraft:charcoal"}]}

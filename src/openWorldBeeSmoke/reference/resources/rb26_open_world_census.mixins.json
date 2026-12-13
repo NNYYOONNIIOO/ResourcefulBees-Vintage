@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "rb26.openworld.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["WorldGenRegionObserver"],
+  "injectors": {"defaultRequire": 1}
+}

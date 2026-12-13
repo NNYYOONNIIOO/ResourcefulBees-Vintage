@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " R ",
+    "CMC",
+    " R "
+  ],
+  "key": {
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "C": {
+      "item": "minecraft:compass"
+    },
+    "M": {
+      "item": "resourcefulbees:waxed_machine_block"
+    }
+  },
+  "result": {
+    "item": "resourcefulbees:colony_radius_upgrade"
+  }
+}

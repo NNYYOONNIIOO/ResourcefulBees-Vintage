@@ -1,0 +1,4 @@
+{
+  "resourcefulbees:core/v1": {"flower": "minecraft:cobblestone", "maxTimeInHive": 1467, "honeycombVariation": "smokepack:orchard/late_summer"},
+  "resourcefulbees:rendering/v1": {"texture": "ores/coal/coal_bee", "model": "resourcefulbees:ore"}
+}

@@ -1,0 +1,85 @@
+import org.gradle.api.tasks.bundling.Jar
+
+// Test-only mod. Keep the normal Forge launch and release JAR unchanged.
+gradle.projectsEvaluated {
+    def p = gradle.rootProject
+    def mode = p.findProperty('creativeTabsMode')
+    def release = p.hasProperty('creativeTabsRelease')
+    if (!p.hasProperty('portWorkDir') || (release ? mode != null : !(mode in ['builtin', 'external', 'minimal']))) {
+        throw new GradleException('Set -PportWorkDir=<scratch> and either -PcreativeTabsRelease or -PcreativeTabsMode=builtin|external|minimal')
+    }
+    File scratch = p.file(p.property('portWorkDir')).canonicalFile
+    if (scratch.toPath().startsWith(p.projectDir.canonicalFile.toPath())) {
+        throw new GradleException('Use a portWorkDir outside the checkout')
+    }
+    File run = new File(scratch, 'run/client')
+    File report = new File(run, 'creative-tabs-result.txt')
+    def source = p.sourceSets.create('creativeTabsProbe') {
+        java.setSrcDirs(['src/creativeTabsSmoke/java'])
+        compileClasspath += p.sourceSets.main.output + p.configurations.compileClasspath
+    }
+    p.tasks.getByName('compileCreativeTabsProbeJava').options.encoding = 'UTF-8'
+    def makeProbe = { String taskName, String fileName, boolean external ->
+        p.tasks.create(taskName, Jar) {
+            from source.output
+            if (external) from p.file('src/externalBeeFixture/resources')
+            archiveName = fileName
+            destinationDir = new File(p.buildDir, 'creative-tabs-probe')
+        }
+    }
+    if (release) {
+        if (JavaVersion.current() != JavaVersion.VERSION_1_8) throw new GradleException('Use Java 8 for SRG probe builds')
+        def mappings = p.tasks.getByName('createMcpToSrg')
+        def reobfuscate = { Jar jar ->
+            def task = p.extensions.getByName('reobf').create(jar.name)
+            task.dependsOn jar, mappings
+            task.setInput(jar.archivePath)
+            task.setMappings(mappings.output)
+            task.setClasspath(p.sourceSets.main.runtimeClasspath)
+            task
+        }
+        def plain = reobfuscate(makeProbe('creativeTabsReleaseProbeJar', 'creative-tabs-srg.jar', false))
+        def external = reobfuscate(makeProbe('creativeTabsExternalReleaseProbeJar', 'creative-tabs-external-srg.jar', true))
+        p.tasks.create('creativeTabsReleaseProbes') { dependsOn plain, external }
+        gradle.taskGraph.whenReady { graph ->
+            if (graph.hasTask(':runClient') || graph.hasTask(':runServer')) {
+                throw new GradleException('Stage the SRG probe with run-client-release.py; this init mode is build-only')
+            }
+        }
+        return
+    }
+    def probe = makeProbe('creativeTabsProbeJar', 'creative-tabs-probe.jar', mode == 'external')
+    p.tasks.withType(JavaExec).all { JavaExec launch ->
+        if (launch.name != 'runClient') return
+        launch.dependsOn probe
+        launch.systemProperty 'rb.creativeTabs.mode', mode
+        launch.args '--width', '640', '--height', '480'
+        gradle.taskGraph.whenReady { graph ->
+            if (!graph.hasTask(launch)) return
+            if (System.getenv('RB_CREATIVE_TABS_PRIVATE') != '1' || JavaVersion.current() != JavaVersion.VERSION_1_8) {
+                throw new GradleException('Use the Java 8 private desktop launcher in src/creativeTabsSmoke')
+            }
+            if (run.canonicalFile != run || (run.exists() && run.listFiles()?.length != 0)) {
+                throw new GradleException('Use an unused private run/client directory')
+            }
+        }
+        launch.doFirst {
+            p.copy { from probe.archivePath; into new File(run, 'mods') }
+            new File(run, 'options.txt').setText('fullscreen:false\npauseOnLostFocus:false\nsoundCategory_master:0.0\n'
+                    + 'renderDistance:3\nmaxFps:30\nclouds:false\nlang:en_us\n', 'UTF-8')
+            if (mode != 'builtin') {
+                File config = new File(run, 'config/resourcefulbees.cfg')
+                config.parentFile.mkdirs()
+                config.setText('general {\n    B:enableDevBees=false\n    B:enableSupporterBees=' + (mode != 'minimal')
+                        + '\n    B:generateDefaults=' + (mode != 'minimal') + '\n}\n', 'UTF-8')
+            }
+        }
+        launch.doLast {
+            if (new File(run, 'eula.txt').exists()) throw new GradleException('Unexpected EULA file')
+            def lines = report.isFile() ? report.readLines('UTF-8') : []
+            if (!lines || lines.last() != "PASS: creative-tabs mode=${mode}" || lines.any { it.startsWith('FAIL:') }) {
+                throw new GradleException("Creative tabs smoke did not pass; see ${report}")
+            }
+        }
+    }
+}

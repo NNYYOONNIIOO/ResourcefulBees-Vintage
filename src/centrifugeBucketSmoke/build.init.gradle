@@ -1,0 +1,28 @@
+import org.gradle.api.tasks.bundling.Jar
+
+// Build only a separate SRG witness, never a dependency of the production mod.
+gradle.projectsEvaluated {
+    def p = gradle.rootProject
+    if (!p.hasProperty('portWorkDir') || p.file(p.property('portWorkDir')).canonicalFile.toPath().startsWith(p.projectDir.canonicalFile.toPath())) {
+        throw new GradleException('Use an external -PportWorkDir for the centrifuge bucket probe')
+    }
+    def source = p.sourceSets.create('centrifugeBucketProbe') {
+        java.srcDir('src/centrifugeBucketSmoke/java')
+        compileClasspath += p.sourceSets.main.output + p.configurations.compileClasspath
+    }
+    def probe = p.tasks.create('centrifugeBucketProbeJar', Jar) {
+        from source.output
+        archiveName = 'rb-centrifuge-bucket-probe.jar'
+        destinationDir = new File(p.buildDir, 'centrifuge-bucket-probe')
+    }
+    def rename = p.buildscript.classLoader.loadClass('net.minecraftforge.gradle.userdev.tasks.RenameJar')
+    def mcpToSrg = p.tasks.getByName('createMcpToSrg')
+    p.tasks.create('centrifugeBucketSrgProbeJar', rename) {
+        dependsOn probe, mcpToSrg
+        input probe.archivePath
+        mappings mcpToSrg.outputs.files.singleFile
+        setOutput(new File(p.buildDir, 'centrifuge-bucket-probe/srg/rb-centrifuge-bucket-probe.jar'))
+        setClasspath(source.compileClasspath)
+        setArgs(['--in-jar', '{input}', '--out-jar', '{output}', '--srg-in', '{mappings}', '--live'])
+    }
+}

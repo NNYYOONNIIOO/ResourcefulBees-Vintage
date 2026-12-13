@@ -1,0 +1,426 @@
+{
+  "schema": 1,
+  "environment": {
+    "forge": "14.23.5.2859",
+    "java": "1.8.0_202",
+    "ffd_curse_file": 9963505,
+    "inputs_sha256": {
+      "forge_installer": "dbba1cd1bf34a4b82148bac50a6150f63ffcb2d5dc7d88a0508c27fdcff15b76",
+      "private_launcher": "7de97e7699830251e64e43cb5dd36f4b06bdb6154c7fce65ea1f0e0bca083c21",
+      "java_executable": "c2d63ebea9083233fd24d0b6f149655311592b17bff684e252b8e73b14809f47"
+    }
+  },
+  "new_run_args": [
+    "--age",
+    "--age-lock",
+    "--growth-particles",
+    "--hurt",
+    "--despawn",
+    "--controls"
+  ],
+  "old_artifact_sha256": {
+    "resourcefulbees-port.jar": "1b524edbb4b33aa00480fc865fa3142e30578252351714473bf3431e89624deb",
+    "farmers-future-delight-9963505.jar": "53ee00500a91a529c0fcab499cc04d0b1dc1c1f99b0ee6ab23467644577e6f59",
+    "rb-natural-offspring-persistence-probe.jar": "dc1231d110822778887c3c97fe875b676ee97d5340cbc879d91758170b7524a9"
+  },
+  "new_artifact_sha256": {
+    "resourcefulbees-port.jar": "6dc13cf50f73f21e61286b767a541ba0a663cf305adae2e6a02e4483f9ac5641",
+    "farmers-future-delight-9963505.jar": "53ee00500a91a529c0fcab499cc04d0b1dc1c1f99b0ee6ab23467644577e6f59",
+    "rb-natural-offspring-persistence-probe.jar": "dc1231d110822778887c3c97fe875b676ee97d5340cbc879d91758170b7524a9"
+  },
+  "same_probe_and_ffd_bytes": true,
+  "build": {
+    "path": "D:\\codex\\2026-12-01\\qi-wa\\work\\forge-validation\\growth-age-lock-build.log",
+    "sha256": "d86568aa71c0815058847b42c79592ec1ddcab2909b4c56d8b524a9930f90112"
+  },
+  "junit": {
+    "tests": 468,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "asset_checks": {
+    "log": {
+      "path": "D:\\codex\\2026-12-01\\qi-wa\\work\\forge-validation\\growth-age-lock-assets.log",
+      "sha256": "e67ea59813e0789802f0217c53aff1d68e23c8424f146af15bd0a32692ceaf38"
+    },
+    "tool_tests": 17,
+    "lang_files": 5,
+    "identical_assets": 1304,
+    "changed_release_members": [
+      "com/teamresourceful/resourcefulbees/entity/EntityResourcefulBee$1.class",
+      "com/teamresourceful/resourcefulbees/entity/EntityResourcefulBee$LegacyLoveTime.class",
+      "com/teamresourceful/resourcefulbees/entity/EntityResourcefulBee.class",
+      "com/teamresourceful/resourcefulbees/entity/ResourcefulBeeAgeLockInteraction.class"
+    ],
+    "no_bundled_vanilla_namespaces": true
+  },
+  "age_lock_interaction_columns": [
+    "result",
+    "consumed",
+    "bucketDelta",
+    "age",
+    "forcedAge",
+    "locked",
+    "feedback",
+    "persistent"
+  ],
+  "age_lock_tick_columns": [
+    "age",
+    "locked"
+  ],
+  "before_for_growth": {
+    "commit": "b4eda9c367aa0001f9bb94da17b7bd712fb4a230",
+    "run_id": "717ab772277f4d77ae696752acbe51ec",
+    "passed": false,
+    "error": "ValueError: write: no passing in-world receipt: java.lang.IllegalStateException: Wrong happy-villager packet cadence: got [], expected [1, 5, 9, 13, 17, 21, 25, 29, 33, 37, 46, 50, 54, 58, 62, 66, 70, 74, 78, 82]; see D:\\codex\\2026-12-01\\qi-wa\\work\\forge-validation\\growth-feedback-old\\write\\client.log",
+    "receipt": {
+      "path": "D:\\codex\\2026-12-01\\qi-wa\\work\\forge-validation\\growth-feedback-old\\verified-results.json",
+      "sha256": "41ba332808bc4e5374fd124bbae278509a4026000c5121c2decb23f505cad677"
+    },
+    "phases": {
+      "write": {
+        "pid": 32448,
+        "jvm_exit": 0,
+        "sha256": {
+          "spec.json": "b9404f713db34214a7ab9f87fd02955c3727f0327f2ad22144bdeec0011a2a14",
+          "client.log": "2c4e4d15ba0a43de19868231a4405f4247215794ead077bb70bc09fad3dfdd48",
+          "desktop.txt": "8052bd58f8bbf584fb0a7480618c455d468fba02461f348ec03253083f4aca07",
+          "offspring-persistence-write.json": "43701e04af3865105f729ac7f151dc2784269601cb0848b8e56cda9272c689c5"
+        }
+      }
+    },
+    "growth_feedback": {
+      "entityTicks": 90,
+      "fedAges": [
+        -2161,
+        -1951,
+        -1
+      ],
+      "packets": [],
+      "maturationStartY": 73.65,
+      "maturationEndY": 73.0
+    }
+  },
+  "before_for_lock": {
+    "commit": "b4eda9c367aa0001f9bb94da17b7bd712fb4a230",
+    "run_id": "090555420c984261858799fc618076c9",
+    "passed": false,
+    "error": "ValueError: write: no passing in-world receipt: java.lang.IllegalStateException: Golden Dandelion/food priority or age lock mismatch: [locked Diamond growth food, unlocked Skeleton golden food, locked Skeleton golden food (off hand)]; see D:\\codex\\2026-12-01\\qi-wa\\work\\forge-validation\\age-lock-old\\write\\client.log",
+    "receipt": {
+      "path": "D:\\codex\\2026-12-01\\qi-wa\\work\\forge-validation\\age-lock-old\\verified-results.json",
+      "sha256": "cbda013e5a96e9e29d53ea76ee4f11e5987ee0e3798f80c659e23bf14d7aff08"
+    },
+    "phases": {
+      "write": {
+        "pid": 44000,
+        "jvm_exit": 0,
+        "sha256": {
+          "spec.json": "2fbbd0d5b5201a0154de7a136bf906321eb115f43eb2d97196c8e96f864fe6df",
+          "client.log": "de4511c26d52c360f7d95b70a1b907384ab14a6a3311ebccfae53d57c3f8daed",
+          "desktop.txt": "bb8a9e16ac87a12a1ad93af050a6db57a1938e46f2e67db5da9322d92b41380e",
+          "offspring-persistence-write.json": "761da002effe72539685d265b9cc0229b769dd86d00734ebc27f9bad21008747"
+        }
+      }
+    },
+    "age_lock_interactions": {
+      "locked_diamond_food": [
+        "PASS",
+        0,
+        0,
+        -201,
+        0,
+        true,
+        0,
+        false
+      ],
+      "skeleton_golden_food": [
+        "SUCCESS",
+        1,
+        0,
+        -24000,
+        0,
+        true,
+        40,
+        true
+      ],
+      "locked_skeleton_golden_food": [
+        "SUCCESS",
+        1,
+        0,
+        -24000,
+        0,
+        false,
+        40,
+        false
+      ],
+      "coal_golden_lock": [
+        "SUCCESS",
+        1,
+        0,
+        -24000,
+        0,
+        true,
+        40,
+        true
+      ],
+      "ffd_golden_lock": [
+        "SUCCESS",
+        1,
+        0,
+        -24000,
+        0,
+        true,
+        40,
+        true
+      ],
+      "ffd_locked_food": [
+        "PASS",
+        0,
+        0,
+        -24000,
+        0,
+        true,
+        40,
+        true
+      ]
+    }
+  },
+  "after": {
+    "commit": "39b3252e1ba613356ed934e30547ad0255ecf42f",
+    "run_id": "64605a74f83646f6a403875197da1a65",
+    "passed": true,
+    "error": null,
+    "receipt": {
+      "path": "D:\\codex\\2026-12-01\\qi-wa\\work\\forge-validation\\growth-age-lock-new\\verified-results.json",
+      "sha256": "bf4e675cf598490183ec974163918c641ad6d4e547150cb0400f5cf099e6de72"
+    },
+    "phases": {
+      "write": {
+        "pid": 29828,
+        "jvm_exit": 0,
+        "sha256": {
+          "spec.json": "c3e8250cd3f78936ce4177ef534ad55cdabe650075a6e6ed902c997d1b37d614",
+          "client.log": "5958f056973f34a169c533d9ea946672043faae1910345bfd20d0b84fb807650",
+          "desktop.txt": "f1f7c44d2da2a9d474c712e5c8fa779233c32cbf5cb8e92513f9fdb55ea137ad",
+          "offspring-persistence-write.json": "e2765ecd81cfdceab2b56860247e18dd3ad9be2bc6ffe4e3cbbd3f215a489a1b"
+        },
+        "client_feeds": {
+          "loveWither": 12,
+          "partialCoal": 3
+        }
+      },
+      "reopen": {
+        "pid": 17884,
+        "jvm_exit": 0,
+        "sha256": {
+          "spec.json": "140946070238af59023d9f59f8115312339adc951ea282925b2bab71f28e7f50",
+          "client.log": "cacdc68125ca32c6f4657aad1e1d966b10f58ed960e184826fa0af4b92522cf8",
+          "desktop.txt": "4fc6e70b576eacca9eb97ab01fff8362b0d22c6eb855e14a8f851bb18567909b",
+          "offspring-persistence-reopen.json": "f1d288cb437ad15893e4f1b8470367473d18fab07f6ac565950118fb8079965d"
+        },
+        "client_feeds": {
+          "loveWither": 12,
+          "partialCoal": 3
+        }
+      }
+    },
+    "growth_feedback": {
+      "entityTicks": 90,
+      "fedAges": [
+        -2161,
+        -1951,
+        -1
+      ],
+      "maturationStartY": 73.65,
+      "maturationEndY": 73.0,
+      "packet_ticks": [
+        1,
+        5,
+        9,
+        13,
+        17,
+        21,
+        25,
+        29,
+        33,
+        37,
+        46,
+        50,
+        54,
+        58,
+        62,
+        66,
+        70,
+        74,
+        78,
+        82
+      ],
+      "count_in_every_packet": 1,
+      "all_zero_offsets_and_speed": true,
+      "all_normal_range": true,
+      "first_and_maturation_packets": [
+        {
+          "tick": 1,
+          "count": 1,
+          "longDistance": false,
+          "position": [
+            967.1704711914062,
+            74.24407958984375,
+            13.373433113098145
+          ],
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed": 0.0
+        },
+        {
+          "tick": 46,
+          "count": 1,
+          "longDistance": false,
+          "position": [
+            967.7297973632812,
+            74.1668930053711,
+            13.217034339904785
+          ],
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed": 0.0
+        }
+      ]
+    },
+    "age_lock_interactions": {
+      "locked_diamond_food": [
+        "SUCCESS",
+        1,
+        1,
+        -181,
+        20,
+        true,
+        0,
+        false
+      ],
+      "skeleton_golden_food": [
+        "SUCCESS",
+        1,
+        0,
+        -181,
+        20,
+        false,
+        0,
+        false
+      ],
+      "locked_skeleton_golden_food": [
+        "SUCCESS",
+        1,
+        0,
+        -181,
+        20,
+        true,
+        0,
+        false
+      ],
+      "coal_golden_lock": [
+        "SUCCESS",
+        1,
+        0,
+        -24000,
+        0,
+        true,
+        40,
+        true
+      ],
+      "ffd_golden_lock": [
+        "SUCCESS",
+        1,
+        0,
+        -24000,
+        0,
+        true,
+        40,
+        true
+      ],
+      "ffd_locked_food": [
+        "PASS",
+        0,
+        0,
+        -24000,
+        0,
+        true,
+        40,
+        true
+      ],
+      "coal_golden_unlock": [
+        "SUCCESS",
+        1,
+        0,
+        -24000,
+        0,
+        false,
+        40,
+        true
+      ],
+      "ffd_golden_unlock": [
+        "SUCCESS",
+        1,
+        0,
+        -24000,
+        0,
+        false,
+        40,
+        true
+      ]
+    },
+    "age_lock_ticks": 41,
+    "age_lock_after_first_tick": {
+      "locked_diamond": [
+        -181,
+        true
+      ],
+      "skeleton": [
+        -180,
+        false
+      ],
+      "locked_skeleton": [
+        -181,
+        true
+      ],
+      "coal": [
+        -24000,
+        true
+      ],
+      "ffd": [
+        -24000,
+        true
+      ]
+    },
+    "age_lock_after_unlock_tick": {
+      "locked_diamond": [
+        -181,
+        true
+      ],
+      "skeleton": [
+        -140,
+        false
+      ],
+      "locked_skeleton": [
+        -181,
+        true
+      ],
+      "coal": [
+        -23999,
+        false
+      ],
+      "ffd": [
+        -23999,
+        false
+      ]
+    }
+  },
+  "same_world_bytes_before_reopen": true
+}

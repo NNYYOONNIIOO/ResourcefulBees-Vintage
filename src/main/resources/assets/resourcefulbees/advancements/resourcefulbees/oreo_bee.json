@@ -1,0 +1,42 @@
+{
+  "parent": "resourcefulbees:resourcefulbees/collect_bee",
+  "criteria": {
+    "has_oreo_jar": {
+      "conditions": {
+        "items": [
+          {
+            "item": "resourcefulbees:bee_jar",
+            "type": "resourcefulbees:jar_bee",
+            "entity_type": "resourcefulbees:oreo_bee"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.resourcefulbees.oreo_bee.description"
+    },
+    "frame": "challenge",
+    "hidden": true,
+    "icon": {
+      "item": "resourcefulbees:bee_jar",
+      "nbt": "{JarBee:{EntityType:\"resourcefulbees:oreo_bee\",InsertionTime:0L,DisplayName:\"{\\\"translate\\\":\\\"entity.resourcefulbees.oreo_bee.name\\\"}\",Color:4466976}}"
+    },
+    "title": {
+      "translate": "advancements.resourcefulbees.oreo_bee.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_oreo_jar"
+    ]
+  ],
+  "conditions": [
+    {
+      "type": "minecraft:item_exists",
+      "item": "resourcefulbees:gold_rose_bush"
+    }
+  ]
+}

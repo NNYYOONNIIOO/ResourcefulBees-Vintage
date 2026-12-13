@@ -1,0 +1,864 @@
+{
+  "schema": 1,
+  "scope": "Forge: two private integrated clients with one Anvil world per write/reopen pair. Pinned 26.3: vanilla Bee compressed NBT into a fresh adapter and the unchanged donor goal. The upstream cooldown is stepped by the harness. No full NeoForge restart or natural-scheduling measurement.",
+  "reference_26_3": {
+    "version": "2.0.1-alpha.1",
+    "bundle_sha256": "d052f14d7a173734fba553711e5b570162e2f2a313267ee31a21b975a679be64",
+    "inner_sha256": "a362163eec5d1612d520772bc16e5b39c09e3b234fdc045f56bf544284ee8ae6",
+    "compiled_donor_sha256": {
+      "BeePathNavigation.java": "91a42518e2d90004dd55f6f636e2e074ae41381a19a87f7015c4b98ff9663681",
+      "BeeNodeEvaluator.java": "2485a2f4e50efc4dbf7a4db99be51a9c1df7a9b1206996689c4347e736534896",
+      "ModBeePollinateGoal.java": "d67c0724abda3b5886616565b76ccd93126d383bc3e2022cc046a4825eaf5268"
+    },
+    "resourceful_bee_save_contract_sha256": {
+      "src/main/java/com/teamresourceful/resourcefulbees/common/entities/entity/ResourcefulBee.java": "574777e8a64b9fb450c2d55059b26b4e7fa305c3d80fa406a0bd1f02e52dda76"
+    },
+    "probe_sha256": {
+      "EntityFlowerSaveReference.java": "11e2125f1420ba6441fe831db52c220a760c987c6089c820661272458b919cf9",
+      "FlightNavigationReference.java": "c7c81b88f72dc537d1700ff05f7fab3bae81494c566aedd887a392372baa32e9",
+      "LevelUtils.java": "e90ee768a3477bb0e74d9c2c10e0cf8b4590995f592af9b139402a1e6e57d8b9",
+      "FlightTravelReference.java": "ae8f9f38fc8c05ceaf0ace6344d97cab034c48512f315c613fc80a7e5487cc51",
+      "BeeConfig.java": "4a7436b71a6e0922bfc9707c3898aa7d35823f4057f23317d8d2971046cd40bf",
+      "GeneralConfig.java": "604581f893b1d93b97f45c5c91dea26c9c54feb59c67a49f55230f99ca9f6e53",
+      "BeeEntityAccessor.java": "466a3aa08d20447ccb8fde7ae9290725d0188e0d52057f2112cc33db4f387a88",
+      "BeeInvoker.java": "9911b266c82f957071dd2ea8e86ce20a0fd96f57b9fbd63189fc40c7acdcd45f",
+      "ResourcefulBee.java": "c0fc2def9ee50d638f1f3924fdd420b9bb675bf71d1dff1090078f4e5d559088"
+    },
+    "log_sha256": "2ec54d50fe80242fd1162aaf19ca53bef38ff01aacccf349c670549995025a32",
+    "fluid_adapter": "Built-in vanilla water/lava only; no modded-block or NeoForge fluid-hook coverage"
+  },
+  "reference": {
+    "default": {
+      "mode": "default",
+      "savedCoordinate": true,
+      "runtimeIdReset": true,
+      "savedCooldown": 60,
+      "stages": {
+        "initial-gated": {
+          "started": false,
+          "address": "old",
+          "target": "none",
+          "cooldown": 60,
+          "nectar": false
+        },
+        "stale-start": {
+          "started": true,
+          "address": "old",
+          "target": "none",
+          "cooldown": 0,
+          "nectar": false
+        },
+        "stale-rejected": {
+          "started": true,
+          "address": "none",
+          "target": "none",
+          "cooldown": 0,
+          "nectar": false
+        },
+        "formal-stop": {
+          "started": false,
+          "address": "none",
+          "target": "none",
+          "cooldown": 200,
+          "nectar": false
+        },
+        "retry-gated": {
+          "started": false,
+          "address": "none",
+          "target": "none",
+          "cooldown": 200,
+          "nectar": false
+        },
+        "research": {
+          "started": true,
+          "address": "moved",
+          "target": "pig",
+          "cooldown": 0,
+          "nectar": false
+        }
+      }
+    },
+    "manual": {
+      "mode": "manual",
+      "savedCoordinate": true,
+      "runtimeIdReset": true,
+      "savedCooldown": 35,
+      "stages": {
+        "initial-gated": {
+          "started": false,
+          "address": "old",
+          "target": "none",
+          "cooldown": 35,
+          "nectar": false
+        },
+        "stale-start": {
+          "started": true,
+          "address": "old",
+          "target": "none",
+          "cooldown": 0,
+          "nectar": false
+        },
+        "stale-rejected": {
+          "started": true,
+          "address": "none",
+          "target": "none",
+          "cooldown": 0,
+          "nectar": false
+        },
+        "formal-stop": {
+          "started": false,
+          "address": "none",
+          "target": "none",
+          "cooldown": 200,
+          "nectar": false
+        },
+        "retry-gated": {
+          "started": false,
+          "address": "none",
+          "target": "none",
+          "cooldown": 200,
+          "nectar": false
+        },
+        "research": {
+          "started": true,
+          "address": "moved",
+          "target": "pig",
+          "cooldown": 0,
+          "nectar": false
+        }
+      }
+    }
+  },
+  "baseline": [
+    {
+      "mode": "default",
+      "ffd": "1.7.0",
+      "ffd_curse_file": 9963505,
+      "artifacts": {
+        "port": "1e0d88f315483062ada226ca5a14d1b0bf36051e35e50dfec4c6c51d85570c24",
+        "probe": "207311c34e9e3c88fb1319f8f2578929e71ed289f96afaacab569c4297f50bba",
+        "ffd": "53ee00500a91a529c0fcab499cc04d0b1dc1c1f99b0ee6ab23467644577e6f59"
+      },
+      "receipt_sha256": "5c78643fc5a22d7a684591d0ab24eca910f7a458e18a62ee94be1c02f248e084",
+      "child_pids": [
+        26836,
+        8912
+      ],
+      "world_at_write_exit": {
+        "level.dat": "77cd897e5607624d7e15b6ff23bfc18c861464247fd62ace902c092a43fd480a",
+        "region/r.0.-1.mca": "f4ab73617f6d4ada3a7d407d42be41a83981997e00f7b3f53c05d8def65230d6",
+        "region/r.0.0.mca": "3fbace4d6342fc998cdfc3a01b606426856561cbe276f52aa00af346207db492",
+        "region/r.0.1.mca": "e1a2bee8507b0455f90c084e34595e879f5074c616807217178896b039f645e7",
+        "region/r.1.-1.mca": "f883ed791a030f1bfc9048a5eb4b29fd2c528d8df6dd99c7a55a74b42c17ebf1",
+        "region/r.1.0.mca": "0a9106d77aa6bfa45b80ba33dc50be5f8b619025cc4491b0e29d49b07d84ac83",
+        "region/r.1.1.mca": "088821c43cd7118f9729c92404caa3861ec0a98e4d4f18f15a4f9ffadfc55995",
+        "region/r.2.-1.mca": "080940c533248a4fc08211a2a4dac00b97e855cfd4a2118f501e2805e08fc2f5",
+        "region/r.2.0.mca": "be2f888d148457baeb929f57d1a4c23269aaadc099d9d4010caf2310833ac659"
+      },
+      "writer": {
+        "checkpoint": {
+          "beeUuid": "6dceaee5-9b69-46e4-acd4-7fac4dc80bff",
+          "pigUuid": "60addae0-a73f-401e-a84c-1efc6f656f9d",
+          "old": [
+            971,
+            74,
+            26
+          ],
+          "moved": [
+            973,
+            74,
+            27
+          ]
+        },
+        "savedFlowerTag": true,
+        "searchCooldownTag": true,
+        "constructorCooldown": 0
+      },
+      "reopen": {
+        "checkpoint": {
+          "beeUuid": "6dceaee5-9b69-46e4-acd4-7fac4dc80bff",
+          "pigUuid": "60addae0-a73f-401e-a84c-1efc6f656f9d",
+          "old": [
+            971,
+            74,
+            26
+          ],
+          "moved": [
+            973,
+            74,
+            27
+          ]
+        },
+        "savedCoordinate": true,
+        "runtimeIdReset": true,
+        "savedCooldown": 320,
+        "retryTicks": 200,
+        "stages": {
+          "initial-gated": {
+            "started": false,
+            "address": "old",
+            "target": "none",
+            "cooldown": 320,
+            "nectar": false
+          },
+          "stale-start": {
+            "started": true,
+            "address": "old",
+            "target": "none",
+            "cooldown": 0,
+            "nectar": false
+          },
+          "stale-rejected": {
+            "started": true,
+            "address": "none",
+            "target": "none",
+            "cooldown": 0,
+            "nectar": false
+          },
+          "formal-stop": {
+            "started": false,
+            "address": "none",
+            "target": "none",
+            "cooldown": 200,
+            "nectar": false
+          },
+          "retry-gated": {
+            "started": false,
+            "address": "none",
+            "target": "none",
+            "cooldown": 200,
+            "nectar": false
+          },
+          "research": {
+            "started": true,
+            "address": "moved",
+            "target": "pig",
+            "cooldown": 0,
+            "nectar": false
+          }
+        }
+      },
+      "differences": [
+        "search-cooldown-serialized",
+        "fresh-constructor-cooldown",
+        "reloaded-cooldown"
+      ]
+    },
+    {
+      "mode": "manual",
+      "ffd": "1.7.0",
+      "ffd_curse_file": 9963505,
+      "artifacts": {
+        "port": "1e0d88f315483062ada226ca5a14d1b0bf36051e35e50dfec4c6c51d85570c24",
+        "probe": "207311c34e9e3c88fb1319f8f2578929e71ed289f96afaacab569c4297f50bba",
+        "ffd": "53ee00500a91a529c0fcab499cc04d0b1dc1c1f99b0ee6ab23467644577e6f59"
+      },
+      "receipt_sha256": "83a2fde0c8bbb422895459a45a320b4be4793427aa9a25eef0cadb20ab5ce338",
+      "child_pids": [
+        23320,
+        17672
+      ],
+      "world_at_write_exit": {
+        "level.dat": "702ae57f4d3b965fd0a50c03493da82c55878f1a38ee3ee18c12ceebe474d537",
+        "region/r.0.-1.mca": "6e8b86156b3d931a51083c0291969d084764fe7980b4df3a0ce652ef680aa13d",
+        "region/r.0.0.mca": "43cd36afa8154259d5edd04e389c65bd40096abee79718363e4d83b2f3a595d2",
+        "region/r.0.1.mca": "1f908c64921a4eaa1984765453a87bc55d30a836c8dc1e19717ad2978ecb3a8d",
+        "region/r.1.-1.mca": "80a4f91af413ec516965d5a8e3b8e1e0883ada782493390884c362a27245f1f8",
+        "region/r.1.0.mca": "ccc626b01af0728fc97ec2a2bc870bc44c43afc58e4eb5f866e77efea48d1383",
+        "region/r.1.1.mca": "ccc1dc8cbf66855d561e04a6fb3e764c4fa91e8092f2cd0e155783493634a434",
+        "region/r.2.-1.mca": "49c36718acf9ad669f4c80fb1b7847a1a98f9a9400404e2c2fa40d63a1ad9529",
+        "region/r.2.0.mca": "c395c7641422d302488d2c8b2e375c141e6279f3780ccf26eed46312ab92439b"
+      },
+      "writer": {
+        "checkpoint": {
+          "beeUuid": "1db0af5e-f2ee-448e-bf35-cc53feaec95b",
+          "pigUuid": "85e7e6a2-f168-4aa9-94eb-89eef9f08cbb",
+          "old": [
+            971,
+            74,
+            26
+          ],
+          "moved": [
+            973,
+            74,
+            27
+          ]
+        },
+        "savedFlowerTag": true,
+        "searchCooldownTag": true,
+        "constructorCooldown": 0
+      },
+      "reopen": {
+        "checkpoint": {
+          "beeUuid": "1db0af5e-f2ee-448e-bf35-cc53feaec95b",
+          "pigUuid": "85e7e6a2-f168-4aa9-94eb-89eef9f08cbb",
+          "old": [
+            971,
+            74,
+            26
+          ],
+          "moved": [
+            973,
+            74,
+            27
+          ]
+        },
+        "savedCoordinate": true,
+        "runtimeIdReset": true,
+        "savedCooldown": 335,
+        "retryTicks": 200,
+        "stages": {
+          "initial-gated": {
+            "started": false,
+            "address": "old",
+            "target": "none",
+            "cooldown": 335,
+            "nectar": false
+          },
+          "stale-start": {
+            "started": true,
+            "address": "old",
+            "target": "none",
+            "cooldown": 0,
+            "nectar": false
+          },
+          "stale-rejected": {
+            "started": true,
+            "address": "none",
+            "target": "none",
+            "cooldown": 0,
+            "nectar": false
+          },
+          "formal-stop": {
+            "started": false,
+            "address": "none",
+            "target": "none",
+            "cooldown": 200,
+            "nectar": false
+          },
+          "retry-gated": {
+            "started": false,
+            "address": "none",
+            "target": "none",
+            "cooldown": 200,
+            "nectar": false
+          },
+          "research": {
+            "started": true,
+            "address": "moved",
+            "target": "pig",
+            "cooldown": 0,
+            "nectar": false
+          }
+        }
+      },
+      "differences": [
+        "search-cooldown-serialized",
+        "fresh-constructor-cooldown",
+        "reloaded-cooldown"
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "mode": "default",
+      "ffd": "1.7.0",
+      "ffd_curse_file": 9963505,
+      "artifacts": {
+        "port": "9aaeff42bf445b06d1b4b046974444e7a2e443379230c3c262d17b723ebc774e",
+        "probe": "207311c34e9e3c88fb1319f8f2578929e71ed289f96afaacab569c4297f50bba",
+        "ffd": "53ee00500a91a529c0fcab499cc04d0b1dc1c1f99b0ee6ab23467644577e6f59"
+      },
+      "receipt_sha256": "925a1ca73cfa0c931d73931197279ff60a239c2b78118a98a394820fafc1abd3",
+      "child_pids": [
+        10364,
+        29264
+      ],
+      "world_at_write_exit": {
+        "level.dat": "88ce4a0823dea5a1d354aa59aeb2f4ea5e12c025451bb89d6fddc4e52477c452",
+        "region/r.0.-1.mca": "f7dc4132d283824c10182f8a9216d069ffcd63078a6407f31397ead5cfa44b2b",
+        "region/r.0.0.mca": "f95b8f4fc6ec40dfb90307119da14dad033f2d1f97166ea996743e2acf19db1b",
+        "region/r.0.1.mca": "433e7d74b0b9b35f97e6bf03b357ec729175d5d9db42f6ff4d0dd1b846352a6f",
+        "region/r.1.-1.mca": "42163e5e00fd54f8157737950b763155f95c39652bc9da7cd2f630e9bd9087ed",
+        "region/r.1.0.mca": "7addbeec28ee857836493dec88c2bb49351290aaf3c09c567cc8fff4c84659b1",
+        "region/r.1.1.mca": "dca4461ba45192b9da5aa04342d3ef92c7cde95b062d3e16a9dadc7cf43defb2",
+        "region/r.2.-1.mca": "c13e889dfc444cda279dc6ea8aac39b669040e9820aa8223fe471adb454c0617",
+        "region/r.2.0.mca": "8af21a35ceeb7597f0f01fc290e7fbc491c3cda10b389d2ada2ad03050b31d5a"
+      },
+      "writer": {
+        "checkpoint": {
+          "beeUuid": "01cf4b5f-c819-4461-9fa6-8b339af0d93d",
+          "pigUuid": "6fe4f794-8453-4e79-b501-ac190a77c5ad",
+          "old": [
+            971,
+            74,
+            26
+          ],
+          "moved": [
+            973,
+            74,
+            27
+          ]
+        },
+        "savedFlowerTag": true,
+        "searchCooldownTag": false,
+        "constructorCooldown": 38
+      },
+      "reopen": {
+        "checkpoint": {
+          "beeUuid": "01cf4b5f-c819-4461-9fa6-8b339af0d93d",
+          "pigUuid": "6fe4f794-8453-4e79-b501-ac190a77c5ad",
+          "old": [
+            971,
+            74,
+            26
+          ],
+          "moved": [
+            973,
+            74,
+            27
+          ]
+        },
+        "savedCoordinate": true,
+        "runtimeIdReset": true,
+        "savedCooldown": 30,
+        "retryTicks": 200,
+        "stages": {
+          "initial-gated": {
+            "started": false,
+            "address": "old",
+            "target": "none",
+            "cooldown": 30,
+            "nectar": false
+          },
+          "stale-start": {
+            "started": true,
+            "address": "old",
+            "target": "none",
+            "cooldown": 0,
+            "nectar": false
+          },
+          "stale-rejected": {
+            "started": true,
+            "address": "none",
+            "target": "none",
+            "cooldown": 0,
+            "nectar": false
+          },
+          "formal-stop": {
+            "started": false,
+            "address": "none",
+            "target": "none",
+            "cooldown": 200,
+            "nectar": false
+          },
+          "retry-gated": {
+            "started": false,
+            "address": "none",
+            "target": "none",
+            "cooldown": 200,
+            "nectar": false
+          },
+          "research": {
+            "started": true,
+            "address": "moved",
+            "target": "pig",
+            "cooldown": 0,
+            "nectar": false
+          }
+        }
+      },
+      "differences": []
+    },
+    {
+      "mode": "manual",
+      "ffd": "1.7.0",
+      "ffd_curse_file": 9963505,
+      "artifacts": {
+        "port": "9aaeff42bf445b06d1b4b046974444e7a2e443379230c3c262d17b723ebc774e",
+        "probe": "207311c34e9e3c88fb1319f8f2578929e71ed289f96afaacab569c4297f50bba",
+        "ffd": "53ee00500a91a529c0fcab499cc04d0b1dc1c1f99b0ee6ab23467644577e6f59"
+      },
+      "receipt_sha256": "acaf95cd82d145fcd21b6c8bac9defdfa967e2492a7e019f621d10491d327bc1",
+      "child_pids": [
+        18100,
+        36608
+      ],
+      "world_at_write_exit": {
+        "level.dat": "f6277056474c7b92a328cac05c066472785ec0f3e140993240c300d900c5b524",
+        "region/r.0.-1.mca": "18934789415fc09acf4a8ceab0543adb30e41e9b12c94cc69ce6ba1143b12a4a",
+        "region/r.0.0.mca": "aef10cc85c585a53d2a86e612e05e2a8149f46c2f6c2aa248104b207b8524276",
+        "region/r.0.1.mca": "de314dd0662e535d215101d8a15c79a0b051b682829f23673291bf33e2fc9573",
+        "region/r.1.-1.mca": "64eb91d631e62d50996a6e12569348cd32f9c626b1afcea4ac4ad285ff94694e",
+        "region/r.1.0.mca": "c7c33a1ddd4b23d25a6c8b871a6d6916d1954e8fdd30318e32f3be5603ad4058",
+        "region/r.1.1.mca": "d6f6552e95bcc7bb93853977dc94023d1f62213371522b00e37bbd0a472943dd",
+        "region/r.2.-1.mca": "74a52a7cc94258dc635ab2806b5cac33021531ae040b03993fb349d72d885950",
+        "region/r.2.0.mca": "51b8ac17b282bc9ff90b4b816ab16b35c0138eb89d956cde695fa4eabc8f8569"
+      },
+      "writer": {
+        "checkpoint": {
+          "beeUuid": "e19df24f-01f7-4dd4-8ff2-e93867bd79da",
+          "pigUuid": "73feee9c-2e04-4d56-927a-b4990cb7df07",
+          "old": [
+            971,
+            74,
+            26
+          ],
+          "moved": [
+            973,
+            74,
+            27
+          ]
+        },
+        "savedFlowerTag": true,
+        "searchCooldownTag": false,
+        "constructorCooldown": 32
+      },
+      "reopen": {
+        "checkpoint": {
+          "beeUuid": "e19df24f-01f7-4dd4-8ff2-e93867bd79da",
+          "pigUuid": "73feee9c-2e04-4d56-927a-b4990cb7df07",
+          "old": [
+            971,
+            74,
+            26
+          ],
+          "moved": [
+            973,
+            74,
+            27
+          ]
+        },
+        "savedCoordinate": true,
+        "runtimeIdReset": true,
+        "savedCooldown": 59,
+        "retryTicks": 200,
+        "stages": {
+          "initial-gated": {
+            "started": false,
+            "address": "old",
+            "target": "none",
+            "cooldown": 59,
+            "nectar": false
+          },
+          "stale-start": {
+            "started": true,
+            "address": "old",
+            "target": "none",
+            "cooldown": 0,
+            "nectar": false
+          },
+          "stale-rejected": {
+            "started": true,
+            "address": "none",
+            "target": "none",
+            "cooldown": 0,
+            "nectar": false
+          },
+          "formal-stop": {
+            "started": false,
+            "address": "none",
+            "target": "none",
+            "cooldown": 200,
+            "nectar": false
+          },
+          "retry-gated": {
+            "started": false,
+            "address": "none",
+            "target": "none",
+            "cooldown": 200,
+            "nectar": false
+          },
+          "research": {
+            "started": true,
+            "address": "moved",
+            "target": "pig",
+            "cooldown": 0,
+            "nectar": false
+          }
+        }
+      },
+      "differences": []
+    },
+    {
+      "mode": "default",
+      "ffd": "1.7.1",
+      "ffd_curse_file": 9983436,
+      "artifacts": {
+        "port": "9aaeff42bf445b06d1b4b046974444e7a2e443379230c3c262d17b723ebc774e",
+        "probe": "207311c34e9e3c88fb1319f8f2578929e71ed289f96afaacab569c4297f50bba",
+        "ffd": "6bf5dce03cca58b9e0a448df329a9401f6b4215b639010e700634f2099e31b76"
+      },
+      "receipt_sha256": "9df5752a2a28350885cdbe91f149cccc9c15864b4d4a173dc98055c6f0a1b8f0",
+      "child_pids": [
+        44188,
+        40664
+      ],
+      "world_at_write_exit": {
+        "level.dat": "d4200a1fe62c55f168e685c26f2b8ca694bca0aa2116ce542cee57453054039d",
+        "region/r.0.-1.mca": "90355424534b23b9f0fc3f8e64d56839fce06d9a0e0ce918a556c7bc83a49dad",
+        "region/r.0.0.mca": "17ed2c5e68145dd5a50e7abed5a53cb7e79b116490d956b0420cc4c4326b1fea",
+        "region/r.0.1.mca": "527c649e9ff27fbf9cf6237874c1b9b5caabe50789ddbe85c7537c3d574af3e0",
+        "region/r.1.-1.mca": "4e613137436ce45dc469667a5add72eb1ebfa9d66cd4b97cce18df14968450ab",
+        "region/r.1.0.mca": "2211fb3ae2ca094f459761ebc6ec704ae56ddae716715bfc0304f644309ae4fa",
+        "region/r.1.1.mca": "bc52dc4ed858d8c70b863213d2ae854513f77d54570c58852bf7672594ad7b05",
+        "region/r.2.-1.mca": "ae5174ca6461dbc057301ae4b72fe3a66a43670530272e46a8b5fad8b507051b",
+        "region/r.2.0.mca": "e27ef737d6dca870c7ec9c8a48059493df1faa09e6c49b14a69a9b8599c6accc"
+      },
+      "writer": {
+        "checkpoint": {
+          "beeUuid": "6d1c14d7-8991-4e67-9223-2635f651d4a2",
+          "pigUuid": "3d3cc74d-38a4-42b5-b967-736b1f205dd3",
+          "old": [
+            971,
+            74,
+            26
+          ],
+          "moved": [
+            973,
+            74,
+            27
+          ]
+        },
+        "savedFlowerTag": true,
+        "searchCooldownTag": false,
+        "constructorCooldown": 26
+      },
+      "reopen": {
+        "checkpoint": {
+          "beeUuid": "6d1c14d7-8991-4e67-9223-2635f651d4a2",
+          "pigUuid": "3d3cc74d-38a4-42b5-b967-736b1f205dd3",
+          "old": [
+            971,
+            74,
+            26
+          ],
+          "moved": [
+            973,
+            74,
+            27
+          ]
+        },
+        "savedCoordinate": true,
+        "runtimeIdReset": true,
+        "savedCooldown": 29,
+        "retryTicks": 200,
+        "stages": {
+          "initial-gated": {
+            "started": false,
+            "address": "old",
+            "target": "none",
+            "cooldown": 29,
+            "nectar": false
+          },
+          "stale-start": {
+            "started": true,
+            "address": "old",
+            "target": "none",
+            "cooldown": 0,
+            "nectar": false
+          },
+          "stale-rejected": {
+            "started": true,
+            "address": "none",
+            "target": "none",
+            "cooldown": 0,
+            "nectar": false
+          },
+          "formal-stop": {
+            "started": false,
+            "address": "none",
+            "target": "none",
+            "cooldown": 200,
+            "nectar": false
+          },
+          "retry-gated": {
+            "started": false,
+            "address": "none",
+            "target": "none",
+            "cooldown": 200,
+            "nectar": false
+          },
+          "research": {
+            "started": true,
+            "address": "moved",
+            "target": "pig",
+            "cooldown": 0,
+            "nectar": false
+          }
+        }
+      },
+      "differences": []
+    },
+    {
+      "mode": "manual",
+      "ffd": "1.7.1",
+      "ffd_curse_file": 9983436,
+      "artifacts": {
+        "port": "9aaeff42bf445b06d1b4b046974444e7a2e443379230c3c262d17b723ebc774e",
+        "probe": "207311c34e9e3c88fb1319f8f2578929e71ed289f96afaacab569c4297f50bba",
+        "ffd": "6bf5dce03cca58b9e0a448df329a9401f6b4215b639010e700634f2099e31b76"
+      },
+      "receipt_sha256": "8d2f1c29926ed1f1721e72846f6b8d33ca67117062afa7ebeb2441f11b28350a",
+      "child_pids": [
+        2396,
+        34280
+      ],
+      "world_at_write_exit": {
+        "level.dat": "8f2c4abca5d5d72fa975fb4d16a4a0ac40128b03c1e66ae50fc62875628c953d",
+        "region/r.0.-1.mca": "9afcfb65ed3df7160bf3529dda0dc4479f1f8472549c27d92dcce05dc47ca868",
+        "region/r.0.0.mca": "b1187ed4ede7172181de39c25616e8bbbe2de6728d48f1d530b68d17e2dcb52b",
+        "region/r.0.1.mca": "fc45dbb4aaecb118b3fe199ac2389bc620d5cbab15893f097c7873cb5730ec9b",
+        "region/r.1.-1.mca": "0245ad1d0cdc645543ef9904462aa11921ccd24d2bea6ccdaaf488b72f762f88",
+        "region/r.1.0.mca": "e8bc3015f089ebff28eb516db190604afb9b4ce9a87b416dda747130ae028484",
+        "region/r.1.1.mca": "4421e667b82eca30784916c7001655e8ae008ef1bea8c436f3627a281088b070",
+        "region/r.2.-1.mca": "315334eefd6a159083c32f4ce26f80a16f54c1458ee387564a155d69daf96b25",
+        "region/r.2.0.mca": "e5336efb062af9bfdfa08875798655d7891a53d2acd3bfed52caed702b449c44"
+      },
+      "writer": {
+        "checkpoint": {
+          "beeUuid": "d20277b8-f9e7-42aa-a66a-5e8fae64bfb7",
+          "pigUuid": "9842c1a0-4430-4073-99b6-b72e032e5e09",
+          "old": [
+            971,
+            74,
+            26
+          ],
+          "moved": [
+            973,
+            74,
+            27
+          ]
+        },
+        "savedFlowerTag": true,
+        "searchCooldownTag": false,
+        "constructorCooldown": 58
+      },
+      "reopen": {
+        "checkpoint": {
+          "beeUuid": "d20277b8-f9e7-42aa-a66a-5e8fae64bfb7",
+          "pigUuid": "9842c1a0-4430-4073-99b6-b72e032e5e09",
+          "old": [
+            971,
+            74,
+            26
+          ],
+          "moved": [
+            973,
+            74,
+            27
+          ]
+        },
+        "savedCoordinate": true,
+        "runtimeIdReset": true,
+        "savedCooldown": 59,
+        "retryTicks": 200,
+        "stages": {
+          "initial-gated": {
+            "started": false,
+            "address": "old",
+            "target": "none",
+            "cooldown": 59,
+            "nectar": false
+          },
+          "stale-start": {
+            "started": true,
+            "address": "old",
+            "target": "none",
+            "cooldown": 0,
+            "nectar": false
+          },
+          "stale-rejected": {
+            "started": true,
+            "address": "none",
+            "target": "none",
+            "cooldown": 0,
+            "nectar": false
+          },
+          "formal-stop": {
+            "started": false,
+            "address": "none",
+            "target": "none",
+            "cooldown": 200,
+            "nectar": false
+          },
+          "retry-gated": {
+            "started": false,
+            "address": "none",
+            "target": "none",
+            "cooldown": 200,
+            "nectar": false
+          },
+          "research": {
+            "started": true,
+            "address": "moved",
+            "target": "pig",
+            "cooldown": 0,
+            "nectar": false
+          }
+        }
+      },
+      "differences": []
+    }
+  ],
+  "passed": true,
+  "block_and_hive_regressions": [
+    {
+      "mode": "default",
+      "ffd": "1.7.0",
+      "artifacts": {
+        "port": "9aaeff42bf445b06d1b4b046974444e7a2e443379230c3c262d17b723ebc774e",
+        "probe": "207311c34e9e3c88fb1319f8f2578929e71ed289f96afaacab569c4297f50bba",
+        "ffd": "53ee00500a91a529c0fcab499cc04d0b1dc1c1f99b0ee6ab23467644577e6f59"
+      },
+      "receipt_sha256": "ed2135529a1fab4783b1b7ca511c19375025962c499b9c418c358bcd82febbfd",
+      "checks": 39,
+      "retarget_tick": 28,
+      "nectar_tick": 1176,
+      "hive_tick": 1213
+    },
+    {
+      "mode": "manual",
+      "ffd": "1.7.0",
+      "artifacts": {
+        "port": "9aaeff42bf445b06d1b4b046974444e7a2e443379230c3c262d17b723ebc774e",
+        "probe": "207311c34e9e3c88fb1319f8f2578929e71ed289f96afaacab569c4297f50bba",
+        "ffd": "53ee00500a91a529c0fcab499cc04d0b1dc1c1f99b0ee6ab23467644577e6f59"
+      },
+      "receipt_sha256": "15364e86a9999957b2f6ad72ba6ee17a816250d87f2a3f80f542216113a6541c",
+      "checks": 49,
+      "retarget_tick": 43,
+      "nectar_tick": 1371,
+      "hive_tick": 1408
+    },
+    {
+      "mode": "default",
+      "ffd": "1.7.1",
+      "artifacts": {
+        "port": "9aaeff42bf445b06d1b4b046974444e7a2e443379230c3c262d17b723ebc774e",
+        "probe": "207311c34e9e3c88fb1319f8f2578929e71ed289f96afaacab569c4297f50bba",
+        "ffd": "6bf5dce03cca58b9e0a448df329a9401f6b4215b639010e700634f2099e31b76"
+      },
+      "receipt_sha256": "a6fcd6b3a6704dfa54d4dbf3cee7bf5069aff29e4afb47445a11232bf7567214",
+      "checks": 39,
+      "retarget_tick": 25,
+      "nectar_tick": 1283,
+      "hive_tick": 1321
+    },
+    {
+      "mode": "manual",
+      "ffd": "1.7.1",
+      "artifacts": {
+        "port": "9aaeff42bf445b06d1b4b046974444e7a2e443379230c3c262d17b723ebc774e",
+        "probe": "207311c34e9e3c88fb1319f8f2578929e71ed289f96afaacab569c4297f50bba",
+        "ffd": "6bf5dce03cca58b9e0a448df329a9401f6b4215b639010e700634f2099e31b76"
+      },
+      "receipt_sha256": "d697b48c4ced80c8938028165635cc2dbd83f69a03499f8d42e10074a9dafa74",
+      "checks": 49,
+      "retarget_tick": 43,
+      "nectar_tick": 1371,
+      "hive_tick": 1408
+    }
+  ],
+  "reused_reference_sha256": "4fce2f1e511409a2671eeba05b9126f48a80d69f63f1c4eb52adced2fbd05ca6"
+}

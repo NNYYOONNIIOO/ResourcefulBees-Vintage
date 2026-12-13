@@ -1,0 +1,50 @@
+import org.gradle.api.tasks.bundling.Jar
+
+// Opt-in client-only fixture. Ordinary ForgeGradle staging still supplies FFD and the port AT.
+gradle.projectsEvaluated {
+    def p = gradle.rootProject
+    if (!p.hasProperty('portWorkDir')) throw new GradleException('Set -PportWorkDir to unused scratch outside the checkout')
+    File scratch = p.file(p.property('portWorkDir')).canonicalFile
+    if (scratch.toPath().startsWith(p.projectDir.canonicalFile.toPath())) {
+        throw new GradleException('The shelf client needs scratch outside the checkout')
+    }
+    File run = new File(scratch, 'run/client')
+    File report = new File(run, 'shelf-client-result.txt')
+    File eula = new File(run, 'eula.txt')
+    def source = p.sourceSets.create('shelfClientSmoke') {
+        java.setSrcDirs(['src/shelfSmoke/client/java'])
+        compileClasspath += p.sourceSets.main.output + p.configurations.compileClasspath
+    }
+    def probe = p.tasks.create('shelfClientProbeJar', Jar) {
+        from source.output
+        archiveName = 'shelf-client-probe.jar'
+        destinationDir = new File(p.buildDir, 'shelf-client-probe')
+    }
+    p.tasks.withType(JavaExec).all { JavaExec launch ->
+        if (launch.name != 'runClient') return
+        launch.dependsOn probe
+        launch.args '--width', '960', '--height', '540'
+        gradle.taskGraph.whenReady { graph ->
+            if (!graph.hasTask(launch)) return
+            if (System.getenv('RB_SHELF_PRIVATE_LAUNCH') != '1') {
+                throw new GradleException('Start the client through src/shelfSmoke/run-client.ps1')
+            }
+            if (run.canonicalFile != run || (run.exists() && run.listFiles()?.length != 0)) {
+                throw new GradleException('The shelf client requires an unused, private run/client directory')
+            }
+            if (JavaVersion.current() != JavaVersion.VERSION_1_8) throw new GradleException('Use Java 8')
+        }
+        launch.doFirst {
+            p.copy { from probe.archivePath; into new File(run, 'mods') }
+            new File(run, 'options.txt').setText('fullscreen:false\npauseOnLostFocus:false\nsoundCategory_master:0.0\n' +
+                    'renderDistance:3\nmaxFps:30\ngamma:1.0\nclouds:false\n', 'UTF-8')
+        }
+        launch.doLast {
+            if (eula.exists()) throw new GradleException("Unexpected EULA file in ${run}")
+            def lines = report.isFile() ? report.readLines('UTF-8') : []
+            if (!lines || lines.last() != 'PASS' || lines.any { it.startsWith('FAIL:') }) {
+                throw new GradleException("The shelf client did not pass; see ${report}")
+            }
+        }
+    }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "resourcefulbees:breeder",
+  "parent1": {
+    "parent": {"neoforge:ingredient_type": "resourcefulbees:bee_jar", "id": "resourcefulbees:coal_bee"},
+    "displayEntity": "resourcefulbees:coal_bee",
+    "feedItems": "resourcefulbees:bee_jar",
+    "feedAmount": 0
+  },
+  "parent2": {
+    "parent": {"neoforge:ingredient_type": "resourcefulbees:bee_jar", "id": "resourcefulbees:iron_bee"},
+    "displayEntity": "resourcefulbees:iron_bee",
+    "feedItems": {"neoforge:ingredient_type": "resourcefulbees:bee_jar", "id": "resourcefulbees:coal_bee"},
+    "feedAmount": 3,
+    "returnItem": {"id": "minecraft:glass_bottle", "count": 12}
+  },
+  "outputs": [
+    {"child": {"id": "minecraft:dragon_breath"}, "entity": "resourcefulbees:diamond_bee", "weight": 5, "chance": 0.125},
+    {"child": {"id": "minecraft:compass"}, "weight": 3, "chance": 0.75}
+  ]
+}

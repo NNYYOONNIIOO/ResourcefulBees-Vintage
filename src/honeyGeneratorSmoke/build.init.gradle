@@ -1,0 +1,24 @@
+// Build only a disposable client mod; never stage it into the production package.
+gradle.projectsEvaluated {
+    def p = gradle.rootProject
+    def compile = p.tasks.create('compileGeneratorWindowClientSmoke', JavaCompile) {
+        dependsOn p.tasks.classes
+        source p.fileTree('src/honeyGeneratorSmoke/java') { include '**/*.java' }
+        classpath = p.sourceSets.main.runtimeClasspath
+        destinationDir = new File(p.buildDir, 'generator-window-client-classes')
+        sourceCompatibility = targetCompatibility = '1.8'
+        options.encoding = 'UTF-8'
+    }
+    def jar = p.tasks.create('generatorWindowClientProbeJar', Jar) {
+        dependsOn compile
+        from compile.destinationDir
+        destinationDir = new File(p.buildDir, 'honey-generator-smoke')
+        archiveName = 'generator-window-client-probe.jar'
+    }
+    def reobf = p.extensions.getByName('reobf').create('generatorWindowClientProbeJar')
+    def mappings = p.tasks.getByName('createMcpToSrg')
+    reobf.dependsOn jar, mappings
+    reobf.setInput(jar.archivePath)
+    reobf.setMappings(mappings.output)
+    reobf.setClasspath(p.sourceSets.main.runtimeClasspath)
+}

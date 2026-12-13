@@ -1,0 +1,132 @@
+{
+  "passed": true,
+  "upstream_jars": {
+    "resourcefulbees-2.0.1-alpha.1.jar": "c644833733af27fe872ef9f7162b2c4730229103f8a1923d05b1322ed313faa7",
+    "minecraft-patched-26.3.0.46-beta.jar": "f54f851487025489c782acf64dacc36cfee5cc6b65276c1ba1e620ec50d5cd2c",
+    "neoforge-26.3.0.46-beta-universal.jar": "eb2d6034bc8c4c602f530d1268abdf013cf830539beb4d8d664ce5272f50c81b"
+  },
+  "upstream_inputs_sha256": "3a26a4f95afc917db12d2e92968d74cef7bab4cef39841388823815362ad093d",
+  "upstream_result_sha256": "f5e8742f45b54cf066349b2cac38ea5f0fac9a756a7c1eac43bb5acdb1464077",
+  "forge_baseline_receipt_sha256": "518124490c60ca3dbd8a7950e4b6a9e953a25ef7cad7f92bf972cfcfc24a7d19",
+  "forge_candidate_receipt_sha256": "e3513ac2252e94c42684997a1ae81079c99189b3e5c79e6bd4fe263cc393b0d0",
+  "forge_same_probe_sha256": "ce538eeeaa26a6e9c1fe83b6b8e23828c136d0d53c6f8706795880be754c14a3",
+  "forge_baseline_jar_sha256": "4b045cbd118ffedcacf7c0600d939e8bf40fffe1dc610ef491c654c1ea3103b6",
+  "forge_candidate_jar_sha256": "976e75a0d5ed25397d59d3db44867219ae362ff23261dd589860679f65116732",
+  "cases": {
+    "open_origin": {
+      "passes": {
+        "parent_position": true,
+        "event_original": true,
+        "event_selected": true,
+        "young_at_join": true,
+        "first_tick_start": true,
+        "preserved_rotation": true,
+        "matching_obstacles": true,
+        "old_positioning_observed": true
+      },
+      "join_xyz": [
+        8.5,
+        8.0,
+        9.5
+      ],
+      "old_join_xyz": [
+        8.5,
+        8.0,
+        9.5
+      ],
+      "horizontal": false
+    },
+    "open_replacement": {
+      "passes": {
+        "parent_position": true,
+        "event_original": true,
+        "event_selected": true,
+        "young_at_join": true,
+        "first_tick_start": true,
+        "preserved_rotation": true,
+        "matching_obstacles": true,
+        "old_positioning_observed": true
+      },
+      "join_xyz": [
+        9.5,
+        8.0,
+        9.5
+      ],
+      "old_join_xyz": [
+        8.5,
+        8.0,
+        9.5
+      ],
+      "horizontal": false
+    },
+    "wall_replacement": {
+      "passes": {
+        "parent_position": true,
+        "event_original": true,
+        "event_selected": true,
+        "young_at_join": true,
+        "first_tick_start": true,
+        "preserved_rotation": true,
+        "matching_obstacles": true,
+        "old_positioning_observed": true
+      },
+      "join_xyz": [
+        6.825000002980232,
+        8.0,
+        9.5
+      ],
+      "old_join_xyz": [
+        8.5,
+        8.0,
+        9.5
+      ],
+      "horizontal": true
+    },
+    "corner_replacement": {
+      "passes": {
+        "parent_position": true,
+        "event_original": true,
+        "event_selected": true,
+        "young_at_join": true,
+        "first_tick_start": true,
+        "preserved_rotation": true,
+        "matching_obstacles": true,
+        "old_positioning_observed": true
+      },
+      "join_xyz": [
+        9.5,
+        8.0,
+        0.8250000029802322
+      ],
+      "old_join_xyz": [
+        8.5,
+        8.0,
+        9.5
+      ],
+      "horizontal": true
+    },
+    "blocked_parent": {
+      "passes": {
+        "parent_position": true,
+        "event_original": true,
+        "event_selected": true,
+        "young_at_join": true,
+        "first_tick_start": true,
+        "preserved_rotation": true,
+        "matching_obstacles": true,
+        "old_positioning_observed": true
+      },
+      "join_xyz": [
+        7.825000002980232,
+        8.0,
+        9.5
+      ],
+      "old_join_xyz": [
+        8.5,
+        8.0,
+        9.5
+      ],
+      "horizontal": true
+    }
+  }
+}

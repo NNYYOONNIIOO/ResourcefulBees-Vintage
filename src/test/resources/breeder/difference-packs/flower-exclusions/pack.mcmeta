@@ -1,0 +1,7 @@
+{
+  "pack": {
+    "description": "Breeder ingredient difference parity fixture",
+    "min_format": [121, 0],
+    "max_format": [121, 0]
+  }
+}

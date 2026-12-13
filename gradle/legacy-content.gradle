@@ -1,0 +1,921 @@
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
+
+import javax.imageio.ImageIO
+import java.awt.Color
+import java.awt.RenderingHints
+import java.awt.image.BufferedImage
+
+// Adapt only the schema fields which changed. Keep all IDs, UVs and amounts from the snapshot.
+def original = file('upstream/26.3')
+def legacyAssets = new File(buildDir, 'generated/legacy-content/assets/resourcefulbees')
+def json = new JsonSlurper()
+def read = { File source -> json.parse(source, 'UTF-8') }
+def emitTo = { File root, String path, Object content ->
+    File target = new File(root, path)
+    target.parentFile.mkdirs()
+    target.setText(JsonOutput.prettyPrint(JsonOutput.toJson(content)) + '\n', 'UTF-8')
+}
+def emit = { String path, Object content -> emitTo(legacyAssets, path, content) }
+
+def recipe = { Map input, Closure ingredient ->
+    def normalized = [type: input.type]
+    if (input.key != null) {
+        normalized.pattern = input.pattern
+        normalized.key = input.key.collectEntries { sign, value -> [(sign): ingredient(value)] }
+    } else if (input.ingredients != null) {
+        normalized.ingredients = input.ingredients.collect(ingredient)
+    } else {
+        throw new GradleException("Unsupported legacy crafting recipe: ${input}")
+    }
+    normalized.result = [item: input.result.id]
+    if (input.result.count != null) normalized.result.count = input.result.count
+    normalized
+}
+
+def combDefinitions = fileTree(new File(original, 'main/data/resourcefulbees/defaults/default_honeycombs')) { include '**/*.json' }
+def crafts = new File(original, 'main/data/resourcefulbees/recipe/crafting')
+
+task generateLegacyCombResources {
+    inputs.files(combDefinitions).withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.files(fileTree(crafts) { include '*_honeycomb*.json' }).withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.file(new File(original, 'main/assets/resourcefulbees/models/item/honeycomb.json'))
+    inputs.file(new File(original, 'main/assets/resourcefulbees/models/item/honeycomb_block.json'))
+    outputs.dirs(new File(legacyAssets, 'models/item/combs'), new File(legacyAssets, 'blockstates/combs'),
+            new File(legacyAssets, 'recipes/crafting'))
+    doLast {
+        def seen = [] as Set
+        combDefinitions.files.sort().each { definition ->
+            read(definition).variations.each { variation ->
+                ['defaultComb': 'honeycomb', 'defaultCombBlock': 'honeycomb_block'].each { field, sharedModel ->
+                    def id = variation[field].id
+                    if (!(id ==~ /resourcefulbees:[a-z0-9_]+/) || !seen.add(id)) {
+                        throw new GradleException("Unexpected or duplicate honeycomb ID: ${id}")
+                    }
+                    def name = id.split(':', 2)[1]
+                    emit("models/item/combs/${name}.json", read(new File(original, "main/assets/resourcefulbees/models/item/${sharedModel}.json")))
+                    Map modern = read(new File(crafts, "${name}.json"))
+                    if (modern.result.id != id) throw new GradleException("Crafting result mismatch in ${name}")
+                    Map converted = recipe(modern) { value -> [item: value] }
+                    def ingredients = converted.ingredients ?: converted.key.values()
+                    converted.conditions = (ingredients.collect { it.item } + id).unique()
+                            .collect { [type: 'minecraft:item_exists', item: it] }
+                    emit("recipes/crafting/${name}.json", converted)
+                    if (field == 'defaultCombBlock') {
+                        emit("blockstates/combs/${name}.json", [variants: [normal: [model: 'resourcefulbees:honeycomb_block']]])
+                    }
+                }
+            }
+        }
+        if (seen.empty) throw new GradleException('No honeycomb resources generated')
+        emit('blockstates/combs/legacy_custom_honeycomb_block.json', [variants: [normal: [model: 'resourcefulbees:honeycomb_block']]])
+    }
+}
+
+processResources {
+    dependsOn generateLegacyCombResources
+    from(new File(original, 'main/assets/resourcefulbees/models/item')) {
+        include 'honeycomb.json', 'honeycomb_block.json'
+        into 'assets/resourcefulbees/models/item'
+    }
+    // Strip the private staging subdirectories. The baked item/blockstate paths are the registry IDs.
+    from(new File(legacyAssets, 'models/item/combs')) { into 'assets/resourcefulbees/models/item' }
+    from(new File(legacyAssets, 'blockstates/combs')) { into 'assets/resourcefulbees/blockstates' }
+    from(new File(legacyAssets, 'recipes/crafting')) { into 'assets/resourcefulbees/recipes/crafting' }
+}
+
+// Translate flattened item IDs to exact pre-flattening item metadata, or to
+// the required FFD backport. Do not substitute unrelated materials.
+def recipeItems = [
+        'minecraft:grass_block'           : [item: 'minecraft:grass'],
+        'minecraft:prismarine'            : [item: 'minecraft:prismarine', data: 0],
+        'minecraft:wither_skeleton_skull' : [item: 'minecraft:skull', data: 1],
+        'minecraft:beehive'               : [item: 'farmers_future_delight:beehive'],
+        'minecraft:campfire'              : [item: 'farmers_future_delight:campfire'],
+        'minecraft:honey_bottle'          : [item: 'farmers_future_delight:honey_bottle'],
+        'minecraft:crimson_planks'        : [item: 'farmers_future_delight:crimson_planks'],
+        'minecraft:warped_planks'         : [item: 'farmers_future_delight:warped_planks'],
+        'minecraft:crimson_nylium'        : [item: 'farmers_future_delight:crimson_nylium'],
+        'minecraft:warped_nylium'         : [item: 'farmers_future_delight:warped_nylium']
+]
+['oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak'].eachWithIndex { wood, meta ->
+    recipeItems["minecraft:${wood}_planks".toString()] = [item: 'minecraft:planks', data: meta]
+}
+def reloadableRecipeTags = [
+        '#c:wax', '#c:storage_blocks/wax', '#c:honeycombs', '#c:honey_bottles',
+        '#c:buckets/honey', '#c:storage_blocks/honeycombs', '#c:honey_blocks',
+        '#c:glass_blocks', '#c:glass_panes', '#c:glass_panes/colorless', '#c:chains',
+        '#minecraft:planks', '#minecraft:stone_tool_materials', '#resourcefulbees:t2_nests', '#resourcefulbees:t4_nests'
+] as Set
+def legacyIngredient = { String id ->
+    if (id.startsWith('#')) {
+        if (!reloadableRecipeTags.contains(id)) throw new GradleException("Unmapped recipe tag: ${id}")
+        return [type: 'resourcefulbees:item_tag', tag: id.substring(1)]
+    }
+    recipeItems[id] ?: [item: id]
+}
+
+def generated = new File(original, 'generated')
+def generatedAssets = new File(generated, 'assets/resourcefulbees')
+def generatedRecipes = new File(generated, 'data/resourcefulbees/recipe')
+// Honey Glass uses the original unit-cube model and 26.3 vanilla sprite, present byte-for-byte in FFD.
+def glassBlocks = ['honey_glass', 'honey_glass_player']
+def glassRecipes = (glassBlocks + ['honey_glass_inverse']).collect { new File(generatedRecipes, "${it}.json") }
+def glassHoneyTag = new File(generated, 'data/c/tags/item/honey_blocks.json')
+def glassAssets = new File(buildDir, 'generated/legacy-honey-glass/assets/resourcefulbees')
+
+task generateLegacyHoneyGlass {
+    inputs.files(glassRecipes, glassHoneyTag).withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.files(glassBlocks.collectMany { name -> ['blockstates', 'models/block', 'items'].collect { dir ->
+        new File(generatedAssets, "${dir}/${name}.json")
+    } }).withPathSensitivity(PathSensitivity.RELATIVE)
+    outputs.dir(glassAssets)
+    doLast {
+        glassBlocks.each { name ->
+            def states = read(new File(generatedAssets, "blockstates/${name}.json")).variants
+            def item = read(new File(generatedAssets, "items/${name}.json")).model
+            def model = read(new File(generatedAssets, "models/block/${name}.json"))
+            if (states != ['': [model: "resourcefulbees:block/${name}".toString()]] || item.model != states[''].model
+                    || item.type != 'minecraft:model' || model.parent != 'minecraft:block/cube_all'
+                    || model.textures != [all: [force_translucent: true, sprite: 'minecraft:block/honey_block_bottom']]) {
+                throw new GradleException("Unexpected upstream Honey Glass model: ${name}")
+            }
+            emitTo(glassAssets, "blockstates/${name}.json", [variants: [normal: [model: "resourcefulbees:${name}"]]])
+            emitTo(glassAssets, "models/block/${name}.json", [parent: model.parent,
+                    textures: [all: 'farmers_future_delight:block/honey_block_bottom']])
+            emitTo(glassAssets, "models/item/${name}.json", [parent: item.model])
+        }
+        if (read(glassHoneyTag).values != ['minecraft:honey_block']) throw new GradleException('Reaudit Honey Glass honey ingredient')
+        glassRecipes.each { source ->
+            def converted = recipe(read(source), legacyIngredient)
+            if (source.name == 'honey_glass.json') {
+                converted.conditions = [[type: 'minecraft:item_exists', item: 'farmers_future_delight:honey_block']]
+            }
+            emitTo(glassAssets, "recipes/${source.name}", converted)
+        }
+    }
+}
+processResources {
+    dependsOn generateLegacyHoneyGlass
+    from(glassAssets) { into 'assets/resourcefulbees' }
+}
+
+def waxBlocks = ['wax_block', 'waxed_planks', 'trimmed_waxed_planks', 'waxed_machine_block']
+def waxItems = ['wax', 't2_nest_upgrade', 't3_nest_upgrade', 't4_nest_upgrade']
+def waxCrafts = fileTree(generatedRecipes) {
+    include 'nest/*/1.json', 't?_nest_upgrade.json', 'waxed_planks.json', 'trimmed_waxed_planks.json', 'waxed_machine_block.json'
+}
+def waxPacking = ['wax', 'wax_block'].collect { new File(generated, "data/minecraft/recipe/${it}.json") }
+def waxAssets = new File(buildDir, 'generated/legacy-wax/assets/resourcefulbees')
+
+task generateLegacyWaxResources {
+    inputs.files(waxCrafts, waxPacking).withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.files(waxBlocks.collectMany { name -> ['items', 'blockstates', 'models/block'].collect { dir ->
+        new File(generatedAssets, "${dir}/${name}.json")
+    } }, waxItems.collect { new File(generatedAssets, "models/item/${it}.json") }).withPathSensitivity(PathSensitivity.RELATIVE)
+    outputs.dir(waxAssets)
+    doLast {
+        waxCrafts.visit { entry ->
+            if (!entry.directory) emitTo(waxAssets, 'recipes/' + entry.relativePath.pathString, recipe(read(entry.file), legacyIngredient))
+        }
+        waxPacking.each { source -> emitTo(waxAssets, 'recipes/' + source.name, recipe(read(source), legacyIngredient)) }
+        waxBlocks.each { name ->
+            def itemModel = read(new File(generatedAssets, "items/${name}.json")).model
+            def variants = read(new File(generatedAssets, "blockstates/${name}.json")).variants
+            if (itemModel.type != 'minecraft:model' || variants.size() != 1 || variants['']?.model != itemModel.model) {
+                throw new GradleException("Unexpected wax block model: ${name}")
+            }
+            emitTo(waxAssets, "models/item/${name}.json", [parent: itemModel.model])
+            def blockModel = variants[''].collectEntries { key, value -> [(key): key == 'model' ? value.replace(':block/', ':') : value] }
+            emitTo(waxAssets, "blockstates/${name}.json", [variants: [normal: blockModel]])
+        }
+    }
+}
+
+processResources {
+    dependsOn generateLegacyWaxResources
+    from(waxAssets) { into 'assets/resourcefulbees' }
+    from(generatedAssets) {
+        include (waxBlocks.collect { "models/block/${it}.json" } + waxItems.collect { "models/item/${it}.json" })
+        into 'assets/resourcefulbees'
+    }
+}
+
+// The item models use the original display transforms and texture paths verbatim.
+def tools = ['scraper', 'smoker', 'bee_jar']
+def toolModels = fileTree(new File(original, 'main/assets/resourcefulbees/models/item')) {
+    include (tools.collect { "${it}.json" } + ['bee_jar_filled.json'])
+}
+def toolRecipes = tools.collect { new File(generatedRecipes, "${it}.json") }
+def legacyTools = new File(buildDir, 'generated/legacy-tools')
+task generateLegacyHiveTools {
+    inputs.files(toolRecipes).withPathSensitivity(PathSensitivity.RELATIVE)
+    outputs.dir(legacyTools)
+    doLast {
+        toolRecipes.each { source -> emitTo(legacyTools, source.name, recipe(read(source), legacyIngredient)) }
+    }
+}
+processResources {
+    dependsOn generateLegacyHiveTools
+    from(toolModels) { into 'assets/resourcefulbees/models/item' }
+    from(legacyTools) { into 'assets/resourcefulbees/recipes' }
+}
+
+// Modern resourceful item fallbacks are explicit 1.12 inventory models.
+def honeyModels = fileTree(new File(original, 'main/assets/resourcefulbees/models')) {
+    include 'block/honey_block.json', 'item/honey_block.json', 'item/honey_bottle.json'
+}
+def plainBucketDefinition = new File(original, 'main/assets/resourcefulbees/items/honey_bucket.json')
+def catnipBucketDefinition = new File(original, 'main/assets/resourcefulbees/items/catnip_honey_bucket.json')
+def customBucketFallback = new File(original, 'main/assets/resourcefulbees/models/item/custom_honey_fluid_bucket.json')
+def honeyCrafts = ['rainbow_honey_block', 'rainbow_honey_bottle', 'rainbow_block_to_bucket', 'rainbow_bottle_to_bucket',
+                  'rainbow_bucket_to_block', 'rainbow_bucket_to_bottle', 'honey_bucket_to_block']
+        .collect { new File(crafts, "${it}.json") }
+def devHoneyCrafts = fileTree(crafts) { include 'catnip_*.json', 'starry_*.json' }
+def catnipStates = fileTree(new File(original, 'main/assets/resourcefulbees/blockstates')) {
+    include 'catnip_honey_block.json', 'catnip_honeycomb_block.json'
+}
+def catnipModels = fileTree(new File(original, 'main/assets/resourcefulbees/models')) {
+    include 'block/catnip_honey_block.json', 'block/catnip_honeycomb_block.json',
+            'item/catnip_honey_block.json', 'item/catnip_honey_bottle.json',
+            'item/catnip_honeycomb.json', 'item/catnip_honeycomb_block.json'
+}
+def bottleToBucket = new File(generatedRecipes, 'honey_bucket.json')
+def bucketToBottle = new File(generated, 'data/minecraft/recipe/honey_bottle.json')
+def legacyHoney = new File(buildDir, 'generated/legacy-honey')
+task generateLegacyHoneyResources {
+    inputs.files(honeyCrafts, devHoneyCrafts, catnipStates, bottleToBucket, bucketToBottle, honeyModels,
+            plainBucketDefinition, catnipBucketDefinition, customBucketFallback).withPathSensitivity(PathSensitivity.RELATIVE)
+    outputs.dir(legacyHoney)
+    doLast {
+        ['honey', 'rainbow_honey', 'catnip_honey'].each { honey ->
+            emitTo(legacyHoney, "blockstates/${honey}_fluid_block.json", [forge_marker: 1,
+                    variants: [fluid: [model: 'forge:fluid', custom: [fluid: "resourcefulbees_${honey}"]]]])
+        }
+        emitTo(legacyHoney, 'blockstates/rainbow_honey_block.json', [variants: [normal: [model: 'resourcefulbees:honey_block']]])
+        ['block', 'bottle'].each { form ->
+            emitTo(legacyHoney, "models/item/rainbow_honey_${form}.json", [parent: "resourcefulbees:item/honey_${form}"])
+        }
+        // The live modern item definitions, not the unused honey_bucket model, choose the fluid sprite.
+        // 1.12's vanilla empty bucket supplies the equivalent canvas for the original fluid layer.
+        def bucketLayers = [honey_bucket: read(plainBucketDefinition).model.textures.fluid,
+                rainbow_honey_bucket: read(customBucketFallback).textures.layer1,
+                catnip_honey_bucket: read(catnipBucketDefinition).model.textures.fluid,
+                legacy_custom_honey_bucket: read(customBucketFallback).textures.layer1]
+        bucketLayers.each { name, contents ->
+            emitTo(legacyHoney, "models/item/${name}.json", [parent: 'minecraft:item/generated',
+                    textures: [layer0: 'minecraft:items/bucket_empty', layer1: contents]])
+        }
+        catnipStates.files.each { source ->
+            def model = read(source).variants[''].model.replace(':block/', ':')
+            emitTo(legacyHoney, 'blockstates/' + source.name, [variants: [normal: [model: model]]])
+        }
+        // Custom honey forms are optional: only consume recipes whose referenced forms actually exist.
+        (honeyCrafts + devHoneyCrafts.files.toList().sort()).each { source ->
+            Map converted = recipe(read(source), legacyIngredient)
+            if (converted.result.item == 'minecraft:honey_block') {
+                converted.result.item = 'farmers_future_delight:honey_block'
+            }
+            def ingredients = converted.ingredients ?: converted.key.values()
+            def optionalItems = (ingredients.collect { it.item } + converted.result.item)
+                    .findAll { it?.startsWith('resourcefulbees:') || it == 'farmers_future_delight:honey_block' }.unique()
+            converted.conditions = optionalItems.collect { [type: 'minecraft:item_exists', item: it] }
+            emitTo(legacyHoney, 'recipes/crafting/' + source.name, converted)
+        }
+        emitTo(legacyHoney, 'recipes/honey_bucket.json', recipe(read(bottleToBucket), legacyIngredient))
+        Map unbottled = recipe(read(bucketToBottle), legacyIngredient)
+        unbottled.result.item = 'farmers_future_delight:honey_bottle'
+        emitTo(legacyHoney, 'recipes/honey_bucket_to_bottles.json', unbottled)
+    }
+}
+processResources {
+    dependsOn generateLegacyHoneyResources
+    from(honeyModels) { into 'assets/resourcefulbees/models' }
+    from(catnipModels) { into 'assets/resourcefulbees/models' }
+    from(legacyHoney) { into 'assets/resourcefulbees' }
+}
+
+// Match the crafting shapes/ingredients from the 26.3 generated data.
+def centrifugeCrafts = ['centrifuge', 'centrifuge_crank'].collect { new File(generatedRecipes, "${it}.json") }
+def legacyCentrifugeCrafts = new File(buildDir, 'generated/legacy-centrifuge-crafting')
+task generateLegacyCentrifugeCrafting {
+    inputs.files(centrifugeCrafts).withPathSensitivity(PathSensitivity.RELATIVE)
+    outputs.dir(legacyCentrifugeCrafts)
+    doLast {
+        centrifugeCrafts.each { source -> emitTo(legacyCentrifugeCrafts, source.name, recipe(read(source), legacyIngredient)) }
+    }
+}
+processResources {
+    dependsOn generateLegacyCentrifugeCrafting
+    from(legacyCentrifugeCrafts) { into 'assets/resourcefulbees/recipes' }
+}
+
+def chamberRecipe = new File(generatedRecipes, 'solidification_chamber.json')
+def chamberAssets = new File(original, 'main/assets/resourcefulbees')
+def legacyChamber = new File(buildDir, 'generated/legacy-solidification')
+task generateLegacySolidification {
+    inputs.file(chamberRecipe).withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.file(new File(chamberAssets, 'blockstates/solidification_chamber.json')).withPathSensitivity(PathSensitivity.RELATIVE)
+    outputs.dir(legacyChamber)
+    doLast {
+        emitTo(legacyChamber, 'recipes/solidification_chamber.json', recipe(read(chamberRecipe), legacyIngredient))
+        Map modern = read(new File(chamberAssets, 'blockstates/solidification_chamber.json'))
+        def model = modern.variants[''].model.replace(':block/', ':')
+        emitTo(legacyChamber, 'blockstates/solidification_chamber.json', [variants: [normal: [model: model]]])
+    }
+}
+processResources {
+    dependsOn generateLegacySolidification
+    from(legacyChamber) { into 'assets/resourcefulbees' }
+    from(chamberAssets) {
+        include 'models/block/solidification_chamber.json', 'models/item/solidification_chamber.json'
+        into 'assets/resourcefulbees'
+    }
+    from(new File(original, 'main/data/resourcefulbees/recipe/solidification')) {
+        include '*.json'
+        into 'resourcefulbees-port/solidification'
+    }
+}
+
+
+def beeBoxNames = ['bee_box', 'bee_box_temp']
+def beeBoxRecipe = new File(generatedRecipes, 'bee_box.json')
+def legacyBeeBoxes = new File(buildDir, 'generated/legacy-bee-box')
+task generateLegacyBeeBoxes {
+    inputs.file(beeBoxRecipe).withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.files(beeBoxNames.collectMany { name -> ['blockstates', 'items'].collect { dir ->
+        new File(generatedAssets, "${dir}/${name}.json")
+    } }).withPathSensitivity(PathSensitivity.RELATIVE)
+    outputs.dir(legacyBeeBoxes)
+    doLast {
+        emitTo(legacyBeeBoxes, 'recipes/bee_box.json', recipe(read(beeBoxRecipe), legacyIngredient))
+        beeBoxNames.each { name ->
+            def state = read(new File(generatedAssets, "blockstates/${name}.json")).variants['']
+            def itemModel = read(new File(generatedAssets, "items/${name}.json")).model
+            if (itemModel.type != 'minecraft:model') throw new GradleException("Unsupported bee box item model: ${itemModel}")
+            emitTo(legacyBeeBoxes, "blockstates/${name}.json", [variants: [normal: [model: state.model.replace(':block/', ':')]]])
+            emitTo(legacyBeeBoxes, "models/item/${name}.json", [parent: itemModel.model])
+        }
+    }
+}
+processResources {
+    dependsOn generateLegacyBeeBoxes
+    from(legacyBeeBoxes) { into 'assets/resourcefulbees' }
+    from(generatedAssets) {
+        include 'models/block/bee_box.json', 'models/block/bee_box_temp.json'
+        into 'assets/resourcefulbees'
+    }
+}
+
+
+def honeyPotRecipeFiles = ['honey_pot', 'honey_dipper'].collect { new File(generatedRecipes, "${it}.json") }
+def honeyPotStates = new File(chamberAssets, 'blockstates/honey_pot.json')
+def legacyHoneyPot = new File(buildDir, 'generated/legacy-honey-pot')
+task generateLegacyHoneyPot {
+    inputs.files(honeyPotRecipeFiles, honeyPotStates).withPathSensitivity(PathSensitivity.RELATIVE)
+    outputs.dir(legacyHoneyPot)
+    doLast {
+        honeyPotRecipeFiles.each { source -> emitTo(legacyHoneyPot, 'recipes/' + source.name, recipe(read(source), legacyIngredient)) }
+        def variants = read(honeyPotStates).variants.findAll { key, value -> key in ['lid=open', 'lid=closed'] }
+        if (variants.size() != 2) throw new GradleException('Missing a honey pot lid model')
+        variants.each { key, value -> value.model = value.model.replace(':block/', ':') }
+        emitTo(legacyHoneyPot, 'blockstates/honey_pot.json', [variants: variants])
+    }
+}
+processResources {
+    dependsOn generateLegacyHoneyPot
+    from(legacyHoneyPot) { into 'assets/resourcefulbees' }
+    from(chamberAssets) {
+        include 'models/block/honey_pot_closed.json', 'models/block/honey_pot_open.json',
+                'models/item/honey_pot.json', 'models/item/honey_dipper.json'
+        into 'assets/resourcefulbees'
+    }
+}
+
+
+def generatorCraft = new File(generatedRecipes, 'honey_generator.json')
+def generatorStates = new File(chamberAssets, 'blockstates/honey_generator.json')
+def generatorUpgrades = ['honey_cap_upgrade', 'energy_cap_upgrade', 'energy_xfer_upgrade', 'energy_fill_upgrade']
+def legacyGenerator = new File(buildDir, 'generated/legacy-generator')
+task generateLegacyGenerator {
+    inputs.files(generatorStates, generatorCraft).withPathSensitivity(PathSensitivity.RELATIVE)
+    outputs.dir(legacyGenerator)
+    doLast {
+        emitTo(legacyGenerator, 'recipes/honey_generator.json', recipe(read(generatorCraft), legacyIngredient))
+        def variants = read(generatorStates).variants.collectEntries { key, value ->
+            value.model = value.model.replace(':block/', ':')
+            [(key.split(',').sort().join(',')): value]
+        }
+        emitTo(legacyGenerator, 'blockstates/honey_generator.json', [variants: variants])
+    }
+}
+processResources {
+    dependsOn generateLegacyGenerator
+    from(legacyGenerator) { into 'assets/resourcefulbees' }
+    from(chamberAssets) {
+        include 'models/block/honey_generator.json', 'models/block/honey_generator_active.json', 'models/item/honey_generator.json'
+        into 'assets/resourcefulbees'
+    }
+    from(generatedAssets) {
+        include generatorUpgrades.collect { "models/item/${it}.json" }
+        into 'assets/resourcefulbees'
+    }
+    from(new File(original, 'main/data/resourcefulbees/recipe/honeygen')) { into 'resourcefulbees-port/honeygen' }
+}
+
+
+def waxedShapes = ['waxed_stairs', 'waxed_slab']
+def waxedInputs = { String section -> waxedShapes.collect { new File(generatedAssets, "${section}/${it}.json") } }
+def slabModels = ['waxed_slab': 'half_slab', 'waxed_slab_top': 'upper_slab']
+def legacyWaxedShapes = new File(buildDir, 'generated/legacy-waxed-shapes')
+task generateLegacyWaxedShapes {
+    inputs.files(waxedInputs('blockstates'), waxedInputs('items'), waxedShapes.collect { new File(generatedRecipes, "${it}.json") },
+            slabModels.keySet().collect { new File(generatedAssets, "models/block/${it}.json") }).withPathSensitivity(PathSensitivity.RELATIVE)
+    outputs.dir(legacyWaxedShapes)
+    doLast {
+        waxedShapes.each { name ->
+            def crafting = read(new File(generatedRecipes, "${name}.json"))
+            def item = read(new File(generatedAssets, "items/${name}.json")).model
+            if (item.type != 'minecraft:model') throw new GradleException("Unsupported waxed shape item model: ${item}")
+            emitTo(legacyWaxedShapes, "recipes/${name}.json", recipe(crafting, legacyIngredient))
+            emitTo(legacyWaxedShapes, "models/item/${name}.json", [parent: item.model])
+            def variants = read(new File(generatedAssets, "blockstates/${name}.json")).variants
+            variants.values().each { it.model = it.model.replace(':block/', ':') }
+            if (name == 'waxed_slab') {
+                emitTo(legacyWaxedShapes, 'blockstates/double_waxed_slab.json', [variants: [normal: variants['type=double']]])
+                variants = ['half=bottom': variants['type=bottom'], 'half=top': variants['type=top']]
+            }
+            emitTo(legacyWaxedShapes, "blockstates/${name}.json", [variants: variants])
+        }
+        slabModels.each { id, parent ->
+            def model = read(new File(generatedAssets, "models/block/${id}.json"))
+            model.parent = "minecraft:block/${parent}"
+            emitTo(legacyWaxedShapes, "models/block/${id}.json", model)
+        }
+    }
+}
+processResources {
+    dependsOn generateLegacyWaxedShapes
+    from(legacyWaxedShapes) { into 'assets/resourcefulbees' }
+    from(generatedAssets) {
+        include 'models/block/waxed_stairs*.json'
+        into 'assets/resourcefulbees'
+    }
+}
+
+
+// Generate only the registered wax decorations ported to legacy block classes.
+def waxDecorations = ['waxed_fence', 'waxed_fence_gate', 'waxed_door',
+                      'waxed_button', 'waxed_pressure_plate', 'waxed_trapdoor']
+def waxDecorationModels = fileTree(new File(generatedAssets, 'models/block')) {
+    include 'waxed_fence_*.json', 'waxed_door_*.json', 'waxed_button*.json',
+            'waxed_pressure_plate*.json'
+    exclude 'waxed_fence_inventory.json' // Has a mod-local copy of the donor item template.
+}
+def waxDoorItemModel = new File(generatedAssets, 'models/item/waxed_door.json')
+def legacyWaxDecorations = new File(buildDir, 'generated/legacy-wax-decorations')
+def waxDecorationParents = [
+        fence_post: 'fence_post', fence_side: 'fence_side',
+        template_fence_gate: 'fence_gate_closed', template_fence_gate_open: 'fence_gate_open',
+        template_fence_gate_wall: 'wall_gate_closed', template_fence_gate_wall_open: 'wall_gate_open',
+        // Legacy open-door states reuse the opposite handed template on both halves.
+        door_bottom_left: 'door_bottom', door_bottom_left_open: 'door_bottom_rh',
+        door_bottom_right: 'door_bottom_rh', door_bottom_right_open: 'door_bottom',
+        door_top_left: 'door_top', door_top_left_open: 'door_top_rh',
+        door_top_right: 'door_top_rh', door_top_right_open: 'door_top',
+        button: 'button', button_pressed: 'button_pressed', button_inventory: 'button_inventory',
+        pressure_plate_up: 'pressure_plate_up', pressure_plate_down: 'pressure_plate_down'
+]
+task generateLegacyWaxDecorations {
+    inputs.files(waxDecorations.collectMany { name -> [new File(generatedRecipes, "${name}.json"),
+            new File(generatedAssets, "blockstates/${name}.json"), new File(generatedAssets, "items/${name}.json")] },
+            waxDecorationModels, waxDoorItemModel).withPathSensitivity(PathSensitivity.RELATIVE)
+    outputs.dir(legacyWaxDecorations)
+    doLast {
+        def legacyApplication = { Map application -> application + [model: application.model.replace(':block/', ':')] }
+        waxDecorations.each { name ->
+            def craft = read(new File(generatedRecipes, "${name}.json"))
+            emitTo(legacyWaxDecorations, "recipes/${name}.json", recipe(craft, legacyIngredient))
+
+            def state = read(new File(generatedAssets, "blockstates/${name}.json"))
+            if (name == 'waxed_fence') {
+                state.multipart.each { part -> part.apply = legacyApplication(part.apply) }
+            } else if (name == 'waxed_button') {
+                // A legacy floor or ceiling button has a fixed north/south model axis.
+                def variants = [:]
+                state.variants.each { key, application ->
+                    def legacyKey = key.replaceFirst('^face=wall,', '')
+                                       .replaceFirst('^face=floor,facing=north,', 'facing=up,')
+                                       .replaceFirst('^face=ceiling,facing=north,', 'facing=down,')
+                    if (legacyKey != key) variants[legacyKey] = legacyApplication(application)
+                }
+                if (variants.size() != 12) throw new GradleException('Unexpected waxed button variants')
+                state.variants = variants
+            } else {
+                state.variants = state.variants.collectEntries { key, application -> [(key): legacyApplication(application)] }
+            }
+            emitTo(legacyWaxDecorations, "blockstates/${name}.json", state)
+
+            def item = read(new File(generatedAssets, "items/${name}.json")).model
+            if (item.type != 'minecraft:model') throw new GradleException("Unsupported wax decoration item model: ${item}")
+            def itemModel = item.model == 'resourcefulbees:item/waxed_door' ? read(waxDoorItemModel) : [parent: item.model]
+            emitTo(legacyWaxDecorations, "models/item/${name}.json", itemModel)
+        }
+        waxDecorationModels.files.each { source ->
+            def model = read(source)
+            def parent = waxDecorationParents[model.parent.replaceFirst('^minecraft:block/', '')]
+            if (parent == null) throw new GradleException("Unsupported wax decoration parent: ${model.parent}")
+            model.parent = "minecraft:block/${parent}"
+            emitTo(legacyWaxDecorations, "models/block/${source.name}", model)
+        }
+    }
+}
+processResources {
+    dependsOn generateLegacyWaxDecorations
+    from(legacyWaxDecorations) {
+        // These mod-local source models must not collide with stale output from older builds.
+        exclude 'models/block/waxed_trapdoor_*.json', 'models/block/waxed_fence_inventory.json'
+        into 'assets/resourcefulbees'
+    }
+}
+
+
+// Both logs use native axis variants, but 1.12 lacks the horizontal column's flipped end UV.
+def waxLogs = ['waxed_log', 'stripped_waxed_log']
+def legacyWaxLogs = new File(buildDir, 'generated/legacy-wax-logs')
+task generateLegacyWaxLogs {
+    inputs.files(waxLogs.collectMany { name ->
+        ["blockstates/${name}.json", "items/${name}.json", "models/block/${name}.json", "models/block/${name}_horizontal.json"]
+                .collect { new File(generatedAssets, it) }
+    }).withPathSensitivity(PathSensitivity.RELATIVE)
+    outputs.dir(legacyWaxLogs)
+    doLast {
+        def horizontal = 'resourcefulbees:block/waxed_log_column_horizontal'
+        def faces = ['down', 'up', 'north', 'south', 'west', 'east'].collectEntries { direction ->
+            def face = [texture: "#${direction}", cullface: direction]
+            if (direction == 'up') face.rotation = 180
+            [(direction): face]
+        }
+        emitTo(legacyWaxLogs, 'models/block/waxed_log_column_horizontal.json',
+                [parent: 'minecraft:block/cube_column', elements: [[from: [0, 0, 0], to: [16, 16, 16], faces: faces]]])
+        waxLogs.each { name ->
+            def state = read(new File(generatedAssets, "blockstates/${name}.json"))
+            state.variants.values().each { it.model = it.model.replace(':block/', ':') }
+            emitTo(legacyWaxLogs, "blockstates/${name}.json", state)
+            def item = read(new File(generatedAssets, "items/${name}.json")).model
+            if (item.type != 'minecraft:model') throw new GradleException("Unsupported waxed log item model: ${item}")
+            emitTo(legacyWaxLogs, "models/item/${name}.json", [parent: item.model])
+            [name, "${name}_horizontal"].each { model ->
+                def path = "models/block/${model}.json"
+                def source = read(new File(generatedAssets, path))
+                if (source.parent == 'minecraft:block/cube_column_horizontal') source.parent = horizontal
+                emitTo(legacyWaxLogs, path, source)
+            }
+        }
+    }
+}
+processResources {
+    dependsOn generateLegacyWaxLogs
+    from(legacyWaxLogs) { into 'assets/resourcefulbees' }
+}
+
+
+// 1.12 signs draw the board through a tile renderer, not the modern rotating block models.
+// Keep the particle sprite from each form and reuse the archived sign skin and item sprite as-is.
+def waxSignModels = [waxed_sign: 'waxed_sign_rot_0', waxed_wall_sign: 'waxed_wall_sign']
+def waxSignRecipe = new File(generatedRecipes, 'waxed_sign.json')
+def waxSignItemModel = new File(generatedAssets, 'models/item/waxed_sign.json')
+def legacyWaxSign = new File(buildDir, 'generated/legacy-wax-sign')
+task generateLegacyWaxSign {
+    inputs.files(waxSignRecipe, waxSignItemModel, waxSignModels.values().collect {
+        new File(generatedAssets, "models/block/${it}.json")
+    }).withPathSensitivity(PathSensitivity.RELATIVE)
+    outputs.dir(legacyWaxSign)
+    doLast {
+        emitTo(legacyWaxSign, 'recipes/waxed_sign.json', recipe(read(waxSignRecipe), legacyIngredient))
+        emitTo(legacyWaxSign, 'models/item/waxed_sign.json', read(waxSignItemModel))
+        waxSignModels.each { name, source ->
+            def particle = read(new File(generatedAssets, "models/block/${source}.json")).textures.particle
+            emitTo(legacyWaxSign, "models/block/${name}.json", [textures: [particle: particle]])
+            emitTo(legacyWaxSign, "blockstates/${name}.json", [variants: [normal: [model: "resourcefulbees:${name}"]]])
+        }
+    }
+}
+processResources {
+    dependsOn generateLegacyWaxSign
+    from(legacyWaxSign) { into 'assets/resourcefulbees' }
+}
+
+
+// FFD 9963505 already has the same unrotated geometry and UVs, in the 1.12 model dialect.
+// Rotate the entire ceiling model for the other angles: the old element JSON rejects +/-67.5 degrees.
+def hangingSignStates = ['waxed_hanging_sign', 'waxed_wall_hanging_sign']
+def hangingSignBases = [waxed_hanging_sign_rot_0: 'template_hanging_sign_rot_0',
+                        waxed_hanging_sign_attached_rot_0: 'template_attached_hanging_sign_rot_0',
+                        waxed_wall_hanging_sign: 'template_wall_hanging_sign']
+def hangingSignRecipe = new File(generatedRecipes, 'waxed_hanging_sign.json')
+def hangingSignItemModel = new File(generatedAssets, 'models/item/waxed_hanging_sign.json')
+def legacyWaxHangingSign = new File(buildDir, 'generated/legacy-wax-hanging-sign')
+task generateLegacyWaxHangingSign {
+    inputs.files(hangingSignRecipe, hangingSignItemModel,
+            hangingSignStates.collect { new File(generatedAssets, "blockstates/${it}.json") },
+            hangingSignBases.keySet().collect { new File(generatedAssets, "models/block/${it}.json") })
+            .withPathSensitivity(PathSensitivity.RELATIVE)
+    outputs.dir(legacyWaxHangingSign)
+    doLast {
+        emitTo(legacyWaxHangingSign, 'recipes/waxed_hanging_sign.json', recipe(read(hangingSignRecipe), legacyIngredient))
+        emitTo(legacyWaxHangingSign, 'models/item/waxed_hanging_sign.json', read(hangingSignItemModel))
+        hangingSignBases.each { name, parent ->
+            def model = read(new File(generatedAssets, "models/block/${name}.json"))
+            if (model.parent != "minecraft:block/${parent}") throw new GradleException("Unexpected hanging sign parent: ${model.parent}")
+            model.parent = "farmers_future_delight:block/${parent}"
+            emitTo(legacyWaxHangingSign, "models/block/${name}.json", model)
+        }
+        hangingSignStates.each { name ->
+            def ceiling = name == 'waxed_hanging_sign'
+            def variants = read(new File(generatedAssets, "blockstates/${name}.json")).variants
+            def state = [variants: variants.collectEntries { key, model ->
+                def legacyModel = model.model.replace(':block/', ':')
+                def angle = (model.y ?: 0) as int
+                def application = [model: legacyModel.replaceFirst(/_rot_[1-3]$/, '_rot_0')]
+                if (ceiling && !legacyModel.endsWith('_rot_0')) {
+                    angle += (legacyModel[-1] as int) * 22.5
+                    application.transform = [rotation: [0, -angle, 0]]
+                } else if (angle != 0) {
+                    application.y = angle
+                }
+                [(key): application]
+            }]
+            if (ceiling) state.forge_marker = 1
+            emitTo(legacyWaxHangingSign, "blockstates/${name}.json", state)
+        }
+    }
+}
+processResources {
+    dependsOn generateLegacyWaxHangingSign
+    from(legacyWaxHangingSign) { into 'assets/resourcefulbees' }
+}
+
+
+def apiaryPaths = (1..4).collect { "apiary/${it}" }
+def apiaryDirectory = new File(buildDir, 'generated/legacy-apiary')
+task generateLegacyApiaries {
+    inputs.files(apiaryPaths.collectMany { name -> [new File(generatedAssets, "blockstates/${name}.json"),
+            new File(generatedAssets, "items/${name}.json"), new File(generatedRecipes, "${name}.json")] },
+            new File(generatedAssets, 'blockstates/beehouse_top.json')).withPathSensitivity(PathSensitivity.RELATIVE)
+    outputs.dir(apiaryDirectory)
+    doLast {
+        apiaryPaths.each { name ->
+            emitTo(apiaryDirectory, "recipes/${name}.json", recipe(read(new File(generatedRecipes, "${name}.json")), legacyIngredient))
+            def item = read(new File(generatedAssets, "items/${name}.json")).model
+            if (item.type != 'minecraft:model') throw new GradleException("Unsupported apiary item model: ${item}")
+            emitTo(apiaryDirectory, "models/item/${name}.json", [parent: item.model])
+            def variants = read(new File(generatedAssets, "blockstates/${name}.json")).variants
+            variants.values().each { it.model = it.model.replace(':block/', ':') }
+            emitTo(apiaryDirectory, "blockstates/${name}.json", [variants: variants])
+        }
+        // No pollen upgrade asset exists in the snapshot. Keep its fallback on the original pollen art.
+        emitTo(apiaryDirectory, 'models/item/apiary_pollen_upgrade.json', [parent: 'resourcefulbees:item/pollen'])
+        def roof = read(new File(generatedAssets, 'blockstates/beehouse_top.json')).variants['']
+        emitTo(apiaryDirectory, 'blockstates/beehouse_top.json', [variants: [normal: [model: roof.model.replace(':block/', ':')]]])
+        // The roof is invisible; 1.12 has no block/particle parent and the old upstream particle path is stale.
+        emitTo(apiaryDirectory, 'models/block/beehouse_top.json', [textures: [particle: 'resourcefulbees:block/apiary/1'], elements: []])
+    }
+}
+processResources {
+    dependsOn generateLegacyApiaries
+    from(apiaryDirectory) { into 'assets/resourcefulbees' }
+    from(generatedAssets) {
+        include 'models/block/apiary/*.json', 'models/item/pollen.json'
+        into 'assets/resourcefulbees'
+    }
+    from(chamberAssets) {
+        include 'models/block/beehouse.json'
+        into 'assets/resourcefulbees'
+    }
+}
+
+def breederNames = ['breeder', 'breed_time_upgrade']
+def breederAssets = new File(buildDir, 'generated/legacy-breeder/assets')
+def breederRecipes = fileTree(new File(original, 'main/data/resourcefulbees/recipe/breeder')) { include '*.json' }
+def breederIndex = new File(buildDir, 'generated/legacy-breeder/index.txt')
+task generateLegacyBreeder {
+    inputs.files(breederRecipes, breederNames.collectMany { name -> [new File(crafts, "${name}.json"),
+            new File(generatedAssets, "items/${name}.json")] }, new File(generatedAssets, 'blockstates/breeder.json'))
+            .withPathSensitivity(PathSensitivity.RELATIVE)
+    outputs.dir(breederAssets)
+    outputs.file(breederIndex)
+    doLast {
+        breederNames.each { name ->
+            emitTo(breederAssets, "recipes/${name}.json", recipe(read(new File(crafts, "${name}.json"))) { value ->
+                if (value instanceof Map && value['neoforge:ingredient_type'] == 'resourcefulbees:bee_jar') {
+                    return value.findAll { key, ignored -> key != 'neoforge:ingredient_type' } + [type: 'resourcefulbees:bee_jar']
+                }
+                return legacyIngredient(value)
+            })
+        }
+        def item = read(new File(generatedAssets, 'items/breeder.json')).model
+        if (item.type != 'minecraft:model') throw new GradleException("Unsupported breeder item model: ${item}")
+        emitTo(breederAssets, 'models/item/breeder.json', [parent: item.model])
+        def variants = read(new File(generatedAssets, 'blockstates/breeder.json')).variants
+        variants.values().each { it.model = it.model.replace(':block/', ':') }
+        emitTo(breederAssets, 'blockstates/breeder.json', [variants: variants])
+        breederIndex.setText(breederRecipes.files.collect { it.name }.sort().join('\n') + '\n', 'UTF-8')
+    }
+}
+processResources {
+    dependsOn generateLegacyBreeder
+    from(breederAssets) { into 'assets/resourcefulbees' }
+    from(generatedAssets) {
+        include 'models/block/breeder.json', 'models/item/breed_time_upgrade.json'
+        into 'assets/resourcefulbees'
+    }
+    from(breederRecipes) { into 'resourcefulbees-port/breeder' }
+    from(breederIndex) { into 'resourcefulbees-port/breeder' }
+}
+
+def flowHiveAssets = new File(buildDir, 'generated/legacy-flow-hive/assets')
+def flowHiveRecipes = fileTree(new File(original, 'main/data/resourcefulbees/recipe/flowhive')) { include '*.json' }
+def flowHiveIndex = new File(buildDir, 'generated/legacy-flow-hive/index.txt')
+task generateLegacyFlowHive {
+    inputs.files(flowHiveRecipes, new File(crafts, 'flow_hive.json'), new File(generatedAssets, 'items/flow_hive.json'),
+            new File(generatedAssets, 'blockstates/flow_hive.json')).withPathSensitivity(PathSensitivity.RELATIVE)
+    outputs.dir(flowHiveAssets)
+    outputs.file(flowHiveIndex)
+    doLast {
+        emitTo(flowHiveAssets, 'recipes/flow_hive.json', recipe(read(new File(crafts, 'flow_hive.json')), legacyIngredient))
+        def item = read(new File(generatedAssets, 'items/flow_hive.json')).model
+        if (item.type != 'minecraft:model') throw new GradleException("Unsupported flow hive item model: ${item}")
+        emitTo(flowHiveAssets, 'models/item/flow_hive.json', [parent: item.model])
+        def variants = read(new File(generatedAssets, 'blockstates/flow_hive.json')).variants
+        variants.values().each { it.model = it.model.replace(':block/', ':') }
+        emitTo(flowHiveAssets, 'blockstates/flow_hive.json', [variants: variants])
+        flowHiveIndex.setText(flowHiveRecipes.files.collect { it.name }.sort().join('\n') + '\n', 'UTF-8')
+    }
+}
+processResources {
+    dependsOn generateLegacyFlowHive
+    from(flowHiveAssets) { into 'assets/resourcefulbees' }
+    from(generatedAssets) {
+        include 'models/block/flow_hive.json'
+        into 'assets/resourcefulbees'
+    }
+    from(flowHiveRecipes) { into 'resourcefulbees-port/flowhive' }
+    from(flowHiveIndex) { into 'resourcefulbees-port/flowhive' }
+}
+
+
+processResources {
+    from(new File(original, 'main/data/resourcefulbees/recipe/hive/vanilla_hive_output.json')) {
+        into 'resourcefulbees-port/hive'
+    }
+}
+
+def creativeMachineAssets = new File(buildDir, 'generated/legacy-creative-machines')
+task generateLegacyCreativeMachines {
+    def generatorState = new File(generatedAssets, 'blockstates/creative_gen.json')
+    inputs.file(generatorState).withPathSensitivity(PathSensitivity.RELATIVE)
+    outputs.dir(creativeMachineAssets)
+    doLast {
+        def state = read(generatorState).variants['']
+        state.model = state.model.replace(':block/', ':')
+        emitTo(creativeMachineAssets, 'blockstates/creative_gen.json', [variants: [normal: state]])
+    }
+}
+processResources {
+    dependsOn generateLegacyCreativeMachines
+    from(creativeMachineAssets) { into 'assets/resourcefulbees' }
+    from(generatedAssets) {
+        include 'models/block/creative_gen.json'
+        into 'assets/resourcefulbees'
+    }
+}
+
+
+def mutationRecipes = fileTree(new File(original, 'main/data/resourcefulbees/recipe/mutations')) { include '*.json' }
+def mutationIndex = new File(buildDir, 'generated/legacy-mutation/index.txt')
+task generateLegacyMutationIndex {
+    inputs.files(mutationRecipes).withPathSensitivity(PathSensitivity.RELATIVE)
+    outputs.file(mutationIndex)
+    doLast {
+        mutationIndex.parentFile.mkdirs()
+        mutationIndex.setText(mutationRecipes.files.collect { it.name }.sort().join('\n') + '\n', 'UTF-8')
+    }
+}
+processResources {
+    dependsOn generateLegacyMutationIndex
+    from(mutationRecipes) { into 'resourcefulbees-port/mutations' }
+    from(mutationIndex) { into 'resourcefulbees-port/mutations' }
+}
+
+processResources {
+    from(generatedAssets) {
+        include 'models/item/beekeeper_*.json'
+        into 'assets/resourcefulbees'
+    }
+}
+
+
+def beeconCraft = new File(generatedRecipes, 'ender_beecon.json')
+def beeconBlockModel = new File(chamberAssets, 'models/block/ender_beecon.json')
+def beeconItemModel = new File(chamberAssets, 'models/item/ender_beecon.json')
+def beeconState = new File(chamberAssets, 'blockstates/ender_beecon.json')
+def legacyBeecon = new File(buildDir, 'generated/legacy-beecon')
+task generateLegacyBeecon {
+    inputs.files(beeconCraft, beeconBlockModel, beeconItemModel, beeconState).withPathSensitivity(PathSensitivity.RELATIVE)
+    outputs.dir(legacyBeecon)
+    doLast {
+        emitTo(legacyBeecon, 'recipes/ender_beecon.json', recipe(read(beeconCraft), legacyIngredient))
+        def model = read(beeconBlockModel)
+        model.textures = model.textures.collectEntries { key, texture ->
+            [(key): texture.startsWith('block/') ? texture.replaceFirst('^block/', 'blocks/') : texture]
+        }
+        def state = read(beeconState).multipart
+        if (state.size() != 1 || state[0].when != null) throw new GradleException('Unexpected Ender Beecon blockstate')
+        emitTo(legacyBeecon, 'blockstates/ender_beecon.json', [variants: [normal: [model: state[0].apply.model.replace(':block/', ':')]]])
+        emitTo(legacyBeecon, 'models/block/ender_beecon.json', model)
+        emitTo(legacyBeecon, 'models/item/ender_beecon.json', read(beeconItemModel))
+    }
+}
+processResources {
+    dependsOn generateLegacyBeecon
+    from(legacyBeecon) { into 'assets/resourcefulbees' }
+}
+
+def colonyModel = new File(original, 'main/assets/resourcefulbees/models/block/colony_controller.json')
+def colonyItem = new File(original, 'main/assets/resourcefulbees/items/colony_controller.json')
+def colonyState = new File(original, 'main/assets/resourcefulbees/blockstates/colony_controller.json')
+def legacyColony = new File(buildDir, 'generated/legacy-colony')
+def colonyTextures = new File(original, 'main/assets/resourcefulbees/textures')
+// Compatibility art from the pinned, unmodified PNGs. Rectangles are x, y, width, height.
+def colonyCards = [
+        colony_radius_upgrade: [png: 'item/t2_nest_upgrade.png', crop: [4, 1, 8, 7], box: [5, 4, 6, 6]],
+        colony_route_upgrade : [png: 'gui/sprites/beepedia/hive.png', crop: [38, 5, 12, 16], box: [5, 4, 6, 7]],
+        colony_bee_upgrade   : [png: 'item/bee_face.png', crop: [4, 7, 8, 7], box: [5, 4, 6, 7]]
+]
+def colonyDonors = ['block/centrifuge/casing.png', 'item/bee_locator.png', 'item/energy_cap_upgrade.png'] +
+        colonyCards.values().collect { it.png }
+def colonyCompatibilityPaths = ['textures/block/colony_controller.png'] + colonyCards.keySet().collectMany { id ->
+    ["textures/item/${id}.png", "models/item/${id}.json", "items/${id}.json"].collect { it.toString() }
+}
+def originalColonyPieces = files(['main', 'generated'].collect { scope ->
+    fileTree(new File(original, "${scope}/assets/resourcefulbees")) { include colonyCompatibilityPaths }
+})
+def composeColonyPng = { String output, String frame, String glyph, List crop, List box, boolean card ->
+    def backing = ImageIO.read(new File(colonyTextures, frame))
+    def overlay = ImageIO.read(new File(colonyTextures, glyph))
+    def (sx, sy, sw, sh) = crop
+    def (dx, dy, dw, dh) = box
+    if (backing == null || backing.width != 16 || backing.height != 16 || overlay == null ||
+            sx + sw > overlay.width || sy + sh > overlay.height) {
+        throw new GradleException("Colony compatibility art inputs changed: ${frame}, ${glyph}")
+    }
+    def image = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB)
+    def graphics = image.createGraphics()
+    try {
+        graphics.drawImage(backing, 0, 0, null)
+        if (card) {
+            // Clear the original energy symbol using the card's own well color; keep its frame and alpha.
+            graphics.setColor(new Color(backing.getRGB(5, 4), true))
+            graphics.fillRect(5, 4, 6, 7)
+        }
+        graphics.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR)
+        graphics.drawImage(overlay, dx, dy, dx + dw, dy + dh, sx, sy, sx + sw, sy + sh, null)
+    } finally {
+        graphics.dispose()
+    }
+    File png = new File(legacyColony, "textures/${output}.png")
+    png.parentFile.mkdirs()
+    if (!ImageIO.write(image, 'png', png)) throw new GradleException("Could not write ${png}")
+}
+
+task generateLegacyColony {
+    inputs.files(colonyModel, colonyItem, colonyState, originalColonyPieces,
+            colonyDonors.collect { new File(colonyTextures, it) }).withPathSensitivity(PathSensitivity.RELATIVE)
+    outputs.dir(legacyColony)
+    doLast {
+        if (!originalColonyPieces.empty) {
+            throw new GradleException("Prefer new original colony assets over compatibility art: ${originalColonyPieces.files}")
+        }
+        // Ship the original controller geometry, UVs, and texture key byte-for-byte.
+        File blockModel = new File(legacyColony, 'models/block/colony_controller.json')
+        blockModel.parentFile.mkdirs()
+        blockModel.bytes = colonyModel.bytes
+        def item = read(colonyItem).model
+        if (item.type != 'minecraft:model') throw new GradleException("Unsupported colony item model: ${item}")
+        emitTo(legacyColony, 'models/item/colony_controller.json', [parent: item.model])
+        def base = read(colonyState).variants[''].model.replace(':block/', ':')
+        emitTo(legacyColony, 'blockstates/colony_controller.json', [variants: [normal: [model: base]]])
+        composeColonyPng('block/colony_controller', 'block/centrifuge/casing.png', 'item/bee_locator.png',
+                [3, 3, 10, 10], [3, 3, 10, 10], false)
+        colonyCards.each { id, art ->
+            emitTo(legacyColony, "models/item/${id}.json", [parent: 'minecraft:item/generated',
+                    textures: [layer0: "resourcefulbees:item/${id}"]])
+            composeColonyPng("item/${id}", 'item/energy_cap_upgrade.png', art.png, art.crop, art.box, true)
+        }
+    }
+}
+processResources {
+    dependsOn generateLegacyColony
+    from(legacyColony) { into 'assets/resourcefulbees' }
+}

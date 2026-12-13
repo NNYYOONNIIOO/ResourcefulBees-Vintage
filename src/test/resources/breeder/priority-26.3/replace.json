@@ -1,0 +1,12 @@
+{
+  "replace": true,
+  "entries": {
+    "rb26_priority_probe:boost/a_early": 3,
+    "rb26_priority_probe:boost/z_late": 17,
+    "rb26_priority_probe:negative/a_early": -7,
+    "rb26_priority_probe:tie/z_late": 6,
+    "rb26_priority_probe:tie/a_early": 6,
+    "rb26_priority_probe:override/a_early": -9,
+    "rb26_priority_probe:carry/a_early": 2
+  }
+}

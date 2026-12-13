@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PP",
+    " S",
+    " S"
+  ],
+  "key": {
+    "P": {
+      "item": "resourcefulbees:waxed_planks"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "resourcefulbees:waxed_hoe"
+  }
+}

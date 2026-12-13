@@ -1,0 +1,5 @@
+{
+  "conditions": {
+    "recipe_book_recipe_exists": "com.teamresourceful.resourcefulbees.advancement.RecipeBookRecipeExists"
+  }
+}

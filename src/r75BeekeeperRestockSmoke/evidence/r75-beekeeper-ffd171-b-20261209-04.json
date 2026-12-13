@@ -1,0 +1,667 @@
+{
+  "schema": "r75-beekeeper-slot/v1",
+  "arm": "B",
+  "run_id": "95412846b56d424d832d0f679102cd1d",
+  "status": "PASS",
+  "phases": {
+    "write": {
+      "launch_attempted": true,
+      "child_exit_confirmed": true,
+      "jvm_exit": 0,
+      "started_ms": 1796812393789,
+      "exited_ms": 1796812434010,
+      "desktop_tail": "Input desktop: Default; private child desktop: WinSta0\\RBJeiSmoke-9bd40441b7614cf2895a26c6a59ec090\r\nPrivate child PID: 26944\r\nPrivate child exit: 0\r\n",
+      "launcher_exit": 0,
+      "child_pid": 26944,
+      "config_sha256": "2757fe254e89e35c7c8127ed46f712c65b3d71c062c13beb8fb25b734c9ba356",
+      "staged_sha256": {
+        "port": "aa5c1e38d32ee5524351a8293b77587ac9056395e5e7d642e5ec721e36edc46f",
+        "ffd": "6bf5dce03cca58b9e0a448df329a9401f6b4215b639010e700634f2099e31b76",
+        "probe": "5b403f2f1db1366b7173fe4f52ca3cf4eebd08578f983b3279d63924bc71314d"
+      },
+      "no_eula_or_server_properties": true,
+      "no_crash_reports": true,
+      "witness": {
+        "forge": "14.23.5.2859",
+        "ffd": "1.7.1",
+        "java": "1.8.0_202",
+        "jvm_start_ms": 1796812393994,
+        "claimed_distance_sq": 3.099110847133275,
+        "unused": {
+          "villager": "8c1b38d5-552f-4b10-bc07-d2d7ccd57480",
+          "xp": 0,
+          "rank": 1,
+          "career_level": 1,
+          "last_worked": 0,
+          "binding": {
+            "profession": "resourcefulbees:beekeeper",
+            "career": "beekeeper",
+            "x": "970",
+            "y": "73",
+            "z": "23",
+            "dimension": "0"
+          },
+          "modern_trades": {
+            "level": "1",
+            "enabled": "1b"
+          },
+          "offers": [
+            {
+              "maxUses": "12",
+              "buy": {
+                "id": "resourcefulbees:gold_rose_bush",
+                "Count": "1b",
+                "Damage": "0s"
+              },
+              "sell": {
+                "id": "resourcefulbees:wax",
+                "Count": "1b",
+                "Damage": "0s"
+              },
+              "uses": "0",
+              "farmers_future_delight:offer": {
+                "priceMultiplier": "0.05f",
+                "experience": "3",
+                "demand": "0"
+              },
+              "rewardExp": "1b"
+            },
+            {
+              "maxUses": "8",
+              "buy": {
+                "id": "resourcefulbees:gold_rose_bush",
+                "Count": "3b",
+                "Damage": "0s"
+              },
+              "sell": {
+                "id": "resourcefulbees:bee_jar",
+                "Count": "1b",
+                "Damage": "0s"
+              },
+              "uses": "0",
+              "farmers_future_delight:offer": {
+                "priceMultiplier": "0.05f",
+                "experience": "3",
+                "demand": "0"
+              },
+              "rewardExp": "1b"
+            }
+          ]
+        },
+        "warm": {
+          "villager": "8c1b38d5-552f-4b10-bc07-d2d7ccd57480",
+          "xp": 0,
+          "rank": 1,
+          "career_level": 1,
+          "last_worked": 301,
+          "binding": {
+            "profession": "resourcefulbees:beekeeper",
+            "career": "beekeeper",
+            "x": "970",
+            "y": "73",
+            "z": "23",
+            "dimension": "0"
+          },
+          "modern_trades": {
+            "lastCheckDay": "0L",
+            "level": "1",
+            "lastWorkCheck": "301L",
+            "enabled": "1b"
+          },
+          "offers": [
+            {
+              "maxUses": "12",
+              "buy": {
+                "id": "resourcefulbees:gold_rose_bush",
+                "Count": "1b",
+                "Damage": "0s"
+              },
+              "sell": {
+                "id": "resourcefulbees:wax",
+                "Count": "1b",
+                "Damage": "0s"
+              },
+              "uses": "0",
+              "farmers_future_delight:offer": {
+                "priceMultiplier": "0.05f",
+                "experience": "3",
+                "demand": "0"
+              },
+              "rewardExp": "1b"
+            },
+            {
+              "maxUses": "8",
+              "buy": {
+                "id": "resourcefulbees:gold_rose_bush",
+                "Count": "3b",
+                "Damage": "0s"
+              },
+              "sell": {
+                "id": "resourcefulbees:bee_jar",
+                "Count": "1b",
+                "Damage": "0s"
+              },
+              "uses": "0",
+              "farmers_future_delight:offer": {
+                "priceMultiplier": "0.05f",
+                "experience": "3",
+                "demand": "0"
+              },
+              "rewardExp": "1b"
+            }
+          ]
+        },
+        "warm_sound": {
+          "id": "minecraft:item.bottle.fill",
+          "tick": 301,
+          "count": 1,
+          "villager": "8c1b38d5-552f-4b10-bc07-d2d7ccd57480",
+          "site": [
+            970,
+            73,
+            23
+          ],
+          "distance_sq": 2.6822519120955524,
+          "volume": 1.0,
+          "pitch": 0.98379433,
+          "category": "neutral"
+        },
+        "window": 1,
+        "wax_row": 0,
+        "gui_rank_at_nine_xp": 1,
+        "sales": [
+          {
+            "tick": 307,
+            "payment": 1,
+            "balance_before": 32,
+            "balance_after": 31,
+            "wax_received": 1,
+            "trade_stat_delta": 1,
+            "xp": 3,
+            "uses": 1
+          },
+          {
+            "tick": 309,
+            "payment": 1,
+            "balance_before": 31,
+            "balance_after": 30,
+            "wax_received": 1,
+            "trade_stat_delta": 2,
+            "xp": 6,
+            "uses": 2
+          },
+          {
+            "tick": 311,
+            "payment": 1,
+            "balance_before": 30,
+            "balance_after": 29,
+            "wax_received": 1,
+            "trade_stat_delta": 3,
+            "xp": 9,
+            "uses": 3
+          }
+        ],
+        "closed_tick": 317,
+        "closed_balance": 29,
+        "closed_ui": true,
+        "save_tick": 319,
+        "warm_tick": 301,
+        "villager": "8c1b38d5-552f-4b10-bc07-d2d7ccd57480",
+        "site": [
+          970,
+          73,
+          23
+        ],
+        "entity_pos": [
+          968,
+          73,
+          23
+        ],
+        "saved": {
+          "villager": "8c1b38d5-552f-4b10-bc07-d2d7ccd57480",
+          "xp": 9,
+          "rank": 1,
+          "career_level": 1,
+          "last_worked": 301,
+          "binding": {
+            "profession": "resourcefulbees:beekeeper",
+            "career": "beekeeper",
+            "x": "970",
+            "y": "73",
+            "z": "23",
+            "dimension": "0"
+          },
+          "modern_trades": {
+            "lastCheckDay": "0L",
+            "level": "1",
+            "experience": "9",
+            "hasTraded": "1b",
+            "lastWorkCheck": "301L",
+            "enabled": "1b"
+          },
+          "offers": [
+            {
+              "maxUses": "12",
+              "buy": {
+                "id": "resourcefulbees:gold_rose_bush",
+                "Count": "1b",
+                "Damage": "0s"
+              },
+              "sell": {
+                "id": "resourcefulbees:wax",
+                "Count": "1b",
+                "Damage": "0s"
+              },
+              "uses": "3",
+              "farmers_future_delight:offer": {
+                "priceMultiplier": "0.05f",
+                "experience": "3",
+                "demand": "0"
+              },
+              "rewardExp": "1b"
+            },
+            {
+              "maxUses": "8",
+              "buy": {
+                "id": "resourcefulbees:gold_rose_bush",
+                "Count": "3b",
+                "Damage": "0s"
+              },
+              "sell": {
+                "id": "resourcefulbees:bee_jar",
+                "Count": "1b",
+                "Damage": "0s"
+              },
+              "uses": "0",
+              "farmers_future_delight:offer": {
+                "priceMultiplier": "0.05f",
+                "experience": "3",
+                "demand": "0"
+              },
+              "rewardExp": "1b"
+            }
+          ]
+        },
+        "anvil": {
+          "tick": 319,
+          "day_time": 1000,
+          "seed": 9963505,
+          "region": "region/r.1.0.mca",
+          "ticket_owner": "8c1b38d5-552f-4b10-bc07-d2d7ccd57480",
+          "ticket_site": [
+            970,
+            73,
+            23
+          ],
+          "state": {
+            "villager": "8c1b38d5-552f-4b10-bc07-d2d7ccd57480",
+            "xp": 9,
+            "rank": 1,
+            "career_level": 1,
+            "last_worked": 301,
+            "binding": {
+              "profession": "resourcefulbees:beekeeper",
+              "career": "beekeeper",
+              "x": "970",
+              "y": "73",
+              "z": "23",
+              "dimension": "0"
+            },
+            "modern_trades": {
+              "lastCheckDay": "0L",
+              "level": "1",
+              "experience": "9",
+              "hasTraded": "1b",
+              "lastWorkCheck": "301L",
+              "enabled": "1b"
+            },
+            "offers": [
+              {
+                "maxUses": "12",
+                "buy": {
+                  "id": "resourcefulbees:gold_rose_bush",
+                  "Count": "1b",
+                  "Damage": "0s"
+                },
+                "sell": {
+                  "id": "resourcefulbees:wax",
+                  "Count": "1b",
+                  "Damage": "0s"
+                },
+                "uses": "3",
+                "farmers_future_delight:offer": {
+                  "priceMultiplier": "0.05f",
+                  "experience": "3",
+                  "demand": "0"
+                },
+                "rewardExp": "1b"
+              },
+              {
+                "maxUses": "8",
+                "buy": {
+                  "id": "resourcefulbees:gold_rose_bush",
+                  "Count": "3b",
+                  "Damage": "0s"
+                },
+                "sell": {
+                  "id": "resourcefulbees:bee_jar",
+                  "Count": "1b",
+                  "Damage": "0s"
+                },
+                "uses": "0",
+                "farmers_future_delight:offer": {
+                  "priceMultiplier": "0.05f",
+                  "experience": "3",
+                  "demand": "0"
+                },
+                "rewardExp": "1b"
+              }
+            ]
+          }
+        },
+        "vanilla_stop_observed": true,
+        "schema": "r75-beekeeper-restock/v1",
+        "phase": "write",
+        "arm": "B",
+        "run_id": "95412846b56d424d832d0f679102cd1d",
+        "status": "PASS"
+      },
+      "forge_log": "r75-beekeeper-ffd171-b-20261209-04.write.forge.log",
+      "desktop_log": "r75-beekeeper-ffd171-b-20261209-04.write.desktop.log"
+    },
+    "read": {
+      "launch_attempted": true,
+      "child_exit_confirmed": true,
+      "jvm_exit": 0,
+      "started_ms": 1796812434098,
+      "exited_ms": 1796812457933,
+      "desktop_tail": "Input desktop: Default; private child desktop: WinSta0\\RBJeiSmoke-24ee0d7bcbcd4de481834fe86405d8a1\r\nPrivate child PID: 12452\r\nPrivate child exit: 0\r\n",
+      "launcher_exit": 0,
+      "child_pid": 12452,
+      "config_sha256": "2757fe254e89e35c7c8127ed46f712c65b3d71c062c13beb8fb25b734c9ba356",
+      "staged_sha256": {
+        "port": "aa5c1e38d32ee5524351a8293b77587ac9056395e5e7d642e5ec721e36edc46f",
+        "ffd": "6bf5dce03cca58b9e0a448df329a9401f6b4215b639010e700634f2099e31b76",
+        "probe": "5b403f2f1db1366b7173fe4f52ca3cf4eebd08578f983b3279d63924bc71314d"
+      },
+      "no_eula_or_server_properties": true,
+      "no_crash_reports": true,
+      "witness": {
+        "forge": "14.23.5.2859",
+        "ffd": "1.7.1",
+        "java": "1.8.0_202",
+        "jvm_start_ms": 1796812434315,
+        "anvil": {
+          "tick": 319,
+          "day_time": 1000,
+          "seed": 9963505,
+          "region": "region/r.1.0.mca",
+          "ticket_owner": "8c1b38d5-552f-4b10-bc07-d2d7ccd57480",
+          "ticket_site": [
+            970,
+            73,
+            23
+          ],
+          "state": {
+            "villager": "8c1b38d5-552f-4b10-bc07-d2d7ccd57480",
+            "xp": 9,
+            "rank": 1,
+            "career_level": 1,
+            "last_worked": 301,
+            "binding": {
+              "profession": "resourcefulbees:beekeeper",
+              "career": "beekeeper",
+              "x": "970",
+              "y": "73",
+              "z": "23",
+              "dimension": "0"
+            },
+            "modern_trades": {
+              "lastCheckDay": "0L",
+              "level": "1",
+              "experience": "9",
+              "hasTraded": "1b",
+              "lastWorkCheck": "301L",
+              "enabled": "1b"
+            },
+            "offers": [
+              {
+                "maxUses": "12",
+                "buy": {
+                  "id": "resourcefulbees:gold_rose_bush",
+                  "Count": "1b",
+                  "Damage": "0s"
+                },
+                "sell": {
+                  "id": "resourcefulbees:wax",
+                  "Count": "1b",
+                  "Damage": "0s"
+                },
+                "uses": "3",
+                "farmers_future_delight:offer": {
+                  "priceMultiplier": "0.05f",
+                  "experience": "3",
+                  "demand": "0"
+                },
+                "rewardExp": "1b"
+              },
+              {
+                "maxUses": "8",
+                "buy": {
+                  "id": "resourcefulbees:gold_rose_bush",
+                  "Count": "3b",
+                  "Damage": "0s"
+                },
+                "sell": {
+                  "id": "resourcefulbees:bee_jar",
+                  "Count": "1b",
+                  "Damage": "0s"
+                },
+                "uses": "0",
+                "farmers_future_delight:offer": {
+                  "priceMultiplier": "0.05f",
+                  "experience": "3",
+                  "demand": "0"
+                },
+                "rewardExp": "1b"
+              }
+            ]
+          }
+        },
+        "reopened": {
+          "villager": "8c1b38d5-552f-4b10-bc07-d2d7ccd57480",
+          "xp": 9,
+          "rank": 1,
+          "career_level": 1,
+          "last_worked": 301,
+          "binding": {
+            "profession": "resourcefulbees:beekeeper",
+            "career": "beekeeper",
+            "x": "970",
+            "y": "73",
+            "z": "23",
+            "dimension": "0"
+          },
+          "modern_trades": {
+            "lastCheckDay": "0L",
+            "level": "1",
+            "experience": "9",
+            "hasTraded": "1b",
+            "enabled": "1b"
+          },
+          "offers": [
+            {
+              "maxUses": "12",
+              "buy": {
+                "id": "resourcefulbees:gold_rose_bush",
+                "Count": "1b",
+                "Damage": "0s"
+              },
+              "sell": {
+                "id": "resourcefulbees:wax",
+                "Count": "1b",
+                "Damage": "0s"
+              },
+              "uses": "3",
+              "farmers_future_delight:offer": {
+                "priceMultiplier": "0.05f",
+                "experience": "3",
+                "demand": "0"
+              },
+              "rewardExp": "1b"
+            },
+            {
+              "maxUses": "8",
+              "buy": {
+                "id": "resourcefulbees:gold_rose_bush",
+                "Count": "3b",
+                "Damage": "0s"
+              },
+              "sell": {
+                "id": "resourcefulbees:bee_jar",
+                "Count": "1b",
+                "Damage": "0s"
+              },
+              "uses": "0",
+              "farmers_future_delight:offer": {
+                "priceMultiplier": "0.05f",
+                "experience": "3",
+                "demand": "0"
+              },
+              "rewardExp": "1b"
+            }
+          ]
+        },
+        "entity_ticks_on_reopen": 0,
+        "enter_work_tick": 319,
+        "ticks": [
+          {
+            "tick": 320,
+            "day_time": 4000,
+            "eligible": true,
+            "uses": 0,
+            "last_worked": 320,
+            "last_work_check": 320,
+            "sounds": 1
+          }
+        ],
+        "restocked": {
+          "villager": "8c1b38d5-552f-4b10-bc07-d2d7ccd57480",
+          "xp": 9,
+          "rank": 1,
+          "career_level": 1,
+          "last_worked": 320,
+          "binding": {
+            "profession": "resourcefulbees:beekeeper",
+            "career": "beekeeper",
+            "x": "970",
+            "y": "73",
+            "z": "23",
+            "dimension": "0"
+          },
+          "modern_trades": {
+            "lastCheckDay": "0L",
+            "level": "1",
+            "lastRestock": "320L",
+            "experience": "9",
+            "hasTraded": "1b",
+            "lastWorkCheck": "320L",
+            "enabled": "1b",
+            "restocksToday": "1"
+          },
+          "offers": [
+            {
+              "maxUses": "12",
+              "buy": {
+                "id": "resourcefulbees:gold_rose_bush",
+                "Count": "1b",
+                "Damage": "0s"
+              },
+              "sell": {
+                "id": "resourcefulbees:wax",
+                "Count": "1b",
+                "Damage": "0s"
+              },
+              "uses": "0",
+              "farmers_future_delight:offer": {
+                "priceMultiplier": "0.05f",
+                "experience": "3",
+                "demand": "-6"
+              },
+              "rewardExp": "1b"
+            },
+            {
+              "maxUses": "8",
+              "buy": {
+                "id": "resourcefulbees:gold_rose_bush",
+                "Count": "3b",
+                "Damage": "0s"
+              },
+              "sell": {
+                "id": "resourcefulbees:bee_jar",
+                "Count": "1b",
+                "Damage": "0s"
+              },
+              "uses": "0",
+              "farmers_future_delight:offer": {
+                "priceMultiplier": "0.05f",
+                "experience": "3",
+                "demand": "-8"
+              },
+              "rewardExp": "1b"
+            }
+          ]
+        },
+        "work_sound": {
+          "id": "minecraft:item.bottle.fill",
+          "tick": 320,
+          "count": 1,
+          "villager": "8c1b38d5-552f-4b10-bc07-d2d7ccd57480",
+          "site": [
+            970,
+            73,
+            23
+          ],
+          "distance_sq": 2.6822519120955524,
+          "volume": 1.0,
+          "pitch": 1.0722669,
+          "category": "neutral"
+        },
+        "schema": "r75-beekeeper-restock/v1",
+        "phase": "read",
+        "arm": "B",
+        "run_id": "95412846b56d424d832d0f679102cd1d",
+        "status": "PASS"
+      },
+      "forge_log": "r75-beekeeper-ffd171-b-20261209-04.read.forge.log",
+      "desktop_log": "r75-beekeeper-ffd171-b-20261209-04.read.desktop.log"
+    }
+  },
+  "input_sha256": {
+    "java": "c2d63ebea9083233fd24d0b6f149655311592b17bff684e252b8e73b14809f47",
+    "installer": "dbba1cd1bf34a4b82148bac50a6150f63ffcb2d5dc7d88a0508c27fdcff15b76",
+    "port": "aa5c1e38d32ee5524351a8293b77587ac9056395e5e7d642e5ec721e36edc46f",
+    "ffd": "6bf5dce03cca58b9e0a448df329a9401f6b4215b639010e700634f2099e31b76",
+    "probe": "5b403f2f1db1366b7173fe4f52ca3cf4eebd08578f983b3279d63924bc71314d",
+    "stock_classpath": "dfd8f7a6ee62c43ed58cc9d3b09ab7948031733b6c3802962cad31b9014dbd7c"
+  },
+  "forge": "14.23.5.2859",
+  "java": "1.8.0_202",
+  "ffd_version": "1.7.1",
+  "ffd_file": 9983436,
+  "config_sha256": "2757fe254e89e35c7c8127ed46f712c65b3d71c062c13beb8fb25b734c9ba356",
+  "written_checkpoint_sha256": {
+    "level.dat": "62fbdb936d6e0d65e7cde3d65ce131091aa387acaa6cdfcd3a2dcb452d522429",
+    "data/farmers_future_delight_workstations.dat": "b490c83520919809ebb6051a05549e06048b68c59750ec5ca6e06cad0418798c",
+    "region/r.1.0.mca": "d1940d47bd5c0cc94dfdd228bde0e8fdf008385b3387f9145989238615ad1fbc"
+  },
+  "pre_read_checkpoint_sha256": {
+    "level.dat": "62fbdb936d6e0d65e7cde3d65ce131091aa387acaa6cdfcd3a2dcb452d522429",
+    "data/farmers_future_delight_workstations.dat": "b490c83520919809ebb6051a05549e06048b68c59750ec5ca6e06cad0418798c",
+    "region/r.1.0.mca": "d1940d47bd5c0cc94dfdd228bde0e8fdf008385b3387f9145989238615ad1fbc"
+  },
+  "runtime": {
+    "path": "D:\\codex\\2026-12-01\\qi-wa\\work\\forge-validation\\run\\rb-active-instance",
+    "policy": "discard_after_receipt"
+  }
+}

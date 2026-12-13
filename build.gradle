@@ -1,0 +1,429 @@
+buildscript {
+    repositories {
+        maven { url = 'https://maven.minecraftforge.net/' }
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'net.minecraftforge.gradle:ForgeGradle:3.0.197'
+    }
+}
+
+// Keep the main Java build outputs and development run directories configurable.
+def portWorkDir = findProperty('portWorkDir') ? file(findProperty('portWorkDir')) : projectDir
+if (portWorkDir != projectDir) {
+    buildDir = new File(portWorkDir, 'build')
+}
+
+apply plugin: 'net.minecraftforge.gradle'
+
+version = '0.1.0'
+group = 'com.teamresourceful.resourcefulbees'
+archivesBaseName = 'ResourcefulBeesVintage'
+sourceCompatibility = targetCompatibility = '1.8'
+// Keep Chinese strings in sources/tests independent of the Windows code page.
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
+
+// Forked JVMs do not inherit java.io.tmpdir from the Gradle launcher.
+// Use Gradle's existing build tree, not the Windows user temp directory.
+def scopeJavaTemp = { task ->
+    File directory = new File(buildDir, "tmp/${task.name}/jvm")
+    task.systemProperty 'java.io.tmpdir', directory.absolutePath
+    ['TMP', 'TEMP', 'TMPDIR'].each { key -> task.environment key, directory.absolutePath }
+    task.doFirst { java.nio.file.Files.createDirectories(directory.toPath()) }
+}
+tasks.withType(Test).all { scopeJavaTemp(it) }
+
+minecraft {
+    mappings channel: 'snapshot', version: '20171003-1.12'
+    runs {
+        client {
+            workingDirectory new File(portWorkDir, 'run/client')
+            property 'forge.logging.console.level', 'info'
+        }
+        server {
+            workingDirectory new File(portWorkDir, 'run/server')
+            args 'nogui'
+            property 'forge.logging.console.level', 'info'
+        }
+    }
+}
+
+def logisticsSmoke = project.hasProperty('logisticsSmoke')
+def beepediaSmoke = project.hasProperty('beepediaSmoke')
+def persistenceSmoke = findProperty('persistenceSmoke')
+def localBeeSmoke = findProperty('localBeeSmoke')
+if (persistenceSmoke != null && (!(persistenceSmoke in ['write', 'read'])
+        || logisticsSmoke || beepediaSmoke || project.hasProperty('coalSmoke'))) {
+    throw new GradleException('Use -PpersistenceSmoke=write or read, without another smoke mode')
+}
+if (localBeeSmoke != null && (!(localBeeSmoke in ['write', 'read'])
+        || persistenceSmoke != null || logisticsSmoke || beepediaSmoke || project.hasProperty('coalSmoke'))) {
+    throw new GradleException('Use -PlocalBeeSmoke=write or read, without another smoke mode')
+}
+def coalSmoke = logisticsSmoke || beepediaSmoke || persistenceSmoke != null || localBeeSmoke != null || project.hasProperty('coalSmoke')
+def sculkSmoke = project.hasProperty('sculkSmoke')
+def networkSmoke = findProperty('networkSmoke')
+if (networkSmoke != null && (!(networkSmoke in ['host', 'guest']) || coalSmoke || sculkSmoke
+        || !findProperty('networkSmokeStateDir'))) {
+    throw new GradleException('Use -PnetworkSmoke=host or guest with -PnetworkSmokeStateDir=<shared scratch dir>, without another smoke mode')
+}
+if (sculkSmoke && coalSmoke) {
+    throw new GradleException('Use -PsculkSmoke without another smoke mode')
+}
+if ((coalSmoke || sculkSmoke || networkSmoke != null) && portWorkDir.canonicalFile == projectDir.canonicalFile) {
+    throw new GradleException('Use -PportWorkDir=<scratch directory> for smoke tests')
+}
+if (coalSmoke || sculkSmoke || networkSmoke != null) {
+    sourceSets {
+        smoke {
+            if (sculkSmoke) {
+                java.setSrcDirs(['src/sculkSmoke/java'])
+                resources.setSrcDirs([])
+            } else if (networkSmoke != null) {
+                java.setSrcDirs(['src/networkSmoke/java'])
+                resources.setSrcDirs([])
+            } else if (localBeeSmoke != null) {
+                // Share the reference recipe fixtures with unit tests, not the production JAR.
+                resources.srcDir('src/test/resources')
+                resources.include('breeder/upstream-26.3-captured-jar.json', 'breeder/component-templates-26.3.json', 'breeder/overlap-26.3/**', 'breeder/priority-26.3/**')
+            }
+            compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+            runtimeClasspath += sourceSets.main.runtimeClasspath
+        }
+    }
+}
+
+// This deliberately enters FML through mods/, not the Resourceful Bees or smoke classpath.
+if (localBeeSmoke != null) {
+    sourceSets {
+        externalBeeFixture { compileClasspath += sourceSets.main.compileClasspath }
+    }
+    task externalBeeFixtureJar(type: Jar) {
+        from sourceSets.externalBeeFixture.output
+        archiveName = 'external-bee-test-fixture.jar'
+        destinationDir = new File(buildDir, 'test-fixtures')
+    }
+}
+
+repositories.maven { url = 'https://maven.blamejared.com/' }
+
+def pinnedFfdFile = '9983436'
+def pinnedFfdVersion = '1.7.1'
+def curseMaven = repositories.maven {
+    name = 'CurseMaven'
+    url = 'https://cursemaven.com'
+}
+
+afterEvaluate {
+    // CurseMaven also serves the original JAR at a synthetic _mapped_* version.
+    // Keep it for resolving the origin, but let FG3's local mapping repository answer first.
+    repositories.remove(curseMaven)
+    repositories.addLast(curseMaven)
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.12.2-14.23.5.2859'
+    implementation fg.deobf("curse.maven:farmers-future-delight-1637097:${pinnedFfdFile}")
+    // Optional CraftTweaker 4 integration. The main mod never references this API directly,
+    // so Resourceful Bees remains loadable when CraftTweaker is not installed.
+    def craftTweakerJar = file('libs/CraftTweaker2-1.12-4.1.20.718.jar')
+    if (craftTweakerJar.isFile()) {
+        compileOnly fg.deobf(files(craftTweakerJar))
+    } else {
+        compileOnly fg.deobf('CraftTweaker2:CraftTweaker2-MC1120-Main:1.12-4.1.20.718')
+    }
+    // JEI discovers the client plugin if installed; it is never a runtime dependency.
+    compileOnly fg.deobf('mezz.jei:jei_1.12.2:4.16.1.1013')
+    testImplementation 'junit:junit:4.13.2'
+}
+
+apply from: 'gradle/legacy-content.gradle'
+apply from: 'gradle/legacy-nests.gradle'
+apply from: 'gradle/legacy-bees.gradle'
+apply from: 'gradle/legacy-centrifuge.gradle'
+apply from: 'gradle/legacy-gold-rose.gradle'
+apply from: 'gradle/legacy-beepedia.gradle'
+
+def defaultsTree = fileTree('upstream/26.3/main/data/resourcefulbees/defaults') { include '**/*.json' }
+def defaultsIndex = new File(buildDir, 'generated/bundled-defaults/defaults.index')
+
+task generateBundledDefaultsIndex {
+    inputs.files(defaultsTree).withPathSensitivity(PathSensitivity.RELATIVE)
+    outputs.file(defaultsIndex)
+    doLast {
+        def paths = []
+        defaultsTree.visit { entry ->
+            if (!entry.directory) {
+                paths.add(entry.relativePath.pathString)
+            }
+        }
+        if (paths.isEmpty()) {
+            throw new GradleException('Upstream default JSON files are missing')
+        }
+        defaultsIndex.parentFile.mkdirs()
+        defaultsIndex.setText(paths.sort().join('\n') + '\n', 'UTF-8')
+    }
+}
+
+processResources {
+    dependsOn generateBundledDefaultsIndex
+    from(defaultsTree) { into 'resourcefulbees-port/defaults' }
+    from(defaultsIndex) { into 'resourcefulbees-port/defaults' }
+    ['main', 'generated'].each { origin ->
+        from("upstream/26.3/${origin}/data/resourcefulbees") {
+            include 'trade_set/beekeeper/*.json', 'tags/villager_trade/beekeeper/*.json', 'villager_trade/beekeeper/**/*.json'
+            into "resourcefulbees-port/trades/${origin}"
+        }
+    }
+    from('upstream/26.3/main') {
+        include 'logo.png', 'assets/resourcefulbees/textures/**/*.png', 'assets/resourcefulbees/textures/**/*.mcmeta',
+                'assets/resourcefulbees/models/item/bee_locator.json',
+                'assets/resourcefulbees/geckolib/models/*.geo.json', 'assets/resourcefulbees/geckolib/models/armor/beekeeper_suit.geo.json',
+                'assets/resourcefulbees/geckolib/animations/bee.animation.json'
+    }
+    from('upstream/26.3/generated/data') {
+        include 'c/tags/item/buckets/honey.json', 'c/tags/item/flowers/tall.json', 'c/tags/item/honey_blocks.json',
+                'c/tags/item/honey_bottles.json', 'c/tags/item/honeycombs.json', 'c/tags/item/storage_blocks/honeycombs.json',
+                'c/tags/item/storage_blocks/wax.json', 'c/tags/item/wax.json', 'resourcefulbees/tags/item/waxed_tool_materials.json',
+                'resourcefulbees/tags/item/t2_nests.json', 'resourcefulbees/tags/item/t4_nests.json'
+        into 'resourcefulbees-port/item-tags'
+    }
+    from('upstream/26.3/generated') {
+        include 'assets/resourcefulbees/models/item/bee_pottery_sherd.json',
+                'assets/resourcefulbees/models/item/honeycomb_pottery_sherd.json'
+    }
+    from(projectDir) {
+        include 'LICENSE-ASSETS', 'LICENSE-CODE'
+        into 'META-INF/licenses/resourcefulbees'
+    }
+    inputs.property 'version', project.version
+    filesMatching('mcmod.info') {
+        expand(version: project.version)
+    }
+}
+
+
+def resolveMappedFfd = { configuration ->
+    def matches = configuration.resolvedConfiguration.resolvedArtifacts.findAll {
+        it.moduleVersion.id.group == 'curse.maven' && it.name == 'farmers-future-delight-1637097'
+    }
+    if (matches.size() != 1 || matches[0].moduleVersion.id.version != "${pinnedFfdFile}_mapped_snapshot_20171003-1.12") {
+        throw new GradleException("Expected the mapped FFD release ${pinnedFfdFile} on ${configuration.name}")
+    }
+    matches[0].file
+}
+
+task verifyFfdMapping {
+    group = 'verification'
+    description = 'Requires mapped FFD 1.7.1 with the sculk catalyst on the development classpath.'
+    doLast {
+        def original = '6bf5dce03cca58b9e0a448df329a9401f6b4215b639010e700634f2099e31b76'
+        [configurations.compileClasspath, configurations.runtimeClasspath].each { configuration ->
+            File mappedFfd = resolveMappedFfd(configuration)
+            def sha = java.security.MessageDigest.getInstance('SHA-256')
+            mappedFfd.withInputStream { stream ->
+                byte[] buffer = new byte[65536]
+                int count
+                while ((count = stream.read(buffer)) != -1) {
+                    sha.update(buffer, 0, count)
+                }
+            }
+            if (sha.digest().encodeHex().toString() == original) {
+                throw new GradleException("CurseMaven supplied the unmapped FFD JAR on ${configuration.name}")
+            }
+            new java.util.zip.ZipFile(mappedFfd).withCloseable { archive ->
+                def metadataEntry = archive.getEntry('mcmod.info')
+                def metadata = metadataEntry == null ? [] : archive.getInputStream(metadataEntry).withCloseable { stream ->
+                    new groovy.json.JsonSlurper().parse(stream, 'UTF-8')
+                }
+                if (!(metadata instanceof List) || !metadata.any {
+                    it.modid == 'farmers_future_delight' && it.version == pinnedFfdVersion && it.mcversion == '1.12.2'
+                } || archive.getEntry('assets/farmers_future_delight/blockstates/sculk_catalyst.json') == null) {
+                    throw new GradleException("Expected FFD ${pinnedFfdVersion} (${pinnedFfdFile}) with the sculk catalyst on ${configuration.name}")
+                }
+            }
+        }
+    }
+}
+
+// A 1.12 FML folder resource pack exposes only the folder containing the @Mod class.
+// Gradle separates classes and resources, so use one mod root on development launches.
+task stageDevMod(type: Sync) {
+    dependsOn classes
+    from sourceSets.main.output
+    into new File(buildDir, 'dev-mod')
+}
+
+def potteryAccessTransformer = 'resourcefulbees_at.cfg'
+def honeyBoatCorePlugin = 'com.teamresourceful.resourcefulbees.core.HoneyBoatCorePlugin'
+jar.manifest.attributes('FMLAT': potteryAccessTransformer, 'FMLCorePlugin': honeyBoatCorePlugin,
+        'FMLCorePluginContainsFMLMod': 'true')
+
+// The development folder has no FML manifest. Use a resource-only JAR so Forge reads the same AT
+// at the same phase as in production, before FFD's classes are loaded.
+task devAccessTransformerJar(type: Jar) {
+    from('src/main/resources') { include "META-INF/${potteryAccessTransformer}" }
+    archiveName = 'resourcefulbees-at-dev.jar'
+    destinationDir = new File(buildDir, 'dev-access-transformer')
+    manifest.attributes('FMLAT': potteryAccessTransformer)
+}
+
+// FML scans mods/ for manifest tweakers before it discovers regular classpath mods.
+// Move FFD off only the launch classpath; compile and test still see the mapped dependency.
+tasks.withType(JavaExec).all { JavaExec launch ->
+    if (launch.name in ['runClient', 'runServer']) {
+        scopeJavaTemp(launch)
+        // The exploded development mod has no manifest to discover its Forge core plugin.
+        launch.systemProperty 'fml.coreMods.load', honeyBoatCorePlugin
+        // LaunchWrapper uses the game directory to form the tweaker JAR URL. With its default
+        // relative ".", FML can rediscover that same JAR from the absolute mods directory.
+        launch.doFirst { launch.args '--gameDir', launch.workingDir.canonicalPath }
+        launch.dependsOn verifyFfdMapping, stageDevMod, devAccessTransformerJar
+        launch.doFirst {
+            File mappedFfd = resolveMappedFfd(configurations.runtimeClasspath)
+            if (!launch.classpath.files.contains(mappedFfd)) {
+                throw new GradleException("Expected ${mappedFfd.name} on ${launch.name}'s launch classpath")
+            }
+            File modDir = new File(launch.workingDir, 'mods')
+            String stagedName = "farmers-future-delight-${pinnedFfdFile}-dev.jar"
+            def previous = (modDir.listFiles() ?: []).findAll {
+                it.isFile() && it.name ==~ /farmers-future-delight-\d+-dev\.jar/ && it.name != stagedName
+            }
+            if (previous) {
+                throw new GradleException("Old development FFD in ${modDir}: ${previous*.name}; use a new -PportWorkDir or remove the previous dev JAR before starting.")
+            }
+            project.copy {
+                from mappedFfd
+                into modDir
+                rename { stagedName }
+            }
+            project.copy { from devAccessTransformerJar.archivePath; into modDir }
+            Set<File> splitOutput = sourceSets.main.output.files
+            launch.classpath = launch.classpath.filter { it != mappedFfd && !splitOutput.contains(it) } + files(stageDevMod.destinationDir)
+        }
+        if (networkSmoke != null && launch.name == 'runClient') {
+            launch.dependsOn smokeClasses
+            File shared = file(findProperty('networkSmokeStateDir')).canonicalFile
+            File result = new File(shared, "${networkSmoke}-result.txt")
+            launch.systemProperty 'resourcefulbees.smoke.networkRole', networkSmoke
+            launch.systemProperty 'resourcefulbees.smoke.networkState', shared.absolutePath
+            launch.args '--username', networkSmoke == 'host' ? 'RBNetHost' : 'RBNetGuest'
+            launch.maxHeapSize = '1500m'
+            launch.doFirst {
+                if (result.exists() || new File(launch.workingDir, 'saves/RBNetworkSmoke/level.dat').exists()) {
+                    throw new GradleException('Network smoke needs fresh run and rendezvous directories')
+                }
+                launch.classpath += sourceSets.smoke.output.classesDirs
+            }
+            launch.doLast {
+                def verdict = result.isFile() ? result.getText('UTF-8').trim() : 'no result written'
+                if (verdict != 'PASS') throw new GradleException("Network smoke did not pass (${result}): ${verdict}")
+            }
+        }
+        if (sculkSmoke && launch.name == 'runClient') {
+            launch.dependsOn smokeClasses
+            // ForgeGradle may not have assigned launch.workingDir yet during configuration.
+            File runDir = new File(portWorkDir, 'run/client')
+            File result = new File(runDir, 'sculk-smoke-result.txt')
+            launch.doFirst {
+                if (['config', 'mods', 'options.txt', 'saves'].any { new File(runDir, it).exists() }) {
+                    throw new GradleException('Sculk smoke requires a fresh -PportWorkDir (an unused client run directory)')
+                }
+                java.nio.file.Files.deleteIfExists(result.toPath())
+                File fixture = new File(runDir, 'config/resourcefulbees/bees/Sculk Smoke.json')
+                java.nio.file.Files.createDirectories(fixture.parentFile.toPath())
+                java.nio.file.Files.copy(file('src/sculkSmoke/fixtures/Sculk Smoke.json').toPath(), fixture.toPath())
+                launch.classpath += sourceSets.smoke.output.classesDirs
+            }
+            launch.doLast {
+                def verdict = result.isFile() ? result.getText('UTF-8').trim() : 'no result written'
+                if (verdict != 'PASS') throw new GradleException("Sculk smoke did not pass (${result}): ${verdict}")
+            }
+        }
+        if (coalSmoke && launch.name == 'runClient') {
+            launch.dependsOn smokeClasses
+            launch.systemProperty 'resourcefulbees.smoke.logisticsOnly', logisticsSmoke
+            launch.systemProperty 'resourcefulbees.smoke.beepediaOnly', beepediaSmoke
+            if (persistenceSmoke != null) {
+                launch.systemProperty 'resourcefulbees.smoke.persistence', persistenceSmoke
+                // The two processes must log in as the same offline test host.
+                launch.args '--username', 'RBPortSmoke', '--uuid', '2efc5491-a9da-4ada-82dd-bd909c42d920'
+            }
+            if (localBeeSmoke != null) {
+                launch.systemProperty 'resourcefulbees.smoke.localBees', localBeeSmoke
+                launch.dependsOn externalBeeFixtureJar
+                launch.doFirst {
+                    project.copy {
+                        from externalBeeFixtureJar.archivePath
+                        into new File(launch.workingDir, 'mods')
+                    }
+                }
+                if (localBeeSmoke == 'write') launch.doFirst {
+                    File fixtures = new File(launch.workingDir, 'config/resourcefulbees/bees')
+                    File loose = new File(fixtures, 'smoke/Nectar Test.json')
+                    File archive = new File(fixtures, 'bee-smoke-fixtures.zip')
+                    File honeys = new File(launch.workingDir, 'config/resourcefulbees/honey')
+                    File honeyArchive = new File(honeys, 'honey-smoke-fixtures.zip')
+                    File traits = new File(launch.workingDir, 'config/resourcefulbees/bee_traits')
+                    File looseTrait = new File(traits, 'Bee Ward.json')
+                    File traitArchive = new File(traits, 'trait-smoke-fixtures.zip')
+                    if (loose.exists() || archive.exists() || honeyArchive.exists() || looseTrait.exists() || traitArchive.exists()
+                            || new File(launch.workingDir, 'saves/ResourcefulBeesLocalBee').exists()) {
+                        throw new GradleException('Local bee write phase requires a fresh scratch directory')
+                    }
+                    loose.parentFile.mkdirs()
+                    loose.setText('{"resourcefulbees:core/v1":{"flower":"minecraft:cobblestone","maxTimeInHive":923},' +
+                            '"resourcefulbees:rendering/v1":{"texture":"ores/coal/coal_bee","model":"resourcefulbees:ore","sizeModifier":1.5},' +
+                            '"resourcefulbees:trait/v1":{"traits":["resourcefulbees:bee_ward","resourcefulbees:archive_ward"]}}', 'UTF-8')
+                    archive.withOutputStream { stream ->
+                        new java.util.zip.ZipOutputStream(stream).withCloseable { zip ->
+                            zip.putNextEntry(new java.util.zip.ZipEntry('nested/Archive Test.json'))
+                            zip.write('{"resourcefulbees:core/v1":{"maxTimeInHive":1321}}'.getBytes('UTF-8'))
+                            zip.closeEntry()
+                        }
+                    }
+                    traits.mkdirs()
+                    looseTrait.setText('{"displayItem":"minecraft:shield","damageImmunities":["cactus"]}', 'UTF-8')
+                    traitArchive.withOutputStream { stream ->
+                        new java.util.zip.ZipOutputStream(stream).withCloseable { zip ->
+                            zip.putNextEntry(new java.util.zip.ZipEntry('nested/Archive Ward.json'))
+                            zip.write('{"damageImmunities":["magic"]}'.getBytes('UTF-8'))
+                            zip.closeEntry()
+                        }
+                    }
+                    honeys.mkdirs()
+                    honeyArchive.withOutputStream { stream ->
+                        new java.util.zip.ZipOutputStream(stream).withCloseable { zip ->
+                            zip.putNextEntry(new java.util.zip.ZipEntry('orchard/Meadow Tea.json'))
+                            zip.write('{"resourcefulbees:bottle/v1":{"color":"#CA512B","rarity":"rare","food":{"consumeSeconds":1.5}}}'.getBytes('UTF-8'))
+                            zip.closeEntry()
+                        }
+                    }
+                }
+            }
+            File result = new File(portWorkDir, 'run/client/coal-smoke-result.txt')
+            launch.doFirst {
+                java.nio.file.Files.deleteIfExists(result.toPath())
+                launch.classpath += sourceSets.smoke.output
+            }
+            launch.doLast {
+                if (!result.isFile() || result.getText('UTF-8').trim() != 'PASS') {
+                    throw new GradleException("Integrated-world smoke test did not pass: ${result}")
+                }
+                if (persistenceSmoke == 'write'
+                        && !(new File(portWorkDir, 'run/client/saves/ResourcefulBeesPersistence/level.dat').isFile())) {
+                    throw new GradleException('Persistence write phase ended without a Minecraft save')
+                }
+                if (localBeeSmoke == 'write'
+                        && !new File(launch.workingDir, 'saves/ResourcefulBeesLocalBee/level.dat').isFile()) {
+                    throw new GradleException('Local bee write phase ended without a Minecraft save')
+                }
+            }
+        }
+    }
+}
+
+check.dependsOn(verifyFfdMapping)
+jar.finalizedBy('reobfJar')

@@ -1,0 +1,15 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="LGPL-3.0"
+
+[[mods]]
+modId="rb26_hive_break_probe"
+version="1.0.0"
+displayName="Fixed RB26 Hive Break Probe"
+
+[[dependencies.rb26_hive_break_probe]]
+modId="resourcefulbees"
+type="required"
+versionRange="[2.0.1-alpha.1]"
+ordering="AFTER"
+side="BOTH"

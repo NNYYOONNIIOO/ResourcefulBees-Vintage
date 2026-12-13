@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "minVersion": "0.8.7",
+  "package": "local.rb26.render.mixin",
+  "client": ["ObserveBeeScale"],
+  "injectors": { "defaultRequire": 1 }
+}

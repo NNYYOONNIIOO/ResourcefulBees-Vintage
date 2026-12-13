@@ -1,0 +1,16 @@
+{
+  "honeycomb": {"color": "#A24D37", "edible": false, "block": false, "enchanted": true},
+  "variations": [
+    {
+      "identifier": "smokepack:orchard/late_summer",
+      "defaultComb": {"id": "smokepack:orchard/third_party_honeycomb", "count": 9},
+      "hiveCombs": {"resourcefulbees:t2": {"id": "minecraft:coal", "count": 3}},
+      "apiaryCombs": {"resourcefulbees:t3": {"id": "minecraft:gold_ingot", "count": 7}}
+    },
+    {
+      "identifier": "smokepack:orchard/spare",
+      "defaultComb": {"id": "minecraft:iron_ingot"},
+      "defaultCombBlock": {"id": "minecraft:iron_block"}
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "resourcefulbees:rendering/v1": {"texture": "ores/coal/coal_bee"},
+  "resourcefulbees:breeding/v1": {
+    "families": [{"parent1": "resourcefulbees:coal_bee", "parent2": "rbtest:not_registered"}],
+    "feedItems": "#rbtest:unbound_food",
+    "feedReturnItem": "rbtest:unbound_return",
+    "feedAmount": 7,
+    "breedDelay": 321,
+    "childGrowthDelay": -42
+  }
+}

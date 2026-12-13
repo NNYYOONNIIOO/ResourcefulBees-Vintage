@@ -1,0 +1,27 @@
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
+
+def roseAssets = file('upstream/26.3/generated/assets/resourcefulbees')
+def roseBlockstate = new File(roseAssets, 'blockstates/gold_rose_bush.json')
+def legacyRoseBlockstate = new File(buildDir, 'generated/legacy-gold-rose/gold_rose_bush.json')
+
+task generateLegacyGoldRose {
+    inputs.file(roseBlockstate).withPathSensitivity(PathSensitivity.RELATIVE)
+    outputs.file(legacyRoseBlockstate)
+    doLast {
+        def state = new JsonSlurper().parse(roseBlockstate, 'UTF-8')
+        // 1.12 resolves variant models under models/block without the newer explicit block/ prefix.
+        state.variants.values().each { it.model = it.model.replace(':block/', ':') }
+        legacyRoseBlockstate.parentFile.mkdirs()
+        legacyRoseBlockstate.setText(JsonOutput.prettyPrint(JsonOutput.toJson(state)) + '\n', 'UTF-8')
+    }
+}
+
+processResources {
+    dependsOn generateLegacyGoldRose
+    from(legacyRoseBlockstate) { into 'assets/resourcefulbees/blockstates' }
+    from(roseAssets) {
+        include 'models/block/gold_rose_bush_bottom.json', 'models/block/gold_rose_bush_top.json', 'models/item/gold_rose_bush.json'
+        into 'assets/resourcefulbees'
+    }
+}

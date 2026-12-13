@@ -1,0 +1,7 @@
+aa_order/recipe/prefix.json
+aa_order/recipe/tie_feather.json
+aa_order/recipe/zz_stick.json
+zz_order/recipe/a_coal.json
+zz_order/recipe/ab_stick.json
+zz_order/recipe/prefix-extra.json
+zz_order/recipe/tie_feather.json

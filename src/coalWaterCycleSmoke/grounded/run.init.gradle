@@ -1,0 +1,44 @@
+// Independent witness artifact. Normal build and the accepted water-cycle probe keep their own source sets.
+gradle.projectsEvaluated {
+    def p = gradle.rootProject
+    if (!p.hasProperty('portWorkDir') || p.file(p.property('portWorkDir')).canonicalFile == p.projectDir.canonicalFile) {
+        throw new GradleException('Supply the external build directory via -PportWorkDir')
+    }
+    def sources = 'src/coalWaterCycleSmoke/grounded'
+    def output = new File(p.buildDir, 'coal-grounded-exit-probe')
+    def compileProbe = p.tasks.create('compileCoalGroundedExitProbe', JavaCompile) {
+        dependsOn p.tasks.classes
+        source p.fileTree("${sources}/java") { include '**/*.java' }
+        source p.fileTree("${sources}/common") { include '**/*.java' }
+        classpath = p.sourceSets.main.output + p.sourceSets.main.runtimeClasspath
+        destinationDir = new File(output, 'classes')
+        options.encoding = 'UTF-8'
+        sourceCompatibility = '1.8'
+        targetCompatibility = '1.8'
+    }
+    def probe = p.tasks.create('coalGroundedExitProbeJar', Jar) {
+        dependsOn compileProbe
+        from compileProbe.destinationDir
+        archiveName = 'rb-coal-grounded-exit-probe.jar'
+        destinationDir = output
+    }
+    def mappings = p.tasks.getByName('createMcpToSrg')
+    def remapper = new File(gradle.gradleUserHomeDir,
+            'caches/forge_gradle/maven_downloader/net/md-5/SpecialSource/1.8.3/SpecialSource-1.8.3-shaded.jar')
+    def srgJar = new File(output, 'srg/rb-coal-grounded-exit-probe.jar')
+    p.tasks.create('coalGroundedExitSrgProbeJar', JavaExec) {
+        group = 'verification'
+        description = 'Build the standalone SRG coal bee grounded-exit witness.'
+        dependsOn probe, mappings
+        inputs.files { [probe.archivePath, mappings.output, remapper] }
+        outputs.file srgJar
+        workingDir output
+        main = 'net.md_5.specialsource.SpecialSource'
+        classpath = p.files(remapper) + compileProbe.classpath
+        doFirst {
+            if (!remapper.isFile()) throw new GradleException('Missing cached SpecialSource 1.8.3')
+            java.nio.file.Files.createDirectories(srgJar.parentFile.toPath())
+            args '--in-jar', probe.archivePath, '--out-jar', srgJar, '--srg-in', mappings.output, '--live'
+        }
+    }
+}

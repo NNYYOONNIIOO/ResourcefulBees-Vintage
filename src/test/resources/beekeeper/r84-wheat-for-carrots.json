@@ -1,0 +1,13 @@
+{
+  "wants": {"id": "minecraft:wheat", "count": 2},
+  "additional_wants": {"id": "minecraft:potato"},
+  "gives": {"id": "minecraft:carrot"},
+  "given_item_modifier": {
+    "type": "minecraft:set_count",
+    "count": {"type": "minecraft:binomial", "n": 4, "p": 0.5},
+    "add": true
+  },
+  "max_uses": 8,
+  "xp": 3,
+  "reputation_discount": 0.05
+}

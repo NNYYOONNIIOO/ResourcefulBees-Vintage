@@ -1,0 +1,50 @@
+// Archive the actual recipe JSON as runtime data, not as Forge crafting recipes.
+def centrifugeRecipes = fileTree('upstream/26.3/main/data/resourcefulbees/recipe/centrifuge') { include '**/*.json' }
+def centrifugeIndex = new File(buildDir, 'generated/legacy-centrifuge/recipes.index')
+task generateLegacyCentrifugeIndex {
+    inputs.files(centrifugeRecipes).withPathSensitivity(PathSensitivity.RELATIVE)
+    outputs.file(centrifugeIndex)
+    doLast {
+        def paths = []
+        centrifugeRecipes.visit { entry -> if (!entry.directory) paths.add(entry.relativePath.pathString) }
+        if (paths.isEmpty()) throw new GradleException('Missing upstream centrifuge recipes')
+        centrifugeIndex.parentFile.mkdirs()
+        centrifugeIndex.setText(paths.sort().join('\n') + '\n', 'UTF-8')
+    }
+}
+processResources {
+    dependsOn generateLegacyCentrifugeIndex
+    from(centrifugeRecipes) { into 'resourcefulbees-port/centrifuge' }
+    from(centrifugeIndex) { into 'resourcefulbees-port/centrifuge' }
+}
+
+def machineNames = ['centrifuge', 'centrifuge_crank']
+def machineAssets = file('upstream/26.3/main/assets/resourcefulbees')
+def machineModels = machineNames.collect { new File(machineAssets, "models/block/${it}.json") }
+def legacyMachineModels = new File(buildDir, 'generated/legacy-centrifuge-models')
+task generateCentrifugeModels {
+    inputs.files(machineModels).withPathSensitivity(PathSensitivity.RELATIVE)
+    outputs.dir(legacyMachineModels)
+    doLast {
+        machineModels.each { source ->
+            def name = source.name.replace('.json', '')
+            def item = new groovy.json.JsonSlurper().parse(source, 'UTF-8')
+            item.parent = 'builtin/entity'
+            ["models/item/${name}.json": item,
+             "blockstates/${name}.json": [variants: [normal: [model: "resourcefulbees:${name}"]]]].each { path, model ->
+                File target = new File(legacyMachineModels, path)
+                target.parentFile.mkdirs()
+                target.setText(groovy.json.JsonOutput.toJson(model) + '\n', 'UTF-8')
+            }
+        }
+    }
+}
+processResources {
+    dependsOn generateCentrifugeModels
+    from(legacyMachineModels) { into 'assets/resourcefulbees' }
+    from(machineAssets) {
+        include 'models/block/centrifuge*.json', 'geckolib/models/block/centrifuge*.geo.json',
+                'geckolib/models/item/centrifuge*.geo.json', 'geckolib/animations/block/centrifuge*.animation.json'
+        into 'assets/resourcefulbees'
+    }
+}

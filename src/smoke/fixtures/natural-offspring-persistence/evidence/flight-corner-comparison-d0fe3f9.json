@@ -1,0 +1,242 @@
+{
+  "passed": true,
+  "cases": {
+    "z_positive": {
+      "requested": [
+        0.22,
+        0.0,
+        0.31
+      ],
+      "before": [
+        0.22000000000002728,
+        0.0,
+        0.12500000298023295
+      ],
+      "after": [
+        0.12500000298018676,
+        0.0,
+        0.3100000000000023
+      ],
+      "reference_26_3": [
+        0.12500000298018676,
+        0.0,
+        0.31
+      ],
+      "changed": true,
+      "forge_ticks": [
+        3,
+        4
+      ]
+    },
+    "z_negative": {
+      "requested": [
+        -0.22,
+        0.0,
+        -0.31
+      ],
+      "before": [
+        -0.22000000000002728,
+        0.0,
+        -0.1250000029802294
+      ],
+      "after": [
+        -0.12500000298018676,
+        0.0,
+        -0.3100000000000023
+      ],
+      "reference_26_3": [
+        -0.12500000298018676,
+        0.0,
+        -0.31
+      ],
+      "changed": true,
+      "forge_ticks": [
+        3,
+        4
+      ]
+    },
+    "x_dominant": {
+      "requested": [
+        0.31,
+        0.0,
+        0.22
+      ],
+      "before": [
+        0.30999999999994543,
+        0.0,
+        0.12500000298023295
+      ],
+      "after": [
+        0.30999999999994543,
+        0.0,
+        0.1250000029802294
+      ],
+      "reference_26_3": [
+        0.31,
+        0.0,
+        0.12500000298023295
+      ],
+      "changed": false,
+      "forge_ticks": [
+        3,
+        4
+      ]
+    },
+    "tie": {
+      "requested": [
+        0.25,
+        0.0,
+        0.25
+      ],
+      "before": [
+        0.25,
+        0.0,
+        0.12500000298023295
+      ],
+      "after": [
+        0.25,
+        0.0,
+        0.1250000029802294
+      ],
+      "reference_26_3": [
+        0.25,
+        0.0,
+        0.12500000298023295
+      ],
+      "changed": false,
+      "forge_ticks": [
+        3,
+        4
+      ]
+    },
+    "slab_side": {
+      "requested": [
+        0.22,
+        0.04,
+        0.31
+      ],
+      "before": [
+        0.22000000000002728,
+        0.04000000000000625,
+        0.1250000029802294
+      ],
+      "after": [
+        0.12500000298018676,
+        0.04000000000000625,
+        0.3100000000000023
+      ],
+      "reference_26_3": [
+        0.12500000298018676,
+        0.04,
+        0.31
+      ],
+      "changed": true,
+      "forge_ticks": [
+        3,
+        4
+      ]
+    },
+    "slab_over": {
+      "requested": [
+        0.22,
+        0.11,
+        0.31
+      ],
+      "before": [
+        0.22000000000002728,
+        0.10999999999999943,
+        0.3100000000000023
+      ],
+      "after": [
+        0.22000000000002728,
+        0.10999999999999943,
+        0.3100000000000023
+      ],
+      "reference_26_3": [
+        0.22,
+        0.11,
+        0.31
+      ],
+      "changed": false,
+      "forge_ticks": [
+        3,
+        4
+      ]
+    },
+    "ffd_native": {
+      "requested": [
+        0.22,
+        0.0,
+        0.31
+      ],
+      "before": [
+        0.22000000000002728,
+        0.0,
+        0.1250000029802294
+      ],
+      "after": [
+        0.22000000000002728,
+        0.0,
+        0.1250000029802294
+      ],
+      "reference_26_3": null,
+      "changed": false,
+      "forge_ticks": [
+        3,
+        4
+      ]
+    }
+  },
+  "baseline": "feaa138303597910d0382c0884c98833658042fc",
+  "candidate": "d0fe3f9d84094e2a689dc6d311d1aee51ef2e9fa",
+  "minecraft_sha256": "a362163eec5d1612d520772bc16e5b39c09e3b234fdc045f56bf544284ee8ae6",
+  "reference_log_sha256": "3e7090b9122059eb8f8106059aee587b388152b219411ee9a714f3906e0e9462",
+  "probe_sha256": "f943a2f35293cc82b6a6a5fce4a1de57a859a80baf4b3e250f1949e2d88c3e41",
+  "receipts_sha256": {
+    "before": "842885f939ebe2d52ebd616c696f236a2cd12efc7ef8371e960b3794b5ef51e3",
+    "after": "f22baff4fdf95252097956c4bfdd3f2c6926154bfdcc7c01f3a4f94c183da794"
+  },
+  "jvm_exit": {
+    "before": {
+      "write": 0,
+      "reopen": 0
+    },
+    "after": {
+      "write": 0,
+      "reopen": 0
+    }
+  },
+  "candidate_jar_sha256": "31e1c3b002d1a4a8517d962a3594105de4f45e92a7f33b4739ea0dafc61463f6",
+  "birth_regression": {
+    "receipt_sha256": "a70b03820c9abd9dfcbb22db689271629f48280ec7ba6572416111e809a75ac2",
+    "jvm_exit": 0,
+    "placement": {
+      "open_origin": true,
+      "open_replacement": true,
+      "wall_replacement": true,
+      "corner_replacement": true,
+      "blocked_parent": true
+    },
+    "stock_birth": true,
+    "weighted_result": "pair-random",
+    "weighted_cases": {
+      "weighted_below": true,
+      "weighted_exact_chance_equal": true,
+      "weighted_above_reversed": true,
+      "chance_just_above_reversed": true
+    },
+    "outcomes": {
+      "dragon_equal": true,
+      "dragon_above": true,
+      "cancel": true,
+      "null_child": true,
+      "replace_child": true
+    },
+    "rejected_join": "preserved"
+  },
+  "clean_lifecycle": {
+    "receipt_sha256": "f22baff4fdf95252097956c4bfdd3f2c6926154bfdcc7c01f3a4f94c183da794",
+    "remaining_ticks": 23904,
+    "same_client_uuid": true
+  }
+}

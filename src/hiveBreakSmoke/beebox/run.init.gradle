@@ -1,0 +1,36 @@
+// Same opt-in compile/remap as the Hive Break probe, with a separate headless-only JAR.
+gradle.projectsEvaluated {
+    def p = gradle.rootProject
+    if (!p.hasProperty('portWorkDir')) throw new GradleException('Set an external -PportWorkDir')
+    def repo = p.projectDir.canonicalFile.toPath()
+    def work = p.file(p.property('portWorkDir')).canonicalFile.toPath()
+    if (work.startsWith(repo) || repo.startsWith(work)) throw new GradleException('Use separate build scratch')
+
+    File output = new File(p.buildDir, 'bee-box-release-probe')
+    def compile = p.tasks.create('compileBeeBoxReleaseProbe', JavaCompile) {
+        dependsOn p.tasks.classes, p.tasks.verifyFfdMapping
+        source p.fileTree('src/hiveBreakSmoke/beebox/java') { include '**/*.java' }
+        classpath = p.sourceSets.main.runtimeClasspath
+        destinationDir = new File(output, 'classes')
+        sourceCompatibility = targetCompatibility = '1.8'
+        options.encoding = 'UTF-8'
+    }
+    def probe = p.tasks.create('beeBoxReleaseProbeJar', Jar) {
+        dependsOn compile
+        from compile.destinationDir
+        archiveName = 'rb-bee-box-release-probe.jar'
+        destinationDir = output
+    }
+    def renameJar = p.buildscript.classLoader.loadClass('net.minecraftforge.gradle.userdev.tasks.RenameJar')
+    def mappingsTask = p.tasks.getByName('createMcpToSrg')
+    p.tasks.create('beeBoxReleaseSrgProbeJar', renameJar) {
+        group = 'verification'
+        description = 'Compile the portable Bee Box release witness for stock Forge.'
+        dependsOn probe, mappingsTask
+        input probe.archivePath
+        mappings mappingsTask.outputs.files.singleFile
+        setOutput(new File(output, 'srg/rb-bee-box-release-probe.jar'))
+        setClasspath(p.sourceSets.main.output + p.sourceSets.main.compileClasspath)
+        setArgs(['--in-jar', '{input}', '--out-jar', '{output}', '--srg-in', '{mappings}', '--live'])
+    }
+}

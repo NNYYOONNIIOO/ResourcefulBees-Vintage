@@ -1,0 +1,2623 @@
+{
+  "schema": "rb-r74-location-smoke/v1",
+  "run": "851d546a36c944e98b225b60ab890087",
+  "status": "MEASURED",
+  "world": "rb112-r74-worldgen",
+  "player": "01a69d3f-4c9c-4bc2-8a60-ad4b02f21cd3",
+  "world_tick": 53,
+  "location": {
+    "schema": "rb-r74-location/v1",
+    "scope": "native_potential_spawns_and_directed_check_spawn_not_births",
+    "world": "rb112-r74-worldgen",
+    "world_seed": 9983436,
+    "world_type": "default",
+    "dimension": 0,
+    "registered_bee": "resourcefulbees:r74_location_bee",
+    "hive_time": 12000,
+    "category": "RESOURCEFULBEES_BEE",
+    "forge_build": 2859,
+    "ffd_version": "1.7.1",
+    "java_specification": "1.8",
+    "integrated": true,
+    "server_thread": true,
+    "early": {
+      "event": "ChunkEvent.Load",
+      "before_server_starting": true,
+      "world": "rb112-r74-worldgen",
+      "dimension": 0,
+      "server_thread": true,
+      "rb_server_command_registered": false,
+      "chunk": [
+        10,
+        15
+      ],
+      "pos": [
+        168,
+        64,
+        248
+      ],
+      "loaded_chunks_before": 1,
+      "pool": {
+        "biome": "minecraft:plains",
+        "base": [
+          [
+            "resourcefulbees:coal_bee",
+            8,
+            1,
+            3
+          ],
+          [
+            "resourcefulbees:beeper_bee",
+            8,
+            1,
+            3
+          ],
+          [
+            "resourcefulbees:diamond_bee",
+            8,
+            1,
+            3
+          ],
+          [
+            "resourcefulbees:dungeon_bee",
+            8,
+            1,
+            1
+          ],
+          [
+            "resourcefulbees:iron_bee",
+            8,
+            1,
+            3
+          ],
+          [
+            "resourcefulbees:lapis_bee",
+            8,
+            1,
+            3
+          ],
+          [
+            "resourcefulbees:redstone_bee",
+            8,
+            1,
+            3
+          ],
+          [
+            "resourcefulbees:rgbee_bee",
+            8,
+            1,
+            3
+          ],
+          [
+            "resourcefulbees:skeleton_bee",
+            8,
+            1,
+            3
+          ],
+          [
+            "resourcefulbees:zombee_bee",
+            8,
+            1,
+            3
+          ]
+        ],
+        "effective": [
+          [
+            "resourcefulbees:coal_bee",
+            8,
+            1,
+            3
+          ],
+          [
+            "resourcefulbees:beeper_bee",
+            8,
+            1,
+            3
+          ],
+          [
+            "resourcefulbees:diamond_bee",
+            8,
+            1,
+            3
+          ],
+          [
+            "resourcefulbees:dungeon_bee",
+            8,
+            1,
+            1
+          ],
+          [
+            "resourcefulbees:iron_bee",
+            8,
+            1,
+            3
+          ],
+          [
+            "resourcefulbees:lapis_bee",
+            8,
+            1,
+            3
+          ],
+          [
+            "resourcefulbees:r74_location_bee",
+            37,
+            2,
+            4
+          ],
+          [
+            "resourcefulbees:redstone_bee",
+            8,
+            1,
+            3
+          ],
+          [
+            "resourcefulbees:rgbee_bee",
+            8,
+            1,
+            3
+          ],
+          [
+            "resourcefulbees:skeleton_bee",
+            8,
+            1,
+            3
+          ],
+          [
+            "resourcefulbees:zombee_bee",
+            8,
+            1,
+            3
+          ]
+        ],
+        "native_membership": true,
+        "base_after": [
+          [
+            "resourcefulbees:coal_bee",
+            8,
+            1,
+            3
+          ],
+          [
+            "resourcefulbees:beeper_bee",
+            8,
+            1,
+            3
+          ],
+          [
+            "resourcefulbees:diamond_bee",
+            8,
+            1,
+            3
+          ],
+          [
+            "resourcefulbees:dungeon_bee",
+            8,
+            1,
+            1
+          ],
+          [
+            "resourcefulbees:iron_bee",
+            8,
+            1,
+            3
+          ],
+          [
+            "resourcefulbees:lapis_bee",
+            8,
+            1,
+            3
+          ],
+          [
+            "resourcefulbees:redstone_bee",
+            8,
+            1,
+            3
+          ],
+          [
+            "resourcefulbees:rgbee_bee",
+            8,
+            1,
+            3
+          ],
+          [
+            "resourcefulbees:skeleton_bee",
+            8,
+            1,
+            3
+          ],
+          [
+            "resourcefulbees:zombee_bee",
+            8,
+            1,
+            3
+          ]
+        ]
+      },
+      "loaded_chunks_after": 1
+    },
+    "pack": {
+      "modifier": "saves/rb112-r74-worldgen/datapacks/rb-r74-location/data/r74_fixture/neoforge/biome_modifier/r74_location.json",
+      "initial_sha256": "98618b1dc632f641b9a30b59073ffe0370f01f7ba0763228790814b8c5fb3ce7",
+      "bootstrap": {
+        "resourcefulbees:core/v1": {
+          "maxTimeInHive": 12000
+        },
+        "resourcefulbees:rendering/v1": {
+          "texture": "ores/coal/coal_bee"
+        }
+      },
+      "dry_tag": {
+        "values": [
+          "minecraft:empty"
+        ]
+      },
+      "water_tag": {
+        "values": [
+          "minecraft:water",
+          "minecraft:flowing_water"
+        ]
+      },
+      "final_sha256": "98618b1dc632f641b9a30b59073ffe0370f01f7ba0763228790814b8c5fb3ce7"
+    },
+    "steps": [
+      {
+        "stage": "startup",
+        "rule": {
+          "type": "resourcefulbees:spawns",
+          "whitelist": "#minecraft:is_overworld",
+          "spawn": {
+            "type": "resourcefulbees:r74_location_bee",
+            "weight": 37,
+            "count": {
+              "type": "minecraft:uniform",
+              "min_inclusive": 2,
+              "max_inclusive": 4
+            }
+          },
+          "spawnPredicate": {
+            "dimension": "minecraft:overworld",
+            "position": {
+              "x": 5239,
+              "y": {
+                "min": 224,
+                "max": 224
+              },
+              "z": 5227
+            },
+            "block": {
+              "blocks": [
+                "minecraft:air"
+              ]
+            },
+            "fluid": {
+              "fluids": "#r74_fixture:dry"
+            }
+          }
+        },
+        "observations": {
+          "target_air": {
+            "pos": [
+              5239,
+              224,
+              5227
+            ],
+            "entity_position": [
+              5239.5,
+              224.0,
+              5227.5
+            ],
+            "entity": "resourcefulbees:r74_location_bee",
+            "loaded": true,
+            "support": "minecraft:stone",
+            "head": "minecraft:air",
+            "feet": "minecraft:air",
+            "foot_meta": 0,
+            "liquid_material": false,
+            "liquid_level": -1,
+            "ffd_fluid_block": "minecraft:air",
+            "ffd_fluid_level": -1,
+            "contains_liquid": false,
+            "block_collision_free": true,
+            "entity_collision_free": true,
+            "pool": {
+              "biome": "farmers_future_delight:lukewarm_ocean",
+              "base": [],
+              "effective": [
+                [
+                  "resourcefulbees:r74_location_bee",
+                  37,
+                  2,
+                  4
+                ]
+              ],
+              "native_membership": true,
+              "base_after": []
+            },
+            "inserted_before": false,
+            "check_spawn": "ALLOW",
+            "inserted_after": false
+          },
+          "target_wire": {
+            "pos": [
+              5239,
+              224,
+              5227
+            ],
+            "entity_position": [
+              5239.5,
+              224.0,
+              5227.5
+            ],
+            "entity": "resourcefulbees:r74_location_bee",
+            "loaded": true,
+            "support": "minecraft:stone",
+            "head": "minecraft:air",
+            "feet": "minecraft:redstone_wire",
+            "foot_meta": 0,
+            "liquid_material": false,
+            "liquid_level": -1,
+            "ffd_fluid_block": "minecraft:air",
+            "ffd_fluid_level": -1,
+            "contains_liquid": false,
+            "block_collision_free": true,
+            "entity_collision_free": true,
+            "pool": {
+              "biome": "farmers_future_delight:lukewarm_ocean",
+              "base": [],
+              "effective": [
+                [
+                  "resourcefulbees:r74_location_bee",
+                  37,
+                  2,
+                  4
+                ]
+              ],
+              "native_membership": true,
+              "base_after": []
+            },
+            "inserted_before": false,
+            "check_spawn": "DENY",
+            "inserted_after": false
+          },
+          "target_water_source": {
+            "pos": [
+              5239,
+              224,
+              5227
+            ],
+            "entity_position": [
+              5239.5,
+              224.0,
+              5227.5
+            ],
+            "entity": "resourcefulbees:r74_location_bee",
+            "loaded": true,
+            "support": "minecraft:stone",
+            "head": "minecraft:air",
+            "feet": "minecraft:water",
+            "foot_meta": 0,
+            "liquid_material": true,
+            "liquid_level": 0,
+            "ffd_fluid_block": "minecraft:water",
+            "ffd_fluid_level": 0,
+            "contains_liquid": true,
+            "block_collision_free": true,
+            "entity_collision_free": true,
+            "pool": {
+              "biome": "farmers_future_delight:lukewarm_ocean",
+              "base": [],
+              "effective": [
+                [
+                  "resourcefulbees:r74_location_bee",
+                  37,
+                  2,
+                  4
+                ]
+              ],
+              "native_membership": true,
+              "base_after": []
+            },
+            "inserted_before": false,
+            "check_spawn": "DENY",
+            "inserted_after": false
+          },
+          "target_water_flowing": {
+            "pos": [
+              5239,
+              224,
+              5227
+            ],
+            "entity_position": [
+              5239.5,
+              224.0,
+              5227.5
+            ],
+            "entity": "resourcefulbees:r74_location_bee",
+            "loaded": true,
+            "support": "minecraft:stone",
+            "head": "minecraft:air",
+            "feet": "minecraft:flowing_water",
+            "foot_meta": 3,
+            "liquid_material": true,
+            "liquid_level": 3,
+            "ffd_fluid_block": "minecraft:flowing_water",
+            "ffd_fluid_level": 3,
+            "contains_liquid": true,
+            "block_collision_free": true,
+            "entity_collision_free": true,
+            "pool": {
+              "biome": "farmers_future_delight:lukewarm_ocean",
+              "base": [],
+              "effective": [
+                [
+                  "resourcefulbees:r74_location_bee",
+                  37,
+                  2,
+                  4
+                ]
+              ],
+              "native_membership": true,
+              "base_after": []
+            },
+            "inserted_before": false,
+            "check_spawn": "DENY",
+            "inserted_after": false
+          },
+          "outside_x_air": {
+            "pos": [
+              5240,
+              224,
+              5227
+            ],
+            "entity_position": [
+              5240.5,
+              224.0,
+              5227.5
+            ],
+            "entity": "resourcefulbees:r74_location_bee",
+            "loaded": true,
+            "support": "minecraft:stone",
+            "head": "minecraft:air",
+            "feet": "minecraft:air",
+            "foot_meta": 0,
+            "liquid_material": false,
+            "liquid_level": -1,
+            "ffd_fluid_block": "minecraft:air",
+            "ffd_fluid_level": -1,
+            "contains_liquid": false,
+            "block_collision_free": true,
+            "entity_collision_free": true,
+            "pool": {
+              "biome": "farmers_future_delight:lukewarm_ocean",
+              "base": [],
+              "effective": [
+                [
+                  "resourcefulbees:r74_location_bee",
+                  37,
+                  2,
+                  4
+                ]
+              ],
+              "native_membership": true,
+              "base_after": []
+            },
+            "inserted_before": false,
+            "check_spawn": "DENY",
+            "inserted_after": false
+          },
+          "outside_x_wire": {
+            "pos": [
+              5240,
+              224,
+              5227
+            ],
+            "entity_position": [
+              5240.5,
+              224.0,
+              5227.5
+            ],
+            "entity": "resourcefulbees:r74_location_bee",
+            "loaded": true,
+            "support": "minecraft:stone",
+            "head": "minecraft:air",
+            "feet": "minecraft:redstone_wire",
+            "foot_meta": 0,
+            "liquid_material": false,
+            "liquid_level": -1,
+            "ffd_fluid_block": "minecraft:air",
+            "ffd_fluid_level": -1,
+            "contains_liquid": false,
+            "block_collision_free": true,
+            "entity_collision_free": true,
+            "pool": {
+              "biome": "farmers_future_delight:lukewarm_ocean",
+              "base": [],
+              "effective": [
+                [
+                  "resourcefulbees:r74_location_bee",
+                  37,
+                  2,
+                  4
+                ]
+              ],
+              "native_membership": true,
+              "base_after": []
+            },
+            "inserted_before": false,
+            "check_spawn": "DENY",
+            "inserted_after": false
+          },
+          "outside_y_air": {
+            "pos": [
+              5239,
+              225,
+              5227
+            ],
+            "entity_position": [
+              5239.5,
+              225.0,
+              5227.5
+            ],
+            "entity": "resourcefulbees:r74_location_bee",
+            "loaded": true,
+            "support": "minecraft:stone",
+            "head": "minecraft:air",
+            "feet": "minecraft:air",
+            "foot_meta": 0,
+            "liquid_material": false,
+            "liquid_level": -1,
+            "ffd_fluid_block": "minecraft:air",
+            "ffd_fluid_level": -1,
+            "contains_liquid": false,
+            "block_collision_free": true,
+            "entity_collision_free": true,
+            "pool": {
+              "biome": "farmers_future_delight:lukewarm_ocean",
+              "base": [],
+              "effective": [
+                [
+                  "resourcefulbees:r74_location_bee",
+                  37,
+                  2,
+                  4
+                ]
+              ],
+              "native_membership": true,
+              "base_after": []
+            },
+            "inserted_before": false,
+            "check_spawn": "DENY",
+            "inserted_after": false
+          },
+          "outside_y_wire": {
+            "pos": [
+              5239,
+              225,
+              5227
+            ],
+            "entity_position": [
+              5239.5,
+              225.0,
+              5227.5
+            ],
+            "entity": "resourcefulbees:r74_location_bee",
+            "loaded": true,
+            "support": "minecraft:stone",
+            "head": "minecraft:air",
+            "feet": "minecraft:redstone_wire",
+            "foot_meta": 0,
+            "liquid_material": false,
+            "liquid_level": -1,
+            "ffd_fluid_block": "minecraft:air",
+            "ffd_fluid_level": -1,
+            "contains_liquid": false,
+            "block_collision_free": true,
+            "entity_collision_free": true,
+            "pool": {
+              "biome": "farmers_future_delight:lukewarm_ocean",
+              "base": [],
+              "effective": [
+                [
+                  "resourcefulbees:r74_location_bee",
+                  37,
+                  2,
+                  4
+                ]
+              ],
+              "native_membership": true,
+              "base_after": []
+            },
+            "inserted_before": false,
+            "check_spawn": "DENY",
+            "inserted_after": false
+          },
+          "outside_z_air": {
+            "pos": [
+              5239,
+              224,
+              5228
+            ],
+            "entity_position": [
+              5239.5,
+              224.0,
+              5228.5
+            ],
+            "entity": "resourcefulbees:r74_location_bee",
+            "loaded": true,
+            "support": "minecraft:stone",
+            "head": "minecraft:air",
+            "feet": "minecraft:air",
+            "foot_meta": 0,
+            "liquid_material": false,
+            "liquid_level": -1,
+            "ffd_fluid_block": "minecraft:air",
+            "ffd_fluid_level": -1,
+            "contains_liquid": false,
+            "block_collision_free": true,
+            "entity_collision_free": true,
+            "pool": {
+              "biome": "farmers_future_delight:lukewarm_ocean",
+              "base": [],
+              "effective": [
+                [
+                  "resourcefulbees:r74_location_bee",
+                  37,
+                  2,
+                  4
+                ]
+              ],
+              "native_membership": true,
+              "base_after": []
+            },
+            "inserted_before": false,
+            "check_spawn": "DENY",
+            "inserted_after": false
+          },
+          "outside_z_wire": {
+            "pos": [
+              5239,
+              224,
+              5228
+            ],
+            "entity_position": [
+              5239.5,
+              224.0,
+              5228.5
+            ],
+            "entity": "resourcefulbees:r74_location_bee",
+            "loaded": true,
+            "support": "minecraft:stone",
+            "head": "minecraft:air",
+            "feet": "minecraft:redstone_wire",
+            "foot_meta": 0,
+            "liquid_material": false,
+            "liquid_level": -1,
+            "ffd_fluid_block": "minecraft:air",
+            "ffd_fluid_level": -1,
+            "contains_liquid": false,
+            "block_collision_free": true,
+            "entity_collision_free": true,
+            "pool": {
+              "biome": "farmers_future_delight:lukewarm_ocean",
+              "base": [],
+              "effective": [
+                [
+                  "resourcefulbees:r74_location_bee",
+                  37,
+                  2,
+                  4
+                ]
+              ],
+              "native_membership": true,
+              "base_after": []
+            },
+            "inserted_before": false,
+            "check_spawn": "DENY",
+            "inserted_after": false
+          }
+        }
+      },
+      {
+        "stage": "wet_only",
+        "rule": {
+          "type": "resourcefulbees:spawns",
+          "whitelist": "#minecraft:is_overworld",
+          "spawn": {
+            "type": "resourcefulbees:r74_location_bee",
+            "weight": 37,
+            "count": {
+              "type": "minecraft:uniform",
+              "min_inclusive": 2,
+              "max_inclusive": 4
+            }
+          },
+          "spawnPredicate": {
+            "dimension": "minecraft:overworld",
+            "position": {
+              "x": 5239,
+              "y": {
+                "min": 224,
+                "max": 224
+              },
+              "z": 5227
+            },
+            "block": {
+              "blocks": [
+                "minecraft:air"
+              ]
+            },
+            "fluid": {
+              "fluids": "#r74_fixture:water"
+            }
+          }
+        },
+        "reload": {
+          "command": "/reload",
+          "command_class": "net.minecraft.command.CommandReload",
+          "manager_class": "net.minecraft.server.integrated.IntegratedServerCommandManager",
+          "sender": "rb-r74-location",
+          "feedback_enabled": true,
+          "dispatch_count": 1,
+          "stats": {
+            "AFFECTED_ENTITIES": 1,
+            "SUCCESS_COUNT": 1
+          },
+          "feedback": [
+            {
+              "kind": "translation",
+              "value": "commands.reload.success"
+            }
+          ]
+        },
+        "observations": {
+          "target_air": {
+            "pos": [
+              5239,
+              224,
+              5227
+            ],
+            "entity_position": [
+              5239.5,
+              224.0,
+              5227.5
+            ],
+            "entity": "resourcefulbees:r74_location_bee",
+            "loaded": true,
+            "support": "minecraft:stone",
+            "head": "minecraft:air",
+            "feet": "minecraft:air",
+            "foot_meta": 0,
+            "liquid_material": false,
+            "liquid_level": -1,
+            "ffd_fluid_block": "minecraft:air",
+            "ffd_fluid_level": -1,
+            "contains_liquid": false,
+            "block_collision_free": true,
+            "entity_collision_free": true,
+            "pool": {
+              "biome": "farmers_future_delight:lukewarm_ocean",
+              "base": [],
+              "effective": [
+                [
+                  "resourcefulbees:r74_location_bee",
+                  37,
+                  2,
+                  4
+                ]
+              ],
+              "native_membership": true,
+              "base_after": []
+            },
+            "inserted_before": false,
+            "check_spawn": "DENY",
+            "inserted_after": false
+          },
+          "target_wire": {
+            "pos": [
+              5239,
+              224,
+              5227
+            ],
+            "entity_position": [
+              5239.5,
+              224.0,
+              5227.5
+            ],
+            "entity": "resourcefulbees:r74_location_bee",
+            "loaded": true,
+            "support": "minecraft:stone",
+            "head": "minecraft:air",
+            "feet": "minecraft:redstone_wire",
+            "foot_meta": 0,
+            "liquid_material": false,
+            "liquid_level": -1,
+            "ffd_fluid_block": "minecraft:air",
+            "ffd_fluid_level": -1,
+            "contains_liquid": false,
+            "block_collision_free": true,
+            "entity_collision_free": true,
+            "pool": {
+              "biome": "farmers_future_delight:lukewarm_ocean",
+              "base": [],
+              "effective": [
+                [
+                  "resourcefulbees:r74_location_bee",
+                  37,
+                  2,
+                  4
+                ]
+              ],
+              "native_membership": true,
+              "base_after": []
+            },
+            "inserted_before": false,
+            "check_spawn": "DENY",
+            "inserted_after": false
+          },
+          "target_water_source": {
+            "pos": [
+              5239,
+              224,
+              5227
+            ],
+            "entity_position": [
+              5239.5,
+              224.0,
+              5227.5
+            ],
+            "entity": "resourcefulbees:r74_location_bee",
+            "loaded": true,
+            "support": "minecraft:stone",
+            "head": "minecraft:air",
+            "feet": "minecraft:water",
+            "foot_meta": 0,
+            "liquid_material": true,
+            "liquid_level": 0,
+            "ffd_fluid_block": "minecraft:water",
+            "ffd_fluid_level": 0,
+            "contains_liquid": true,
+            "block_collision_free": true,
+            "entity_collision_free": true,
+            "pool": {
+              "biome": "farmers_future_delight:lukewarm_ocean",
+              "base": [],
+              "effective": [
+                [
+                  "resourcefulbees:r74_location_bee",
+                  37,
+                  2,
+                  4
+                ]
+              ],
+              "native_membership": true,
+              "base_after": []
+            },
+            "inserted_before": false,
+            "check_spawn": "DENY",
+            "inserted_after": false
+          },
+          "target_water_flowing": {
+            "pos": [
+              5239,
+              224,
+              5227
+            ],
+            "entity_position": [
+              5239.5,
+              224.0,
+              5227.5
+            ],
+            "entity": "resourcefulbees:r74_location_bee",
+            "loaded": true,
+            "support": "minecraft:stone",
+            "head": "minecraft:air",
+            "feet": "minecraft:flowing_water",
+            "foot_meta": 3,
+            "liquid_material": true,
+            "liquid_level": 3,
+            "ffd_fluid_block": "minecraft:flowing_water",
+            "ffd_fluid_level": 3,
+            "contains_liquid": true,
+            "block_collision_free": true,
+            "entity_collision_free": true,
+            "pool": {
+              "biome": "farmers_future_delight:lukewarm_ocean",
+              "base": [],
+              "effective": [
+                [
+                  "resourcefulbees:r74_location_bee",
+                  37,
+                  2,
+                  4
+                ]
+              ],
+              "native_membership": true,
+              "base_after": []
+            },
+            "inserted_before": false,
+            "check_spawn": "DENY",
+            "inserted_after": false
+          },
+          "outside_x_air": {
+            "pos": [
+              5240,
+              224,
+              5227
+            ],
+            "entity_position": [
+              5240.5,
+              224.0,
+              5227.5
+            ],
+            "entity": "resourcefulbees:r74_location_bee",
+            "loaded": true,
+            "support": "minecraft:stone",
+            "head": "minecraft:air",
+            "feet": "minecraft:air",
+            "foot_meta": 0,
+            "liquid_material": false,
+            "liquid_level": -1,
+            "ffd_fluid_block": "minecraft:air",
+            "ffd_fluid_level": -1,
+            "contains_liquid": false,
+            "block_collision_free": true,
+            "entity_collision_free": true,
+            "pool": {
+              "biome": "farmers_future_delight:lukewarm_ocean",
+              "base": [],
+              "effective": [
+                [
+                  "resourcefulbees:r74_location_bee",
+                  37,
+                  2,
+                  4
+                ]
+              ],
+              "native_membership": true,
+              "base_after": []
+            },
+            "inserted_before": false,
+            "check_spawn": "DENY",
+            "inserted_after": false
+          },
+          "outside_x_wire": {
+            "pos": [
+              5240,
+              224,
+              5227
+            ],
+            "entity_position": [
+              5240.5,
+              224.0,
+              5227.5
+            ],
+            "entity": "resourcefulbees:r74_location_bee",
+            "loaded": true,
+            "support": "minecraft:stone",
+            "head": "minecraft:air",
+            "feet": "minecraft:redstone_wire",
+            "foot_meta": 0,
+            "liquid_material": false,
+            "liquid_level": -1,
+            "ffd_fluid_block": "minecraft:air",
+            "ffd_fluid_level": -1,
+            "contains_liquid": false,
+            "block_collision_free": true,
+            "entity_collision_free": true,
+            "pool": {
+              "biome": "farmers_future_delight:lukewarm_ocean",
+              "base": [],
+              "effective": [
+                [
+                  "resourcefulbees:r74_location_bee",
+                  37,
+                  2,
+                  4
+                ]
+              ],
+              "native_membership": true,
+              "base_after": []
+            },
+            "inserted_before": false,
+            "check_spawn": "DENY",
+            "inserted_after": false
+          },
+          "outside_y_air": {
+            "pos": [
+              5239,
+              225,
+              5227
+            ],
+            "entity_position": [
+              5239.5,
+              225.0,
+              5227.5
+            ],
+            "entity": "resourcefulbees:r74_location_bee",
+            "loaded": true,
+            "support": "minecraft:stone",
+            "head": "minecraft:air",
+            "feet": "minecraft:air",
+            "foot_meta": 0,
+            "liquid_material": false,
+            "liquid_level": -1,
+            "ffd_fluid_block": "minecraft:air",
+            "ffd_fluid_level": -1,
+            "contains_liquid": false,
+            "block_collision_free": true,
+            "entity_collision_free": true,
+            "pool": {
+              "biome": "farmers_future_delight:lukewarm_ocean",
+              "base": [],
+              "effective": [
+                [
+                  "resourcefulbees:r74_location_bee",
+                  37,
+                  2,
+                  4
+                ]
+              ],
+              "native_membership": true,
+              "base_after": []
+            },
+            "inserted_before": false,
+            "check_spawn": "DENY",
+            "inserted_after": false
+          },
+          "outside_y_wire": {
+            "pos": [
+              5239,
+              225,
+              5227
+            ],
+            "entity_position": [
+              5239.5,
+              225.0,
+              5227.5
+            ],
+            "entity": "resourcefulbees:r74_location_bee",
+            "loaded": true,
+            "support": "minecraft:stone",
+            "head": "minecraft:air",
+            "feet": "minecraft:redstone_wire",
+            "foot_meta": 0,
+            "liquid_material": false,
+            "liquid_level": -1,
+            "ffd_fluid_block": "minecraft:air",
+            "ffd_fluid_level": -1,
+            "contains_liquid": false,
+            "block_collision_free": true,
+            "entity_collision_free": true,
+            "pool": {
+              "biome": "farmers_future_delight:lukewarm_ocean",
+              "base": [],
+              "effective": [
+                [
+                  "resourcefulbees:r74_location_bee",
+                  37,
+                  2,
+                  4
+                ]
+              ],
+              "native_membership": true,
+              "base_after": []
+            },
+            "inserted_before": false,
+            "check_spawn": "DENY",
+            "inserted_after": false
+          },
+          "outside_z_air": {
+            "pos": [
+              5239,
+              224,
+              5228
+            ],
+            "entity_position": [
+              5239.5,
+              224.0,
+              5228.5
+            ],
+            "entity": "resourcefulbees:r74_location_bee",
+            "loaded": true,
+            "support": "minecraft:stone",
+            "head": "minecraft:air",
+            "feet": "minecraft:air",
+            "foot_meta": 0,
+            "liquid_material": false,
+            "liquid_level": -1,
+            "ffd_fluid_block": "minecraft:air",
+            "ffd_fluid_level": -1,
+            "contains_liquid": false,
+            "block_collision_free": true,
+            "entity_collision_free": true,
+            "pool": {
+              "biome": "farmers_future_delight:lukewarm_ocean",
+              "base": [],
+              "effective": [
+                [
+                  "resourcefulbees:r74_location_bee",
+                  37,
+                  2,
+                  4
+                ]
+              ],
+              "native_membership": true,
+              "base_after": []
+            },
+            "inserted_before": false,
+            "check_spawn": "DENY",
+            "inserted_after": false
+          },
+          "outside_z_wire": {
+            "pos": [
+              5239,
+              224,
+              5228
+            ],
+            "entity_position": [
+              5239.5,
+              224.0,
+              5228.5
+            ],
+            "entity": "resourcefulbees:r74_location_bee",
+            "loaded": true,
+            "support": "minecraft:stone",
+            "head": "minecraft:air",
+            "feet": "minecraft:redstone_wire",
+            "foot_meta": 0,
+            "liquid_material": false,
+            "liquid_level": -1,
+            "ffd_fluid_block": "minecraft:air",
+            "ffd_fluid_level": -1,
+            "contains_liquid": false,
+            "block_collision_free": true,
+            "entity_collision_free": true,
+            "pool": {
+              "biome": "farmers_future_delight:lukewarm_ocean",
+              "base": [],
+              "effective": [
+                [
+                  "resourcefulbees:r74_location_bee",
+                  37,
+                  2,
+                  4
+                ]
+              ],
+              "native_membership": true,
+              "base_after": []
+            },
+            "inserted_before": false,
+            "check_spawn": "DENY",
+            "inserted_after": false
+          }
+        }
+      },
+      {
+        "stage": "changed",
+        "rule": {
+          "type": "resourcefulbees:spawns",
+          "whitelist": "#minecraft:is_overworld",
+          "spawn": {
+            "type": "resourcefulbees:r74_location_bee",
+            "weight": 53,
+            "count": {
+              "type": "minecraft:uniform",
+              "min_inclusive": 2,
+              "max_inclusive": 4
+            }
+          },
+          "spawnPredicate": {
+            "dimension": "minecraft:overworld",
+            "position": {
+              "x": 5239,
+              "y": {
+                "min": 224,
+                "max": 224
+              },
+              "z": 5227
+            },
+            "block": {
+              "blocks": [
+                "minecraft:redstone_wire"
+              ]
+            },
+            "fluid": {
+              "fluids": "#r74_fixture:dry"
+            }
+          }
+        },
+        "reload": {
+          "command": "/reload",
+          "command_class": "net.minecraft.command.CommandReload",
+          "manager_class": "net.minecraft.server.integrated.IntegratedServerCommandManager",
+          "sender": "rb-r74-location",
+          "feedback_enabled": true,
+          "dispatch_count": 1,
+          "stats": {
+            "AFFECTED_ENTITIES": 1,
+            "SUCCESS_COUNT": 1
+          },
+          "feedback": [
+            {
+              "kind": "translation",
+              "value": "commands.reload.success"
+            }
+          ]
+        },
+        "observations": {
+          "target_air": {
+            "pos": [
+              5239,
+              224,
+              5227
+            ],
+            "entity_position": [
+              5239.5,
+              224.0,
+              5227.5
+            ],
+            "entity": "resourcefulbees:r74_location_bee",
+            "loaded": true,
+            "support": "minecraft:stone",
+            "head": "minecraft:air",
+            "feet": "minecraft:air",
+            "foot_meta": 0,
+            "liquid_material": false,
+            "liquid_level": -1,
+            "ffd_fluid_block": "minecraft:air",
+            "ffd_fluid_level": -1,
+            "contains_liquid": false,
+            "block_collision_free": true,
+            "entity_collision_free": true,
+            "pool": {
+              "biome": "farmers_future_delight:lukewarm_ocean",
+              "base": [],
+              "effective": [
+                [
+                  "resourcefulbees:r74_location_bee",
+                  53,
+                  2,
+                  4
+                ]
+              ],
+              "native_membership": true,
+              "base_after": []
+            },
+            "inserted_before": false,
+            "check_spawn": "DENY",
+            "inserted_after": false
+          },
+          "target_wire": {
+            "pos": [
+              5239,
+              224,
+              5227
+            ],
+            "entity_position": [
+              5239.5,
+              224.0,
+              5227.5
+            ],
+            "entity": "resourcefulbees:r74_location_bee",
+            "loaded": true,
+            "support": "minecraft:stone",
+            "head": "minecraft:air",
+            "feet": "minecraft:redstone_wire",
+            "foot_meta": 0,
+            "liquid_material": false,
+            "liquid_level": -1,
+            "ffd_fluid_block": "minecraft:air",
+            "ffd_fluid_level": -1,
+            "contains_liquid": false,
+            "block_collision_free": true,
+            "entity_collision_free": true,
+            "pool": {
+              "biome": "farmers_future_delight:lukewarm_ocean",
+              "base": [],
+              "effective": [
+                [
+                  "resourcefulbees:r74_location_bee",
+                  53,
+                  2,
+                  4
+                ]
+              ],
+              "native_membership": true,
+              "base_after": []
+            },
+            "inserted_before": false,
+            "check_spawn": "ALLOW",
+            "inserted_after": false
+          },
+          "target_water_source": {
+            "pos": [
+              5239,
+              224,
+              5227
+            ],
+            "entity_position": [
+              5239.5,
+              224.0,
+              5227.5
+            ],
+            "entity": "resourcefulbees:r74_location_bee",
+            "loaded": true,
+            "support": "minecraft:stone",
+            "head": "minecraft:air",
+            "feet": "minecraft:water",
+            "foot_meta": 0,
+            "liquid_material": true,
+            "liquid_level": 0,
+            "ffd_fluid_block": "minecraft:water",
+            "ffd_fluid_level": 0,
+            "contains_liquid": true,
+            "block_collision_free": true,
+            "entity_collision_free": true,
+            "pool": {
+              "biome": "farmers_future_delight:lukewarm_ocean",
+              "base": [],
+              "effective": [
+                [
+                  "resourcefulbees:r74_location_bee",
+                  53,
+                  2,
+                  4
+                ]
+              ],
+              "native_membership": true,
+              "base_after": []
+            },
+            "inserted_before": false,
+            "check_spawn": "DENY",
+            "inserted_after": false
+          },
+          "target_water_flowing": {
+            "pos": [
+              5239,
+              224,
+              5227
+            ],
+            "entity_position": [
+              5239.5,
+              224.0,
+              5227.5
+            ],
+            "entity": "resourcefulbees:r74_location_bee",
+            "loaded": true,
+            "support": "minecraft:stone",
+            "head": "minecraft:air",
+            "feet": "minecraft:flowing_water",
+            "foot_meta": 3,
+            "liquid_material": true,
+            "liquid_level": 3,
+            "ffd_fluid_block": "minecraft:flowing_water",
+            "ffd_fluid_level": 3,
+            "contains_liquid": true,
+            "block_collision_free": true,
+            "entity_collision_free": true,
+            "pool": {
+              "biome": "farmers_future_delight:lukewarm_ocean",
+              "base": [],
+              "effective": [
+                [
+                  "resourcefulbees:r74_location_bee",
+                  53,
+                  2,
+                  4
+                ]
+              ],
+              "native_membership": true,
+              "base_after": []
+            },
+            "inserted_before": false,
+            "check_spawn": "DENY",
+            "inserted_after": false
+          },
+          "outside_x_air": {
+            "pos": [
+              5240,
+              224,
+              5227
+            ],
+            "entity_position": [
+              5240.5,
+              224.0,
+              5227.5
+            ],
+            "entity": "resourcefulbees:r74_location_bee",
+            "loaded": true,
+            "support": "minecraft:stone",
+            "head": "minecraft:air",
+            "feet": "minecraft:air",
+            "foot_meta": 0,
+            "liquid_material": false,
+            "liquid_level": -1,
+            "ffd_fluid_block": "minecraft:air",
+            "ffd_fluid_level": -1,
+            "contains_liquid": false,
+            "block_collision_free": true,
+            "entity_collision_free": true,
+            "pool": {
+              "biome": "farmers_future_delight:lukewarm_ocean",
+              "base": [],
+              "effective": [
+                [
+                  "resourcefulbees:r74_location_bee",
+                  53,
+                  2,
+                  4
+                ]
+              ],
+              "native_membership": true,
+              "base_after": []
+            },
+            "inserted_before": false,
+            "check_spawn": "DENY",
+            "inserted_after": false
+          },
+          "outside_x_wire": {
+            "pos": [
+              5240,
+              224,
+              5227
+            ],
+            "entity_position": [
+              5240.5,
+              224.0,
+              5227.5
+            ],
+            "entity": "resourcefulbees:r74_location_bee",
+            "loaded": true,
+            "support": "minecraft:stone",
+            "head": "minecraft:air",
+            "feet": "minecraft:redstone_wire",
+            "foot_meta": 0,
+            "liquid_material": false,
+            "liquid_level": -1,
+            "ffd_fluid_block": "minecraft:air",
+            "ffd_fluid_level": -1,
+            "contains_liquid": false,
+            "block_collision_free": true,
+            "entity_collision_free": true,
+            "pool": {
+              "biome": "farmers_future_delight:lukewarm_ocean",
+              "base": [],
+              "effective": [
+                [
+                  "resourcefulbees:r74_location_bee",
+                  53,
+                  2,
+                  4
+                ]
+              ],
+              "native_membership": true,
+              "base_after": []
+            },
+            "inserted_before": false,
+            "check_spawn": "DENY",
+            "inserted_after": false
+          },
+          "outside_y_air": {
+            "pos": [
+              5239,
+              225,
+              5227
+            ],
+            "entity_position": [
+              5239.5,
+              225.0,
+              5227.5
+            ],
+            "entity": "resourcefulbees:r74_location_bee",
+            "loaded": true,
+            "support": "minecraft:stone",
+            "head": "minecraft:air",
+            "feet": "minecraft:air",
+            "foot_meta": 0,
+            "liquid_material": false,
+            "liquid_level": -1,
+            "ffd_fluid_block": "minecraft:air",
+            "ffd_fluid_level": -1,
+            "contains_liquid": false,
+            "block_collision_free": true,
+            "entity_collision_free": true,
+            "pool": {
+              "biome": "farmers_future_delight:lukewarm_ocean",
+              "base": [],
+              "effective": [
+                [
+                  "resourcefulbees:r74_location_bee",
+                  53,
+                  2,
+                  4
+                ]
+              ],
+              "native_membership": true,
+              "base_after": []
+            },
+            "inserted_before": false,
+            "check_spawn": "DENY",
+            "inserted_after": false
+          },
+          "outside_y_wire": {
+            "pos": [
+              5239,
+              225,
+              5227
+            ],
+            "entity_position": [
+              5239.5,
+              225.0,
+              5227.5
+            ],
+            "entity": "resourcefulbees:r74_location_bee",
+            "loaded": true,
+            "support": "minecraft:stone",
+            "head": "minecraft:air",
+            "feet": "minecraft:redstone_wire",
+            "foot_meta": 0,
+            "liquid_material": false,
+            "liquid_level": -1,
+            "ffd_fluid_block": "minecraft:air",
+            "ffd_fluid_level": -1,
+            "contains_liquid": false,
+            "block_collision_free": true,
+            "entity_collision_free": true,
+            "pool": {
+              "biome": "farmers_future_delight:lukewarm_ocean",
+              "base": [],
+              "effective": [
+                [
+                  "resourcefulbees:r74_location_bee",
+                  53,
+                  2,
+                  4
+                ]
+              ],
+              "native_membership": true,
+              "base_after": []
+            },
+            "inserted_before": false,
+            "check_spawn": "DENY",
+            "inserted_after": false
+          },
+          "outside_z_air": {
+            "pos": [
+              5239,
+              224,
+              5228
+            ],
+            "entity_position": [
+              5239.5,
+              224.0,
+              5228.5
+            ],
+            "entity": "resourcefulbees:r74_location_bee",
+            "loaded": true,
+            "support": "minecraft:stone",
+            "head": "minecraft:air",
+            "feet": "minecraft:air",
+            "foot_meta": 0,
+            "liquid_material": false,
+            "liquid_level": -1,
+            "ffd_fluid_block": "minecraft:air",
+            "ffd_fluid_level": -1,
+            "contains_liquid": false,
+            "block_collision_free": true,
+            "entity_collision_free": true,
+            "pool": {
+              "biome": "farmers_future_delight:lukewarm_ocean",
+              "base": [],
+              "effective": [
+                [
+                  "resourcefulbees:r74_location_bee",
+                  53,
+                  2,
+                  4
+                ]
+              ],
+              "native_membership": true,
+              "base_after": []
+            },
+            "inserted_before": false,
+            "check_spawn": "DENY",
+            "inserted_after": false
+          },
+          "outside_z_wire": {
+            "pos": [
+              5239,
+              224,
+              5228
+            ],
+            "entity_position": [
+              5239.5,
+              224.0,
+              5228.5
+            ],
+            "entity": "resourcefulbees:r74_location_bee",
+            "loaded": true,
+            "support": "minecraft:stone",
+            "head": "minecraft:air",
+            "feet": "minecraft:redstone_wire",
+            "foot_meta": 0,
+            "liquid_material": false,
+            "liquid_level": -1,
+            "ffd_fluid_block": "minecraft:air",
+            "ffd_fluid_level": -1,
+            "contains_liquid": false,
+            "block_collision_free": true,
+            "entity_collision_free": true,
+            "pool": {
+              "biome": "farmers_future_delight:lukewarm_ocean",
+              "base": [],
+              "effective": [
+                [
+                  "resourcefulbees:r74_location_bee",
+                  53,
+                  2,
+                  4
+                ]
+              ],
+              "native_membership": true,
+              "base_after": []
+            },
+            "inserted_before": false,
+            "check_spawn": "DENY",
+            "inserted_after": false
+          }
+        }
+      },
+      {
+        "stage": "malformed",
+        "rule": {
+          "type": "resourcefulbees:spawns",
+          "whitelist": "#minecraft:is_overworld",
+          "spawn": {
+            "type": "resourcefulbees:r74_location_bee",
+            "weight": 97,
+            "count": {
+              "type": "minecraft:uniform",
+              "min_inclusive": 2,
+              "max_inclusive": 4
+            }
+          },
+          "spawnPredicate": {
+            "dimension": "minecraft:overworld",
+            "position": {
+              "x": 5240,
+              "y": {
+                "min": 224,
+                "max": 224
+              },
+              "z": 5227
+            },
+            "block": {
+              "blocks": [
+                "minecraft:air"
+              ]
+            },
+            "fluid": {
+              "fluids": {
+                "values": [
+                  "minecraft:empty"
+                ]
+              }
+            }
+          }
+        },
+        "reload": {
+          "command": "/reload",
+          "command_class": "net.minecraft.command.CommandReload",
+          "manager_class": "net.minecraft.server.integrated.IntegratedServerCommandManager",
+          "sender": "rb-r74-location",
+          "feedback_enabled": true,
+          "dispatch_count": 1,
+          "stats": {},
+          "feedback": [
+            {
+              "kind": "literal",
+              "value": "Resourceful Bees kept the previous server resources: Invalid bee spawn modifier r74_fixture:r74_location at D:\\codex\\2026-12-01\\qi-wa\\work\\forge-validation\\run\\rb-active-instance\\client\\saves\\rb112-r74-worldgen\\datapacks\\rb-r74-location\\data\\r74_fixture\\neoforge\\biome_modifier\\r74_location.json: spawnPredicate.fluid.fluids must be a string"
+            }
+          ]
+        },
+        "observations": {
+          "target_air": {
+            "pos": [
+              5239,
+              224,
+              5227
+            ],
+            "entity_position": [
+              5239.5,
+              224.0,
+              5227.5
+            ],
+            "entity": "resourcefulbees:r74_location_bee",
+            "loaded": true,
+            "support": "minecraft:stone",
+            "head": "minecraft:air",
+            "feet": "minecraft:air",
+            "foot_meta": 0,
+            "liquid_material": false,
+            "liquid_level": -1,
+            "ffd_fluid_block": "minecraft:air",
+            "ffd_fluid_level": -1,
+            "contains_liquid": false,
+            "block_collision_free": true,
+            "entity_collision_free": true,
+            "pool": {
+              "biome": "farmers_future_delight:lukewarm_ocean",
+              "base": [],
+              "effective": [
+                [
+                  "resourcefulbees:r74_location_bee",
+                  53,
+                  2,
+                  4
+                ]
+              ],
+              "native_membership": true,
+              "base_after": []
+            },
+            "inserted_before": false,
+            "check_spawn": "DENY",
+            "inserted_after": false
+          },
+          "target_wire": {
+            "pos": [
+              5239,
+              224,
+              5227
+            ],
+            "entity_position": [
+              5239.5,
+              224.0,
+              5227.5
+            ],
+            "entity": "resourcefulbees:r74_location_bee",
+            "loaded": true,
+            "support": "minecraft:stone",
+            "head": "minecraft:air",
+            "feet": "minecraft:redstone_wire",
+            "foot_meta": 0,
+            "liquid_material": false,
+            "liquid_level": -1,
+            "ffd_fluid_block": "minecraft:air",
+            "ffd_fluid_level": -1,
+            "contains_liquid": false,
+            "block_collision_free": true,
+            "entity_collision_free": true,
+            "pool": {
+              "biome": "farmers_future_delight:lukewarm_ocean",
+              "base": [],
+              "effective": [
+                [
+                  "resourcefulbees:r74_location_bee",
+                  53,
+                  2,
+                  4
+                ]
+              ],
+              "native_membership": true,
+              "base_after": []
+            },
+            "inserted_before": false,
+            "check_spawn": "ALLOW",
+            "inserted_after": false
+          },
+          "target_water_source": {
+            "pos": [
+              5239,
+              224,
+              5227
+            ],
+            "entity_position": [
+              5239.5,
+              224.0,
+              5227.5
+            ],
+            "entity": "resourcefulbees:r74_location_bee",
+            "loaded": true,
+            "support": "minecraft:stone",
+            "head": "minecraft:air",
+            "feet": "minecraft:water",
+            "foot_meta": 0,
+            "liquid_material": true,
+            "liquid_level": 0,
+            "ffd_fluid_block": "minecraft:water",
+            "ffd_fluid_level": 0,
+            "contains_liquid": true,
+            "block_collision_free": true,
+            "entity_collision_free": true,
+            "pool": {
+              "biome": "farmers_future_delight:lukewarm_ocean",
+              "base": [],
+              "effective": [
+                [
+                  "resourcefulbees:r74_location_bee",
+                  53,
+                  2,
+                  4
+                ]
+              ],
+              "native_membership": true,
+              "base_after": []
+            },
+            "inserted_before": false,
+            "check_spawn": "DENY",
+            "inserted_after": false
+          },
+          "target_water_flowing": {
+            "pos": [
+              5239,
+              224,
+              5227
+            ],
+            "entity_position": [
+              5239.5,
+              224.0,
+              5227.5
+            ],
+            "entity": "resourcefulbees:r74_location_bee",
+            "loaded": true,
+            "support": "minecraft:stone",
+            "head": "minecraft:air",
+            "feet": "minecraft:flowing_water",
+            "foot_meta": 3,
+            "liquid_material": true,
+            "liquid_level": 3,
+            "ffd_fluid_block": "minecraft:flowing_water",
+            "ffd_fluid_level": 3,
+            "contains_liquid": true,
+            "block_collision_free": true,
+            "entity_collision_free": true,
+            "pool": {
+              "biome": "farmers_future_delight:lukewarm_ocean",
+              "base": [],
+              "effective": [
+                [
+                  "resourcefulbees:r74_location_bee",
+                  53,
+                  2,
+                  4
+                ]
+              ],
+              "native_membership": true,
+              "base_after": []
+            },
+            "inserted_before": false,
+            "check_spawn": "DENY",
+            "inserted_after": false
+          },
+          "outside_x_air": {
+            "pos": [
+              5240,
+              224,
+              5227
+            ],
+            "entity_position": [
+              5240.5,
+              224.0,
+              5227.5
+            ],
+            "entity": "resourcefulbees:r74_location_bee",
+            "loaded": true,
+            "support": "minecraft:stone",
+            "head": "minecraft:air",
+            "feet": "minecraft:air",
+            "foot_meta": 0,
+            "liquid_material": false,
+            "liquid_level": -1,
+            "ffd_fluid_block": "minecraft:air",
+            "ffd_fluid_level": -1,
+            "contains_liquid": false,
+            "block_collision_free": true,
+            "entity_collision_free": true,
+            "pool": {
+              "biome": "farmers_future_delight:lukewarm_ocean",
+              "base": [],
+              "effective": [
+                [
+                  "resourcefulbees:r74_location_bee",
+                  53,
+                  2,
+                  4
+                ]
+              ],
+              "native_membership": true,
+              "base_after": []
+            },
+            "inserted_before": false,
+            "check_spawn": "DENY",
+            "inserted_after": false
+          },
+          "outside_x_wire": {
+            "pos": [
+              5240,
+              224,
+              5227
+            ],
+            "entity_position": [
+              5240.5,
+              224.0,
+              5227.5
+            ],
+            "entity": "resourcefulbees:r74_location_bee",
+            "loaded": true,
+            "support": "minecraft:stone",
+            "head": "minecraft:air",
+            "feet": "minecraft:redstone_wire",
+            "foot_meta": 0,
+            "liquid_material": false,
+            "liquid_level": -1,
+            "ffd_fluid_block": "minecraft:air",
+            "ffd_fluid_level": -1,
+            "contains_liquid": false,
+            "block_collision_free": true,
+            "entity_collision_free": true,
+            "pool": {
+              "biome": "farmers_future_delight:lukewarm_ocean",
+              "base": [],
+              "effective": [
+                [
+                  "resourcefulbees:r74_location_bee",
+                  53,
+                  2,
+                  4
+                ]
+              ],
+              "native_membership": true,
+              "base_after": []
+            },
+            "inserted_before": false,
+            "check_spawn": "DENY",
+            "inserted_after": false
+          },
+          "outside_y_air": {
+            "pos": [
+              5239,
+              225,
+              5227
+            ],
+            "entity_position": [
+              5239.5,
+              225.0,
+              5227.5
+            ],
+            "entity": "resourcefulbees:r74_location_bee",
+            "loaded": true,
+            "support": "minecraft:stone",
+            "head": "minecraft:air",
+            "feet": "minecraft:air",
+            "foot_meta": 0,
+            "liquid_material": false,
+            "liquid_level": -1,
+            "ffd_fluid_block": "minecraft:air",
+            "ffd_fluid_level": -1,
+            "contains_liquid": false,
+            "block_collision_free": true,
+            "entity_collision_free": true,
+            "pool": {
+              "biome": "farmers_future_delight:lukewarm_ocean",
+              "base": [],
+              "effective": [
+                [
+                  "resourcefulbees:r74_location_bee",
+                  53,
+                  2,
+                  4
+                ]
+              ],
+              "native_membership": true,
+              "base_after": []
+            },
+            "inserted_before": false,
+            "check_spawn": "DENY",
+            "inserted_after": false
+          },
+          "outside_y_wire": {
+            "pos": [
+              5239,
+              225,
+              5227
+            ],
+            "entity_position": [
+              5239.5,
+              225.0,
+              5227.5
+            ],
+            "entity": "resourcefulbees:r74_location_bee",
+            "loaded": true,
+            "support": "minecraft:stone",
+            "head": "minecraft:air",
+            "feet": "minecraft:redstone_wire",
+            "foot_meta": 0,
+            "liquid_material": false,
+            "liquid_level": -1,
+            "ffd_fluid_block": "minecraft:air",
+            "ffd_fluid_level": -1,
+            "contains_liquid": false,
+            "block_collision_free": true,
+            "entity_collision_free": true,
+            "pool": {
+              "biome": "farmers_future_delight:lukewarm_ocean",
+              "base": [],
+              "effective": [
+                [
+                  "resourcefulbees:r74_location_bee",
+                  53,
+                  2,
+                  4
+                ]
+              ],
+              "native_membership": true,
+              "base_after": []
+            },
+            "inserted_before": false,
+            "check_spawn": "DENY",
+            "inserted_after": false
+          },
+          "outside_z_air": {
+            "pos": [
+              5239,
+              224,
+              5228
+            ],
+            "entity_position": [
+              5239.5,
+              224.0,
+              5228.5
+            ],
+            "entity": "resourcefulbees:r74_location_bee",
+            "loaded": true,
+            "support": "minecraft:stone",
+            "head": "minecraft:air",
+            "feet": "minecraft:air",
+            "foot_meta": 0,
+            "liquid_material": false,
+            "liquid_level": -1,
+            "ffd_fluid_block": "minecraft:air",
+            "ffd_fluid_level": -1,
+            "contains_liquid": false,
+            "block_collision_free": true,
+            "entity_collision_free": true,
+            "pool": {
+              "biome": "farmers_future_delight:lukewarm_ocean",
+              "base": [],
+              "effective": [
+                [
+                  "resourcefulbees:r74_location_bee",
+                  53,
+                  2,
+                  4
+                ]
+              ],
+              "native_membership": true,
+              "base_after": []
+            },
+            "inserted_before": false,
+            "check_spawn": "DENY",
+            "inserted_after": false
+          },
+          "outside_z_wire": {
+            "pos": [
+              5239,
+              224,
+              5228
+            ],
+            "entity_position": [
+              5239.5,
+              224.0,
+              5228.5
+            ],
+            "entity": "resourcefulbees:r74_location_bee",
+            "loaded": true,
+            "support": "minecraft:stone",
+            "head": "minecraft:air",
+            "feet": "minecraft:redstone_wire",
+            "foot_meta": 0,
+            "liquid_material": false,
+            "liquid_level": -1,
+            "ffd_fluid_block": "minecraft:air",
+            "ffd_fluid_level": -1,
+            "contains_liquid": false,
+            "block_collision_free": true,
+            "entity_collision_free": true,
+            "pool": {
+              "biome": "farmers_future_delight:lukewarm_ocean",
+              "base": [],
+              "effective": [
+                [
+                  "resourcefulbees:r74_location_bee",
+                  53,
+                  2,
+                  4
+                ]
+              ],
+              "native_membership": true,
+              "base_after": []
+            },
+            "inserted_before": false,
+            "check_spawn": "DENY",
+            "inserted_after": false
+          }
+        }
+      },
+      {
+        "stage": "repaired",
+        "rule": {
+          "type": "resourcefulbees:spawns",
+          "whitelist": "#minecraft:is_overworld",
+          "spawn": {
+            "type": "resourcefulbees:r74_location_bee",
+            "weight": 37,
+            "count": {
+              "type": "minecraft:uniform",
+              "min_inclusive": 2,
+              "max_inclusive": 4
+            }
+          },
+          "spawnPredicate": {
+            "dimension": "minecraft:overworld",
+            "position": {
+              "x": 5239,
+              "y": {
+                "min": 224,
+                "max": 224
+              },
+              "z": 5227
+            },
+            "block": {
+              "blocks": [
+                "minecraft:air"
+              ]
+            },
+            "fluid": {
+              "fluids": "#r74_fixture:dry"
+            }
+          }
+        },
+        "reload": {
+          "command": "/reload",
+          "command_class": "net.minecraft.command.CommandReload",
+          "manager_class": "net.minecraft.server.integrated.IntegratedServerCommandManager",
+          "sender": "rb-r74-location",
+          "feedback_enabled": true,
+          "dispatch_count": 1,
+          "stats": {
+            "AFFECTED_ENTITIES": 1,
+            "SUCCESS_COUNT": 1
+          },
+          "feedback": [
+            {
+              "kind": "translation",
+              "value": "commands.reload.success"
+            }
+          ]
+        },
+        "observations": {
+          "target_air": {
+            "pos": [
+              5239,
+              224,
+              5227
+            ],
+            "entity_position": [
+              5239.5,
+              224.0,
+              5227.5
+            ],
+            "entity": "resourcefulbees:r74_location_bee",
+            "loaded": true,
+            "support": "minecraft:stone",
+            "head": "minecraft:air",
+            "feet": "minecraft:air",
+            "foot_meta": 0,
+            "liquid_material": false,
+            "liquid_level": -1,
+            "ffd_fluid_block": "minecraft:air",
+            "ffd_fluid_level": -1,
+            "contains_liquid": false,
+            "block_collision_free": true,
+            "entity_collision_free": true,
+            "pool": {
+              "biome": "farmers_future_delight:lukewarm_ocean",
+              "base": [],
+              "effective": [
+                [
+                  "resourcefulbees:r74_location_bee",
+                  37,
+                  2,
+                  4
+                ]
+              ],
+              "native_membership": true,
+              "base_after": []
+            },
+            "inserted_before": false,
+            "check_spawn": "ALLOW",
+            "inserted_after": false
+          },
+          "target_wire": {
+            "pos": [
+              5239,
+              224,
+              5227
+            ],
+            "entity_position": [
+              5239.5,
+              224.0,
+              5227.5
+            ],
+            "entity": "resourcefulbees:r74_location_bee",
+            "loaded": true,
+            "support": "minecraft:stone",
+            "head": "minecraft:air",
+            "feet": "minecraft:redstone_wire",
+            "foot_meta": 0,
+            "liquid_material": false,
+            "liquid_level": -1,
+            "ffd_fluid_block": "minecraft:air",
+            "ffd_fluid_level": -1,
+            "contains_liquid": false,
+            "block_collision_free": true,
+            "entity_collision_free": true,
+            "pool": {
+              "biome": "farmers_future_delight:lukewarm_ocean",
+              "base": [],
+              "effective": [
+                [
+                  "resourcefulbees:r74_location_bee",
+                  37,
+                  2,
+                  4
+                ]
+              ],
+              "native_membership": true,
+              "base_after": []
+            },
+            "inserted_before": false,
+            "check_spawn": "DENY",
+            "inserted_after": false
+          },
+          "target_water_source": {
+            "pos": [
+              5239,
+              224,
+              5227
+            ],
+            "entity_position": [
+              5239.5,
+              224.0,
+              5227.5
+            ],
+            "entity": "resourcefulbees:r74_location_bee",
+            "loaded": true,
+            "support": "minecraft:stone",
+            "head": "minecraft:air",
+            "feet": "minecraft:water",
+            "foot_meta": 0,
+            "liquid_material": true,
+            "liquid_level": 0,
+            "ffd_fluid_block": "minecraft:water",
+            "ffd_fluid_level": 0,
+            "contains_liquid": true,
+            "block_collision_free": true,
+            "entity_collision_free": true,
+            "pool": {
+              "biome": "farmers_future_delight:lukewarm_ocean",
+              "base": [],
+              "effective": [
+                [
+                  "resourcefulbees:r74_location_bee",
+                  37,
+                  2,
+                  4
+                ]
+              ],
+              "native_membership": true,
+              "base_after": []
+            },
+            "inserted_before": false,
+            "check_spawn": "DENY",
+            "inserted_after": false
+          },
+          "target_water_flowing": {
+            "pos": [
+              5239,
+              224,
+              5227
+            ],
+            "entity_position": [
+              5239.5,
+              224.0,
+              5227.5
+            ],
+            "entity": "resourcefulbees:r74_location_bee",
+            "loaded": true,
+            "support": "minecraft:stone",
+            "head": "minecraft:air",
+            "feet": "minecraft:flowing_water",
+            "foot_meta": 3,
+            "liquid_material": true,
+            "liquid_level": 3,
+            "ffd_fluid_block": "minecraft:flowing_water",
+            "ffd_fluid_level": 3,
+            "contains_liquid": true,
+            "block_collision_free": true,
+            "entity_collision_free": true,
+            "pool": {
+              "biome": "farmers_future_delight:lukewarm_ocean",
+              "base": [],
+              "effective": [
+                [
+                  "resourcefulbees:r74_location_bee",
+                  37,
+                  2,
+                  4
+                ]
+              ],
+              "native_membership": true,
+              "base_after": []
+            },
+            "inserted_before": false,
+            "check_spawn": "DENY",
+            "inserted_after": false
+          },
+          "outside_x_air": {
+            "pos": [
+              5240,
+              224,
+              5227
+            ],
+            "entity_position": [
+              5240.5,
+              224.0,
+              5227.5
+            ],
+            "entity": "resourcefulbees:r74_location_bee",
+            "loaded": true,
+            "support": "minecraft:stone",
+            "head": "minecraft:air",
+            "feet": "minecraft:air",
+            "foot_meta": 0,
+            "liquid_material": false,
+            "liquid_level": -1,
+            "ffd_fluid_block": "minecraft:air",
+            "ffd_fluid_level": -1,
+            "contains_liquid": false,
+            "block_collision_free": true,
+            "entity_collision_free": true,
+            "pool": {
+              "biome": "farmers_future_delight:lukewarm_ocean",
+              "base": [],
+              "effective": [
+                [
+                  "resourcefulbees:r74_location_bee",
+                  37,
+                  2,
+                  4
+                ]
+              ],
+              "native_membership": true,
+              "base_after": []
+            },
+            "inserted_before": false,
+            "check_spawn": "DENY",
+            "inserted_after": false
+          },
+          "outside_x_wire": {
+            "pos": [
+              5240,
+              224,
+              5227
+            ],
+            "entity_position": [
+              5240.5,
+              224.0,
+              5227.5
+            ],
+            "entity": "resourcefulbees:r74_location_bee",
+            "loaded": true,
+            "support": "minecraft:stone",
+            "head": "minecraft:air",
+            "feet": "minecraft:redstone_wire",
+            "foot_meta": 0,
+            "liquid_material": false,
+            "liquid_level": -1,
+            "ffd_fluid_block": "minecraft:air",
+            "ffd_fluid_level": -1,
+            "contains_liquid": false,
+            "block_collision_free": true,
+            "entity_collision_free": true,
+            "pool": {
+              "biome": "farmers_future_delight:lukewarm_ocean",
+              "base": [],
+              "effective": [
+                [
+                  "resourcefulbees:r74_location_bee",
+                  37,
+                  2,
+                  4
+                ]
+              ],
+              "native_membership": true,
+              "base_after": []
+            },
+            "inserted_before": false,
+            "check_spawn": "DENY",
+            "inserted_after": false
+          },
+          "outside_y_air": {
+            "pos": [
+              5239,
+              225,
+              5227
+            ],
+            "entity_position": [
+              5239.5,
+              225.0,
+              5227.5
+            ],
+            "entity": "resourcefulbees:r74_location_bee",
+            "loaded": true,
+            "support": "minecraft:stone",
+            "head": "minecraft:air",
+            "feet": "minecraft:air",
+            "foot_meta": 0,
+            "liquid_material": false,
+            "liquid_level": -1,
+            "ffd_fluid_block": "minecraft:air",
+            "ffd_fluid_level": -1,
+            "contains_liquid": false,
+            "block_collision_free": true,
+            "entity_collision_free": true,
+            "pool": {
+              "biome": "farmers_future_delight:lukewarm_ocean",
+              "base": [],
+              "effective": [
+                [
+                  "resourcefulbees:r74_location_bee",
+                  37,
+                  2,
+                  4
+                ]
+              ],
+              "native_membership": true,
+              "base_after": []
+            },
+            "inserted_before": false,
+            "check_spawn": "DENY",
+            "inserted_after": false
+          },
+          "outside_y_wire": {
+            "pos": [
+              5239,
+              225,
+              5227
+            ],
+            "entity_position": [
+              5239.5,
+              225.0,
+              5227.5
+            ],
+            "entity": "resourcefulbees:r74_location_bee",
+            "loaded": true,
+            "support": "minecraft:stone",
+            "head": "minecraft:air",
+            "feet": "minecraft:redstone_wire",
+            "foot_meta": 0,
+            "liquid_material": false,
+            "liquid_level": -1,
+            "ffd_fluid_block": "minecraft:air",
+            "ffd_fluid_level": -1,
+            "contains_liquid": false,
+            "block_collision_free": true,
+            "entity_collision_free": true,
+            "pool": {
+              "biome": "farmers_future_delight:lukewarm_ocean",
+              "base": [],
+              "effective": [
+                [
+                  "resourcefulbees:r74_location_bee",
+                  37,
+                  2,
+                  4
+                ]
+              ],
+              "native_membership": true,
+              "base_after": []
+            },
+            "inserted_before": false,
+            "check_spawn": "DENY",
+            "inserted_after": false
+          },
+          "outside_z_air": {
+            "pos": [
+              5239,
+              224,
+              5228
+            ],
+            "entity_position": [
+              5239.5,
+              224.0,
+              5228.5
+            ],
+            "entity": "resourcefulbees:r74_location_bee",
+            "loaded": true,
+            "support": "minecraft:stone",
+            "head": "minecraft:air",
+            "feet": "minecraft:air",
+            "foot_meta": 0,
+            "liquid_material": false,
+            "liquid_level": -1,
+            "ffd_fluid_block": "minecraft:air",
+            "ffd_fluid_level": -1,
+            "contains_liquid": false,
+            "block_collision_free": true,
+            "entity_collision_free": true,
+            "pool": {
+              "biome": "farmers_future_delight:lukewarm_ocean",
+              "base": [],
+              "effective": [
+                [
+                  "resourcefulbees:r74_location_bee",
+                  37,
+                  2,
+                  4
+                ]
+              ],
+              "native_membership": true,
+              "base_after": []
+            },
+            "inserted_before": false,
+            "check_spawn": "DENY",
+            "inserted_after": false
+          },
+          "outside_z_wire": {
+            "pos": [
+              5239,
+              224,
+              5228
+            ],
+            "entity_position": [
+              5239.5,
+              224.0,
+              5228.5
+            ],
+            "entity": "resourcefulbees:r74_location_bee",
+            "loaded": true,
+            "support": "minecraft:stone",
+            "head": "minecraft:air",
+            "feet": "minecraft:redstone_wire",
+            "foot_meta": 0,
+            "liquid_material": false,
+            "liquid_level": -1,
+            "ffd_fluid_block": "minecraft:air",
+            "ffd_fluid_level": -1,
+            "contains_liquid": false,
+            "block_collision_free": true,
+            "entity_collision_free": true,
+            "pool": {
+              "biome": "farmers_future_delight:lukewarm_ocean",
+              "base": [],
+              "effective": [
+                [
+                  "resourcefulbees:r74_location_bee",
+                  37,
+                  2,
+                  4
+                ]
+              ],
+              "native_membership": true,
+              "base_after": []
+            },
+            "inserted_before": false,
+            "check_spawn": "DENY",
+            "inserted_after": false
+          }
+        }
+      }
+    ]
+  }
+}

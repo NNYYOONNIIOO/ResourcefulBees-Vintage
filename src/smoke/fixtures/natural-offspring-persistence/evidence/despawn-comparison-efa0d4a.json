@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "environment": {
+    "forge": "14.23.5.2859",
+    "java": "1.8.0_202",
+    "ffd_curse_file": 9963505,
+    "inputs_sha256": {
+      "forge_installer": "dbba1cd1bf34a4b82148bac50a6150f63ffcb2d5dc7d88a0508c27fdcff15b76",
+      "private_launcher": "7de97e7699830251e64e43cb5dd36f4b06bdb6154c7fce65ea1f0e0bca083c21",
+      "java_executable": "c2d63ebea9083233fd24d0b6f149655311592b17bff684e252b8e73b14809f47"
+    }
+  },
+  "run_args": [
+    "--controls",
+    "--despawn"
+  ],
+  "junit": {
+    "tests": 468,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "build": {
+    "path": "D:\\codex\\2026-12-01\\qi-wa\\work\\forge-validation\\despawn-fixed-build-4.log",
+    "sha256": "0db8be4464deffeb89b46d959e100364bb9628838db616ec282541ca67d7bfe7"
+  },
+  "artifact_sha256_after_fix": {
+    "resourcefulbees-port.jar": "8dc69cfd9fe893c1112016dcde9ae5fc911ee41c8ae51bf171e3bd98a3bea248",
+    "farmers-future-delight-9963505.jar": "53ee00500a91a529c0fcab499cc04d0b1dc1c1f99b0ee6ab23467644577e6f59",
+    "rb-natural-offspring-persistence-probe.jar": "5aa5795e9aeef494a3147dc1be7ea40ac7dd4ee20d7a9cbe1dfcdcca6f665522"
+  },
+  "before": {
+    "commit": "486a4f482c2f010308ff26995c069a4afcd3f97d",
+    "jar_sha256": "26cc5053170f5bccf78ad9662c9c576306c7970b18f585025d18af689214434f",
+    "probe_sha256": "5aa5795e9aeef494a3147dc1be7ea40ac7dd4ee20d7a9cbe1dfcdcca6f665522",
+    "receipt": {
+      "path": "D:\\codex\\2026-12-01\\qi-wa\\work\\forge-validation\\despawn-same-probe-old\\verified-results.json",
+      "sha256": "c6170d0ddbdb3a9f54c40dfe4d8bbb845aee457fc8148c6a56faf65f269bc5c4"
+    },
+    "pid": 44540,
+    "jvm_exit": 0,
+    "phase_sha256": {
+      "spec.json": "e15acc1a1c2941e5d0d142b2d0fe5f8d64076e1192f67804d017df886a2ac4b2",
+      "client.log": "bedb592f5cec5be90d4741fcf94e1dfe929e6274d31c1e286cb6ec461b83e58d",
+      "desktop.txt": "416801db4ff0d79482579f6468231452adff7f87f9aba7449118a62d02d14901",
+      "offspring-persistence-write.json": "73d659dadba8ac9dc29872f507bce77ac6a6bbb7c49d2442f3c594fa8675ae8e"
+    },
+    "failure": "java.lang.IllegalStateException: wild_beyond_128: removed=false, idle=0"
+  },
+  "after": {
+    "commit": "efa0d4a6389f0fdfeb7e32ad1d8783f965f195ea",
+    "receipt": {
+      "path": "D:\\codex\\2026-12-01\\qi-wa\\work\\forge-validation\\despawn-same-probe-new\\verified-results.json",
+      "sha256": "b050b9bc8ed68b4f09dd982cbbb5c37c11c17a67d4bffd6836ad5f5ca8c241ca"
+    },
+    "despawn_observations": {
+      "boundaries": {
+        "wild_at_128": true,
+        "wild_beyond_128": true,
+        "wild_at_32": true,
+        "wild_within_32": true,
+        "idle_at_600": true,
+        "idle_601_hit": true,
+        "idle_601_miss": true,
+        "persistent": true,
+        "riding": true,
+        "dismounted": true,
+        "leashed": true,
+        "leashed_within_32": true,
+        "unleashed": true,
+        "ffd_native": true,
+        "forge_deny": true
+      },
+      "removedByTick": true,
+      "removalWorldTicks": 1,
+      "removalEntityTicks": 1
+    },
+    "world_unchanged_between_phases": true,
+    "natural_hatch_elapsed_world_ticks": 59,
+    "phases": {
+      "write": {
+        "pid": 26512,
+        "jvm_exit": 0,
+        "phase_sha256": {
+          "spec.json": "858942d722d25c0c513e50acad22eec7083a14a16a7c2cb31a8fa8dc59f0d927",
+          "client.log": "f8a6e46b0d1a5d459d7f9b6c656947338763655d4e95d727c5f91836049de052",
+          "desktop.txt": "15212420c244bed9f2866915507366cbba1586b6f144fe3beea43538808c79fd",
+          "offspring-persistence-write.json": "7f247f241b8fced4f6f59fffac661d97f8123d78edbb072779b0d9017e1acb84"
+        },
+        "client_feeds": {
+          "loveWither": 12,
+          "partialCoal": 3
+        },
+        "integrated_server_stopped": true
+      },
+      "reopen": {
+        "pid": 37092,
+        "jvm_exit": 0,
+        "phase_sha256": {
+          "spec.json": "b1614879c856503be277022114a2a1e27539baf10f160416382999b874c7f098",
+          "client.log": "7fd9d880b150b9b80d693e7221b64e2e5ed9dfe50ceffca46309f6ce88b11ca2",
+          "desktop.txt": "5757cc6ee9eb79575202608d6f682fffaead63bae44076358f56761b6764d449",
+          "offspring-persistence-reopen.json": "8992cb017b68a67ff9c812edd629541a66bd86aa302e84fd1bbb2cc932a9b0d1"
+        },
+        "client_feeds": {
+          "loveWither": 12,
+          "partialCoal": 3
+        },
+        "integrated_server_stopped": true
+      }
+    }
+  }
+}

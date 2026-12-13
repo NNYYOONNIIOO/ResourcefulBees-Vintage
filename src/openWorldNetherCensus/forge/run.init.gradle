@@ -1,0 +1,38 @@
+// Opt-in probe only. Recompile the frozen scout unchanged alongside its census consumer.
+gradle.projectsEvaluated {
+    def p = gradle.rootProject
+    if (!p.hasProperty('portWorkDir')) throw new GradleException('Set external -PportWorkDir')
+    def repo = p.projectDir.canonicalFile.toPath()
+    def work = p.file(p.property('portWorkDir')).canonicalFile.toPath()
+    if (repo.startsWith(work) || work.startsWith(repo)) throw new GradleException('Use separate build scratch')
+
+    File output = new File(p.buildDir, 'open-world-nether-census')
+    def compiled = p.tasks.create('compileOpenWorldNetherCensus', JavaCompile) {
+        dependsOn p.tasks.classes, p.tasks.verifyFfdMapping
+        source p.fileTree('src/openWorldNetherCensus/forge/java') { include '**/*.java' }
+        source p.fileTree('src/openWorldNetherSmoke/java') { include '**/*.java' }
+        classpath = p.sourceSets.main.runtimeClasspath
+        destinationDir = new File(output, 'classes')
+        sourceCompatibility = targetCompatibility = '1.8'
+        options.encoding = 'UTF-8'
+    }
+    def probe = p.tasks.create('openWorldNetherCensusJar', Jar) {
+        dependsOn compiled
+        from compiled.destinationDir
+        destinationDir = output
+        archiveName = 'rb-open-world-nether-census.jar'
+        manifest.attributes('Premain-Class': 'com.teamresourceful.resourcefulbees.smoke.openworldnether.launch.NetherCensusAgent')
+    }
+    def renameJar = p.buildscript.classLoader.loadClass('net.minecraftforge.gradle.userdev.tasks.RenameJar')
+    def mcpToSrg = p.tasks.getByName('createMcpToSrg')
+    p.tasks.create('openWorldNetherCensusSrgProbeJar', renameJar) {
+        group = 'verification'
+        description = 'Compile and reobfuscate the standalone Forge/FFD Nether natural nest census.'
+        dependsOn probe, mcpToSrg
+        input probe.archivePath
+        mappings mcpToSrg.outputs.files.singleFile
+        setOutput(new File(output, 'srg/rb-open-world-nether-census.jar'))
+        setClasspath(p.sourceSets.main.output + p.sourceSets.main.compileClasspath)
+        setArgs(['--in-jar', '{input}', '--out-jar', '{output}', '--srg-in', '{mappings}', '--live'])
+    }
+}

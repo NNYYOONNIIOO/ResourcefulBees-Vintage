@@ -1,0 +1,37 @@
+{
+  "schema": "rb-r75-honey-fall-receipt/v1",
+  "run": "f3e7b9f8e0d54912b2939b862bdc216e",
+  "sha256": {
+    "installer": "dbba1cd1bf34a4b82148bac50a6150f63ffcb2d5dc7d88a0508c27fdcff15b76",
+    "port": "aa5c1e38d32ee5524351a8293b77587ac9056395e5e7d642e5ec721e36edc46f",
+    "ffd": "6bf5dce03cca58b9e0a448df329a9401f6b4215b639010e700634f2099e31b76",
+    "probe": "311783500de2925e9400f4ff36795cdda773d6cd3d4d2cb952beafd4a683b4a3"
+  },
+  "status": "PASS",
+  "error": null,
+  "launch_attempted": true,
+  "exit_code": 0,
+  "child_exit_confirmed": true,
+  "inputs_unchanged": true,
+  "publication_failed": false,
+  "java_version": "java version \"1.8.0_202\"",
+  "desktop_witness": "Input desktop: Default; private child desktop: WinSta0\\RBJeiSmoke-f0f008240d4b4edab516dd7e46635e2f\r\nPrivate child PID: 26244\r\nPrivate child exit: 0\r\n",
+  "trace": {
+    "file": "r75-honey-fall-ffd171-r76-20261209-01-trace.json",
+    "sha256": "7a0515fdc5245d9e610da48fd7b089c6d2ab99514653683a3bed3b04b78ef789"
+  },
+  "pid": 26244,
+  "save_sha256": {
+    "level.dat": "3b3a39677b65afc49d27f1beeb17ae6e7989c7c578ae82617f2c5d4119bcbb18",
+    "region/r.-1.-1.mca": "825689b8b115ba9b2bd1a73dccfe1e421cb35228725795c1da0e096e77e4b010",
+    "region/r.-1.0.mca": "d9ab059056ea417bdc3dff091ecaf29a8990c25e5dcafc6d50426230791f31e0",
+    "region/r.-1.1.mca": "2aac0bb0428a11bbd41149677ca6ac62c48e9e02ad0e70fd5f4e121379feecb7",
+    "region/r.-2.0.mca": "872bf4f2a6ea4786767103566798cd0ba5e122ca20c7fcefc2f8918298524eff",
+    "region/r.-2.1.mca": "7e00a796d20a7e72577a42ac8e3c7afa1108304736578ba93cc8a3f582ed118d",
+    "region/r.-3.0.mca": "6bf783f8fb304d4e41fa18404a95cb96727bd57985dff6df15a46c3f6fee30c7",
+    "region/r.-3.1.mca": "4487c09d925b5c8a350fbe8a65c5a6369c4763dacc5d293796b351b8283eb8b7",
+    "region/r.-4.0.mca": "1d97cfa3db9179272b01014e5b3c491f947c5cd29e647316a679324373481702",
+    "region/r.-4.1.mca": "7e539b5d2478f3a79b9171baea225261a40580df479f543e4e7e7f127ab3942b"
+  },
+  "disposition": "discard_after_receipt"
+}

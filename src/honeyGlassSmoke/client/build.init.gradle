@@ -1,0 +1,24 @@
+// Build only a disposable client mod; never stage it into the production package.
+gradle.projectsEvaluated {
+    def p = gradle.rootProject
+    def compile = p.tasks.create('compileHoneyGlassClientSmoke', JavaCompile) {
+        dependsOn p.tasks.classes
+        source p.fileTree('src/honeyGlassSmoke/client/java') { include '**/*.java' }
+        classpath = p.sourceSets.main.runtimeClasspath
+        destinationDir = new File(p.buildDir, 'honey-glass-client-classes')
+        sourceCompatibility = targetCompatibility = '1.8'
+        options.encoding = 'UTF-8'
+    }
+    def jar = p.tasks.create('honeyGlassClientProbeJar', Jar) {
+        dependsOn compile
+        from compile.destinationDir
+        destinationDir = new File(p.buildDir, 'honey-glass-smoke')
+        archiveName = 'honey-glass-client-probe.jar'
+    }
+    def reobf = p.extensions.getByName('reobf').create('honeyGlassClientProbeJar')
+    def mappings = p.tasks.getByName('createMcpToSrg')
+    reobf.dependsOn jar, mappings
+    reobf.setInput(jar.archivePath)
+    reobf.setMappings(mappings.output)
+    reobf.setClasspath(p.sourceSets.main.runtimeClasspath)
+}

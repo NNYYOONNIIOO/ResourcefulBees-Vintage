@@ -1,0 +1,31 @@
+// Opt-in breeder feed matrix. Use only a fresh external game directory on a non-input desktop.
+gradle.projectsEvaluated {
+    def p = gradle.rootProject
+    File scratch = p.file(p.property('portWorkDir')).canonicalFile
+    if (p.projectDir.canonicalFile.toPath().startsWith(scratch.toPath()) || scratch.toPath().startsWith(p.projectDir.canonicalFile.toPath())) {
+        throw new GradleException('Use a fresh external -PportWorkDir for the breeder feed smoke')
+    }
+    File runDir = new File(scratch, 'run/client')
+    File result = new File(runDir, 'breeder-feed-result.txt')
+    def source = p.sourceSets.create('breederFeedSmoke') {
+        java.srcDir('src/breederFeedSmoke/java')
+        compileClasspath += p.sourceSets.main.output + p.configurations.compileClasspath
+    }
+    p.tasks.withType(JavaExec).all { JavaExec launch ->
+        if (launch.name != 'runClient') return
+        gradle.taskGraph.whenReady { graph ->
+            if (graph.hasTask(launch) && (runDir.canonicalFile != runDir || (runDir.exists() && runDir.listFiles()?.length != 0))) {
+                throw new GradleException('The breeder feed smoke requires an unused client directory')
+            }
+        }
+        launch.dependsOn p.tasks.getByName(source.classesTaskName)
+        launch.doFirst { launch.classpath += source.output }
+        launch.doLast {
+            File evidence = new File(runDir, 'breeder-feed-evidence.txt')
+            if (!result.isFile() || result.getText('UTF-8').trim() != 'PASS'
+                    || !evidence.isFile() || !evidence.getText('UTF-8').contains('PASS BREEDER_FEED_MATRIX 21 cases + 3 natural-tick controls')) {
+                throw new GradleException(result.isFile() ? result.getText('UTF-8').trim() : 'Missing breeder feed smoke result')
+            }
+        }
+    }
+}

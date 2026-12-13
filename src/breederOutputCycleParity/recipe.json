@@ -1,0 +1,18 @@
+{
+  "type": "resourcefulbees:breeder",
+  "time": 100,
+  "optional": "minecraft:prismarine_shard",
+  "parent1": {
+    "parent": "minecraft:coal",
+    "feedItems": "minecraft:paper",
+    "feedAmount": 2,
+    "returnItem": {"id": "minecraft:iron_ingot"}
+  },
+  "parent2": {
+    "parent": "minecraft:clay_ball",
+    "feedItems": "minecraft:flint",
+    "feedAmount": 2,
+    "returnItem": {"id": "minecraft:glass_bottle", "components": {"minecraft:repair_cost": 0}}
+  },
+  "outputs": [{"child": {"id": "minecraft:diamond"}, "chance": 1.0, "weight": 1}]
+}

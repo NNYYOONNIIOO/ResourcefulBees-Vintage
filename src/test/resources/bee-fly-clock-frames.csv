@@ -1,0 +1,27 @@
+# frame,bee,entity ticks,partial tick,26.3 fly seconds,26.3 left wing Z degrees
+# Entity c is a fresh instance reusing a's identity fields, not a reset of a's clock.
+a-first,a,12,0.25,0,35
+a-next,a,12,0.75,0.025,17.5
+b-first,b,146,0.5,0,35
+a-repeat,a,12,0.75,0.025,17.5
+b-next,b,147,0,0.025,17.5
+a-before-loop,a,62,0.75,2.525,-17.5
+a-over-loop,a,63,0.75,0,35
+a-after-loop,a,64,0.25,0.025,17.5
+b-exact-end,b,197,0.5,0,35
+b-after-loop,b,198,0,0.025,17.5
+a-missed-two-loops,a,171,0.25,0,35
+a-after-gap,a,172,0.25,0.05,0
+a-fixed-partial,a,172,1,0.05,0
+a-resume,a,172,0.75,0.075,-17.5
+a-rewind-fraction,a,172,0.5,0.0625,-8.75
+a-rewind-one-tick,a,171,0.75,0.075,-17.5
+a-rewind-large,a,169,0.25,0.075,-17.5
+a-advance-after-jump,a,169,0.75,0.1,-35
+replacement-first,c,169,0.75,0,35
+replacement-next,c,170,0.25,0.025,17.5
+b-resume,b,198,0.5,0.05,0
+replacement-loop,c,222,0.5,0,35
+replacement-rewind,c,222,0.25,off,0
+replacement-restart,c,222,0.75,0,35
+replacement-forward,c,223,0.25,0.025,17.5

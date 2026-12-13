@@ -1,0 +1,6 @@
+{
+  "resourcefulbees:bottle/v1": {
+    "color": "#C9892B",
+    "food": {"hunger": 4, "saturation": 0.6, "canAlwaysEat": true, "consumeSeconds": 1.25}
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "resourcefulbees:rendering/v1": {"texture": "ores/coal/coal_bee"},
+  "resourcefulbees:breeding/v1": {
+    "families": [{"parent1": "resourcefulbees:coal_bee", "parent2": "resourcefulbees:beepedia_feed_return_bee"}],
+    "feedItems": "minecraft:poppy",
+    "feedReturnItem": {
+      "id": "minecraft:bone_meal",
+      "count": 7,
+      "components": {
+        "minecraft:repair_cost": 5,
+        "minecraft:custom_data": {"fixture": "feed_return", "Damage": 23}
+      }
+    },
+    "feedAmount": 2
+  }
+}

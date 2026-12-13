@@ -1,0 +1,12 @@
+[
+  {
+    "modid": "resourcefulbees",
+    "name": "Resourceful Bees: Vintage",
+    "description": "Work-in-progress Forge 1.12.2 port of Resourceful Bees 26.3.",
+    "version": "${version}",
+    "mcversion": "1.12.2",
+    "logoFile": "logo.png",
+    "authorList": ["epic.oreo", "ThatGravyBoat", "Dawn Felstar"],
+    "credits": "Original textures by QBert and Joosh. This is an unofficial port."
+  }
+]

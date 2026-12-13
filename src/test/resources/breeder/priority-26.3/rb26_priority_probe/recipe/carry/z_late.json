@@ -1,0 +1,30 @@
+{
+  "type": "resourcefulbees:breeder",
+  "parent1": {
+    "parent": {
+      "neoforge:ingredient_type": "resourcefulbees:bee_jar",
+      "id": "resourcefulbees:coal_bee"
+    },
+    "feedItems": "minecraft:echo_shard",
+    "feedAmount": 1
+  },
+  "parent2": {
+    "parent": {
+      "neoforge:ingredient_type": "resourcefulbees:bee_jar",
+      "id": "resourcefulbees:coal_bee"
+    },
+    "feedItems": "minecraft:echo_shard",
+    "feedAmount": 1
+  },
+  "optional": "resourcefulbees:bee_jar",
+  "time": 100,
+  "outputs": [
+    {
+      "child": {
+        "id": "minecraft:gold_ingot"
+      },
+      "weight": 10,
+      "chance": 1
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+# Stable Forge entity discriminator order. Do not reorder existing entries.
+coal_bee
+beeper_bee
+brown_mushroom_bee
+courier_bee
+crimson_fungus_bee
+diamond_bee
+dragon_bee
+dungeon_bee
+emerald_bee
+ender_bee
+gold_bee
+icy_bee
+iron_bee
+lapis_bee
+nether_quartz_bee
+netherite_bee
+pigman_bee
+red_mushroom_bee
+redstone_bee
+rgbee_bee
+skeleton_bee
+slimy_bee
+warped_fungus_bee
+wither_bee
+zombee_bee
+# Optional bundle IDs stay reserved when their group is disabled.
+kitten_bee
+oreo_bee
+yeti_bee
+abbee_bee
+starry_bee

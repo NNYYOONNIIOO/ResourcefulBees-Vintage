@@ -1,0 +1,51 @@
+# frame,bee,ticks,partial,no_ai,seconds,offset_y,yaw_degrees,pitch_degrees
+# Pinned Resourceful Bees 2.0.1-alpha.1, Minecraft 26.3, GeckoLib 5.5.7; headless Coal bee.
+# Rows are in render order. c is a new object with a's ID and UUID; all other aliases are independent.
+# Set synced NoAI before each render and before the first lazy controller registration for that object.
+# Age is float(ticks + partial), widened for the GeckoLib render ticket; each row is evaluated twice.
+# The real global game partial stays at 0.5; partial=1 holds controller progress, not the actor's life_time.
+# seconds is the bob animation cursor (off = no bob state, even if registered). The two expressions use
+# query.life_time = (age - lowest rendered age of this instance) / 20, not this cursor or absolute age.
+# The unchanged bob bakes to Double.MAX_VALUE seconds. The boundary/overshoot rows cross FLY's finite
+# 2.549999952316284s clip (e starts at 2^-20 ticks to land exactly on it); bob only resets at its start here.
+# Values are raw, composed body snapshots (fly then bob): translate Y in model pixels, +Y up;
+# rotation Y then X in degrees, GeckoLib sign, no base pose, Forge axis flip, or entity/world transform.
+a-first,a,12,0.25,false,0.000000000,1.600000024,-19.999999418,0.000000000
+a-next,a,12,0.75,false,0.025000000,1.582046509,-19.943815990,0.000000000
+b-no-ai-first,b,90,0.25,true,off,0.000000000,0.000000000,-0.000000000
+d-first,d,146,0.5,false,0.000000000,1.600000024,-19.999999418,0.000000000
+a-repeat,a,12,0.75,false,0.025000000,1.582046509,-19.943815990,0.000000000
+d-next,d,147,0,false,0.025000000,1.582046509,-19.943815990,0.000000000
+e-first,e,0,0.00000095367431640625,false,0.000000000,1.600000024,-19.999999418,0.000000000
+b-ai-enabled-late,b,90,0.75,false,off,0.000000000,0.000000000,-0.096153849
+a-no-ai-enabled-late,a,14,0.75,true,0.125000000,1.170784116,-18.610428167,0.000000000
+b-no-ai-again,b,91,0.25,true,off,0.000000000,0.000000000,-0.192307698
+a-ai-restored,a,15,0.25,false,0.150000000,0.994616866,-18.009501294,0.000000000
+a-fly-pitch-peak,a,38,0.25,false,1.300000000,0.086474366,14.519272921,0.000000000
+b-fly-pitch-peak,b,116,0.25,false,off,0.000000000,0.000000000,-4.999999855
+a-before-fly-end,a,62,0.75,false,2.525000000,-1.357236266,-5.509593011,0.000000000
+a-over-fly-end,a,63,0.75,false,2.575000000,-1.547044992,-2.573765117,0.000000000
+a-after-fly-reset,a,64,0.25,false,2.600000000,-1.590669274,-1.080929516,0.000000000
+d-exact-fly-end,d,197,0.5,false,2.550000000,-1.468641281,-4.052140779,0.000000000
+d-after-fly-reset,d,198,0,false,2.575000000,-1.547044992,-2.573765117,0.000000000
+a-gap-over-two-fly-loops,a,171,0.25,false,7.950000000,-1.341828346,-5.680797253,0.000000000
+a-after-gap,a,172,0.25,false,8.000000000,-1.024367690,-8.481704152,0.000000000
+a-held-partial,a,172,1,false,8.000000000,-0.724443316,-10.460759148,0.000000000
+a-held-next-tick,a,173,1,false,8.000000000,-0.270364553,-12.891297332,0.000000000
+a-resume,a,174,0.75,false,8.125000000,0.088159226,-14.525865761,0.000000000
+a-rewind-fraction,a,174,0.5,false,8.112500000,-0.031751316,-14.000425284,0.000000000
+a-rewind-one-tick,a,173,0.75,false,8.125000000,-0.387875408,-12.309166285,0.000000000
+a-rewind-large,a,171,0.25,false,8.125000000,-1.341828346,-5.680797253,0.000000000
+a-after-rewind,a,171,0.5,false,8.137500000,-1.272781610,-6.395491172,0.000000000
+replacement-first,c,171,0.5,false,0.000000000,1.600000024,-19.999999418,0.000000000
+replacement-next,c,171,0.75,false,0.012500000,1.595505357,-19.985948012,0.000000000
+replacement-rewind-exact-start,c,171,0.5,false,off,0.000000000,0.000000000,0.000000000
+replacement-rewind-before-start,c,171,0.25,false,off,0.000000000,0.000000000,0.000000000
+replacement-restart,c,171,0.75,false,0.000000000,1.582046509,-19.943815990,0.000000000
+replacement-forward,c,172,0.25,false,0.025000000,1.528543591,-19.775581600,0.000000000
+d-resume,d,198,0.5,false,2.600000000,-1.590669274,-1.080929516,0.000000000
+d-rebase-under-first,d,145,0.75,false,2.600000000,1.600000024,-19.999999418,0.000000000
+d-after-rebase,d,146,0,false,2.612500000,1.595505357,-19.985948012,0.000000000
+b-still-off,b,130,0.5,false,off,0.000000000,0.000000000,-2.149999903
+e-exact-baked-fly-end,e,51,0,false,2.549999952,-1.468641281,-4.052140779,0.000000000
+e-after-baked-fly-end,e,51,0.25,false,2.562499952,-1.512071252,-3.315282256,0.000000000

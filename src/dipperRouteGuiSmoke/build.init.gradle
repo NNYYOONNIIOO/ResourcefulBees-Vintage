@@ -1,0 +1,27 @@
+import org.gradle.api.tasks.bundling.Jar
+
+gradle.projectsEvaluated {
+    def p = gradle.rootProject
+    if (!p.hasProperty('portWorkDir') || p.file(p.property('portWorkDir')).canonicalFile.toPath().startsWith(p.projectDir.canonicalFile.toPath())) {
+        throw new GradleException('Use an external -PportWorkDir for the Dipper chooser probe')
+    }
+    def source = p.sourceSets.create('dipperRouteProbe') {
+        java.srcDir('src/dipperRouteGuiSmoke/java')
+        compileClasspath += p.sourceSets.main.output + p.configurations.compileClasspath
+    }
+    def probe = p.tasks.create('dipperRouteProbeJar', Jar) {
+        from source.output
+        archiveName = 'rb-dipper-route-gui-probe.jar'
+        destinationDir = new File(p.buildDir, 'dipper-probe')
+    }
+    def rename = p.buildscript.classLoader.loadClass('net.minecraftforge.gradle.userdev.tasks.RenameJar')
+    def mcpToSrg = p.tasks.getByName('createMcpToSrg')
+    p.tasks.create('dipperRouteSrgProbeJar', rename) {
+        dependsOn probe, mcpToSrg
+        input probe.archivePath
+        mappings mcpToSrg.outputs.files.singleFile
+        setOutput(new File(p.buildDir, 'dipper-probe/srg/rb-dipper-route-gui-probe.jar'))
+        setClasspath(source.compileClasspath)
+        setArgs(['--in-jar', '{input}', '--out-jar', '{output}', '--srg-in', '{mappings}', '--live'])
+    }
+}

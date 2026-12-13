@@ -1,0 +1,170 @@
+package com.teamresourceful.resourcefulbees.client;
+
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import com.teamresourceful.resourcefulbees.data.BeeDefinition;
+import com.teamresourceful.resourcefulbees.data.BundledDefaults;
+import net.minecraft.client.model.ModelBase;
+import net.minecraft.client.model.ModelRenderer;
+import net.minecraft.client.model.TexturedQuad;
+import net.minecraft.client.renderer.block.model.ModelBlock;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.math.Vec3d;
+import org.junit.Test;
+
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.Reader;
+import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Set;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
+
+public class LegacyBeeModelTest {
+    @Test
+    public void originalDefaultBeeGeometryAndFlyTracksBakeWithoutFallbacks() throws Exception {
+        BundledDefaults defaults = BundledDefaults.load();
+        Set<ResourceLocation> checked = new HashSet<>();
+        for (ResourceLocation id : defaults.ids(BundledDefaults.Kind.BEE)) {
+            BeeDefinition bee = BeeDefinition.load(defaults, id);
+            assertNotNull("Original bee texture missing: " + id, getClass().getResource(
+                    "/assets/resourcefulbees/textures/entity/" + bee.texture() + ".png"));
+            if (checked.add(bee.model())) new LegacyBeeModel(bee.model(), bee.animation());
+            for (BeeDefinition.Layer layer : bee.layers()) {
+                assertNotNull("Layer missing: " + id, getClass().getResource(
+                        "/assets/resourcefulbees/textures/entity/" + layer.texture() + ".png"));
+            }
+        }
+        assertEquals(6, checked.size());
+    }
+
+    @Test
+    public void developerAndSupporterBeesBakeTheirOriginalGeometryAndEggModels() throws Exception {
+        BundledDefaults defaults = BundledDefaults.load(true, true);
+        checkExtraAssets(defaults, "kitten_bee", "kitten", "kitten/bee", true);
+        checkExtraAssets(defaults, "oreo_bee", "base", "oreo/oreo_bee", true);
+        checkExtraAssets(defaults, "yeti_bee", "yeti", "yeti/yeti_bee", true);
+        checkExtraAssets(defaults, "abbee_bee", "bunny", "abbee/bee", false);
+        assertPng("custom_nectar", 64, 64);
+        assertNull(resource("textures/entity/custom_nectar_angry.png"));
+    }
+
+    @Test
+    public void routesOnlyTheSelectedBonesOwnCubesOutOfTheOrdinaryTree() {
+        String cube = "{\"origin\":[0,0,0],\"size\":[1,1,1],\"uv\":[0,0]}";
+        JsonParser json = new JsonParser();
+        JsonObject geometry = json.parse("{\"description\":{\"texture_width\":32,\"texture_height\":16},\"bones\":["
+                + "{\"name\":\"body\"},"
+                + "{\"name\":\"target\",\"parent\":\"body\",\"cubes\":[" + cube + "]},"
+                + "{\"name\":\"child\",\"parent\":\"target\",\"cubes\":[" + cube + "]},"
+                + "{\"name\":\"sibling\",\"parent\":\"body\",\"cubes\":[" + cube + "]}]}").getAsJsonObject();
+        JsonObject animation = json.parse("{\"animation.bee.fly\":{\"animation_length\":1,\"bones\":{}}}").getAsJsonObject();
+        LegacyBeeModel model = new LegacyBeeModel(geometry, animation,
+                new HashSet<>(Arrays.asList("target", "body", "missing")));
+        assertTrue(model.hasReplacement("target"));
+        assertFalse(model.hasReplacement("body"));
+        assertFalse(model.hasReplacement("missing"));
+        assertFalse(model.hasReplacement("child"));
+        assertEquals(Collections.singletonList(part(model, "child")), part(model, "target").childModels);
+        assertEquals(2L, visibleCubes(part(model, "body")));
+        assertEquals(3L, model.boxList.stream().filter(part -> !part.cubeList.isEmpty()).count());
+    }
+
+    @Test
+    public void shippedEnchantmentsDetachSevenCrystalsWithoutChangingTheAtlas() throws Exception {
+        BundledDefaults defaults = BundledDefaults.load();
+        for (String ore : new String[]{"diamond", "emerald", "lapis", "redstone"}) {
+            BeeDefinition bee = BeeDefinition.load(defaults, new ResourceLocation("resourcefulbees", ore + "_bee"));
+            BeeDefinition.Layer glint = bee.layers().stream()
+                    .filter(layer -> layer.effect() == BeeDefinition.Layer.Effect.ENCHANTED).findFirst().get();
+            assertEquals("crystals", glint.bone());
+            LegacyBeeModel stock = new LegacyBeeModel(bee.model(), bee.animation());
+            LegacyBeeModel routed = new LegacyBeeModel(bee.model(), bee.animation(), Collections.singleton(glint.bone()));
+            assertEquals(7, visibleCubes(part(stock, "crystals")));
+            assertEquals(0, visibleCubes(part(routed, "crystals")));
+            assertEquals(stock.boxList.size(), routed.boxList.size());
+            assertPng(glint.texture(), routed.textureWidth, routed.textureHeight);
+        }
+    }
+
+    @Test
+    public void enchantedScrollUsesThePinnedSingleGlobalClock() {
+        long phase = EnchantedBeeMaterial.glintPhase(12345);
+        assertEquals(49380L, phase);
+        assertEquals(-49380F / 110000F, EnchantedBeeMaterial.glintOffsetU(phase), 0F);
+        assertEquals(19380F / 30000F, EnchantedBeeMaterial.glintOffsetV(phase), 0F);
+        assertEquals(0F, EnchantedBeeMaterial.glintOffsetU(110000), 0F);
+        assertEquals(0F, EnchantedBeeMaterial.glintOffsetV(30000), 0F);
+    }
+
+    private static ModelRenderer part(LegacyBeeModel model, String name) {
+        return model.boxList.stream().filter(part -> name.equals(part.boxName)).findFirst().get();
+    }
+
+    private static int visibleCubes(ModelRenderer part) {
+        int count = part.cubeList.size();
+        if (part.childModels != null) for (ModelRenderer child : part.childModels) count += visibleCubes(child);
+        return count;
+    }
+
+    private void checkExtraAssets(BundledDefaults defaults, String id, String model, String texture,
+                                  boolean hasAngryPng) throws Exception {
+        BeeDefinition bee = BeeDefinition.load(defaults, new ResourceLocation("resourcefulbees", id));
+        assertEquals(new ResourceLocation("resourcefulbees", model), bee.model());
+        assertEquals(new ResourceLocation("resourcefulbees", "bee"), bee.animation());
+        assertEquals(texture, bee.texture());
+        LegacyBeeModel baked = new LegacyBeeModel(bee.model(), bee.animation());
+        assertEquals(64, baked.textureWidth);
+        assertEquals(64, baked.textureHeight);
+        assertPng(texture, baked.textureWidth, baked.textureHeight);
+        if (hasAngryPng) assertPng(texture + "_angry", baked.textureWidth, baked.textureHeight);
+        else assertNull(resource("textures/entity/" + texture + "_angry.png"));
+        try (InputStream stream = resource("models/item/" + id + "_spawn_egg.json")) {
+            assertNotNull(id, stream);
+            try (Reader reader = new InputStreamReader(stream, StandardCharsets.UTF_8)) {
+                ModelBlock egg = ModelBlock.deserialize(reader);
+                assertEquals(new ResourceLocation("minecraft", "item/generated"), egg.getParentLocation());
+                assertEquals("resourcefulbees:item/bee_spawn_egg", egg.resolveTextureName("layer0"));
+                assertEquals("resourcefulbees:item/bee_spawn_egg_wings", egg.resolveTextureName("layer1"));
+            }
+        }
+    }
+
+    private void assertPng(String path, int width, int height) throws Exception {
+        try (InputStream stream = resource("textures/entity/" + path + ".png")) {
+            assertNotNull(path, stream);
+            BufferedImage texture = ImageIO.read(stream);
+            assertEquals(path, width, texture.getWidth());
+            assertEquals(path, height, texture.getHeight());
+        }
+    }
+
+    private InputStream resource(String path) {
+        return getClass().getResourceAsStream("/assets/resourcefulbees/" + path);
+    }
+
+    @Test
+    public void usesSignedFaceUvAndOutwardWindingWithoutInventingMissingFaces() {
+        ModelRenderer renderer = new ModelRenderer(new ModelBase() {}, 0, 0).setTextureSize(64, 32);
+        FaceUvBox cube = new FaceUvBox(renderer, 1, 2, 3, new float[] {2, 3, 4}, 0, false,
+                new JsonParser().parse("{\"north\":{\"uv\":[12,8],\"uv_size\":[-2,3]}}").getAsJsonObject());
+        TexturedQuad[] faces = cube.quads();
+        assertEquals(1, faces.length);
+        Vec3d a = faces[0].vertexPositions[0].vector3D;
+        Vec3d b = faces[0].vertexPositions[1].vector3D;
+        Vec3d c = faces[0].vertexPositions[2].vector3D;
+        assertTrue(b.subtract(a).crossProduct(c.subtract(a)).z < 0);
+        assertEquals(10F / 64, faces[0].vertexPositions[0].texturePositionX, 0F);
+        assertEquals(12F / 64, faces[0].vertexPositions[1].texturePositionX, 0F);
+        assertEquals(11F / 32, faces[0].vertexPositions[2].texturePositionY, 0F);
+    }
+}

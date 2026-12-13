@@ -1,0 +1,79 @@
+// Opt-in launch wiring; use with -I, so normal build, runServer and the dry client smoke are unchanged.
+gradle.projectsEvaluated {
+    def p = gradle.rootProject
+    def phase = p.findProperty('sculkAnvilSmoke')
+    if (!p.hasProperty('portWorkDir') || (phase != null && !(phase in ['write', 'read']))) {
+        throw new GradleException('Use -PportWorkDir=<scratch directory> and optional -PsculkAnvilSmoke=write or read')
+    }
+    File work = p.file(p.property('portWorkDir')).canonicalFile
+    if (work == p.projectDir.canonicalFile) {
+        throw new GradleException('Sculk Anvil smoke needs a separate scratch directory')
+    }
+    File runDir = new File(work, 'run/server')
+    File fixture = new File(runDir, 'config/resourcefulbees/bees/Sculk Smoke.json')
+    File result = new File(runDir, "sculk-anvil-${phase}-result.txt")
+    def compileProbe = p.tasks.create('compileSculkAnvilSmoke', JavaCompile) {
+        dependsOn p.tasks.classes
+        source p.fileTree('src/sculkSmoke/anvil/java') { include '**/*.java' }
+        classpath = p.sourceSets.main.runtimeClasspath
+        destinationDir = new File(p.buildDir, 'sculk-anvil-probe/classes')
+        options.encoding = 'UTF-8'
+        sourceCompatibility = '1.8'
+        targetCompatibility = '1.8'
+    }
+    def probe = p.tasks.create('sculkAnvilProbeJar', Jar) {
+        dependsOn compileProbe
+        from compileProbe.destinationDir
+        archiveName = 'rb-sculk-anvil-probe.jar'
+        destinationDir = new File(p.buildDir, 'sculk-anvil-probe')
+    }
+    def mappings = p.tasks.getByName('createMcpToSrg')
+    File remapper = new File(gradle.gradleUserHomeDir,
+            'caches/forge_gradle/maven_downloader/net/md-5/SpecialSource/1.8.3/SpecialSource-1.8.3-shaded.jar')
+    File srgJar = new File(probe.destinationDir, 'srg/rb-sculk-anvil-probe.jar')
+    p.tasks.create('sculkAnvilSrgProbeJar', JavaExec) {
+        group = 'verification'
+        description = 'Compile the wet Anvil probe for stock Forge/FML.'
+        dependsOn probe, mappings
+        inputs.files { [probe.archivePath, mappings.output, remapper] }
+        outputs.file srgJar
+        workingDir probe.destinationDir
+        main = 'net.md_5.specialsource.SpecialSource'
+        classpath = p.files(remapper) + compileProbe.classpath
+        doFirst {
+            if (!remapper.isFile()) throw new GradleException('Missing cached SpecialSource 1.8.3')
+            java.nio.file.Files.createDirectories(srgJar.parentFile.toPath())
+            args '--in-jar', probe.archivePath, '--out-jar', srgJar, '--srg-in', mappings.output, '--live'
+        }
+    }
+    if (phase == null) return
+    p.tasks.withType(JavaExec).all { launch ->
+        if (launch.name != 'runServer') return
+        launch.dependsOn compileProbe
+        launch.doFirst {
+            if (launch.workingDir.canonicalFile != runDir.canonicalFile || new File(runDir, 'eula.txt').exists()) {
+                throw new GradleException('Use the private Sculk Anvil run directory, without any eula.txt')
+            }
+            if (phase == 'write') {
+                if ((runDir.listFiles() ?: []).size() != 0) {
+                    throw new GradleException('Sculk Anvil write requires an unused run/server directory')
+                }
+                java.nio.file.Files.createDirectories(fixture.parentFile.toPath())
+                java.nio.file.Files.copy(p.file('src/sculkSmoke/fixtures/Sculk Smoke.json').toPath(), fixture.toPath())
+            } else if (!fixture.isFile() || !new File(runDir, 'sculk-anvil-write-result.txt').isFile()
+                    || new File(runDir, 'sculk-anvil-write-result.txt').getText('UTF-8').trim() != 'PASS') {
+                throw new GradleException('Sculk Anvil read requires a successful write in the same scratch directory')
+            }
+            java.nio.file.Files.deleteIfExists(result.toPath())
+            launch.environment 'tweakClass', 'com.teamresourceful.resourcefulbees.smoke.anvil.launch.SculkAnvilTweaker'
+            launch.systemProperty 'java.awt.headless', 'true'
+            launch.systemProperty 'resourcefulbees.sculkAnvilSmoke', phase
+            launch.classpath += p.files(compileProbe.destinationDir)
+        }
+        launch.doLast {
+            if (!result.isFile() || result.getText('UTF-8').trim() != 'PASS' || new File(runDir, 'eula.txt').exists()) {
+                throw new GradleException("Sculk Anvil ${phase} did not pass: ${result}")
+            }
+        }
+    }
+}

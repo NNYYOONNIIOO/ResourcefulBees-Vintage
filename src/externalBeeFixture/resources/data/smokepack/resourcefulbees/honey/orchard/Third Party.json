@@ -1,0 +1,11 @@
+{
+  "resourcefulbees:bottle/v1": {
+    "color": "#D9912E",
+    "food": {"hunger": 3, "effects": [{"effect": "minecraft:night_vision", "duration": 600}]}
+  },
+  "resourcefulbees:block/v1": {"color": "#D9912E", "speedFactor": 0.8, "jumpFactor": 0.9},
+  "resourcefulbees:fluid/v1": {
+    "rendering": {"color": "#D9912E"},
+    "attributes": {"density": 1234, "viscosity": 3210}
+  }
+}

@@ -1,0 +1,1517 @@
+{
+  "schema": 1,
+  "scope": "Live dry stone arenas, vanilla 26.3 Bee plus unchanged donor navigator, not full NeoForge or goal selection",
+  "ticks": 160,
+  "reference_26_3": {
+    "version": "2.0.1-alpha.1",
+    "bundle_sha256": "d052f14d7a173734fba553711e5b570162e2f2a313267ee31a21b975a679be64",
+    "inner_sha256": "a362163eec5d1612d520772bc16e5b39c09e3b234fdc045f56bf544284ee8ae6",
+    "compiled_donor_sha256": {
+      "BeePathNavigation.java": "91a42518e2d90004dd55f6f636e2e074ae41381a19a87f7015c4b98ff9663681",
+      "BeeNodeEvaluator.java": "2485a2f4e50efc4dbf7a4db99be51a9c1df7a9b1206996689c4347e736534896"
+    },
+    "probe_sha256": {
+      "FlightTravelReference.java": "369c73d2bd415091b2a0deeaf50519e0473237bceb0eeef77f1e68268cbc3297",
+      "FlightNavigationReference.java": "c7c81b88f72dc537d1700ff05f7fab3bae81494c566aedd887a392372baa32e9",
+      "LevelUtils.java": "e90ee768a3477bb0e74d9c2c10e0cf8b4590995f592af9b139402a1e6e57d8b9"
+    },
+    "log_sha256": "35c81d5ca6ad968dedf6d03d55d68ca58740d39eb014ce33a5982ec9747b46df",
+    "fluid_adapter": "Built-in vanilla water/lava only; no modded-block or NeoForge fluid-hook coverage"
+  },
+  "verification": {
+    "commit": "d9d89ad5dc48416467e037bb66e0b4f12e7ff1bd",
+    "candidates": [
+      "1.7.0",
+      "1.7.1"
+    ],
+    "passed": true,
+    "position_tolerance": 5e-05,
+    "velocity_tolerance": 2.5e-05,
+    "input_tolerance": 1e-07,
+    "failures": []
+  },
+  "full_comparison_sha256": "53a112508304e2c8f7f0b5cace12f8f80a672102b960c587e1a899b787b521e1",
+  "reference_runs": {
+    "rb_wall": {
+      "nodes": [
+        [
+          0,
+          1,
+          0,
+          "WALKABLE"
+        ],
+        [
+          1,
+          1,
+          1,
+          "WALKABLE"
+        ],
+        [
+          2,
+          1,
+          2,
+          "WALKABLE"
+        ],
+        [
+          2,
+          1,
+          3,
+          "WALKABLE"
+        ],
+        [
+          3,
+          1,
+          3,
+          "WALKABLE"
+        ],
+        [
+          4,
+          1,
+          3,
+          "WALKABLE"
+        ],
+        [
+          5,
+          1,
+          2,
+          "WALKABLE"
+        ],
+        [
+          6,
+          1,
+          1,
+          "WALKABLE"
+        ],
+        [
+          7,
+          1,
+          0,
+          "WALKABLE"
+        ]
+      ],
+      "arrived": -1,
+      "crossed_x": -1,
+      "crossing_z": null,
+      "wall_hits": 143,
+      "first_wall_hit": 18,
+      "finished_path": -1,
+      "cleared_path": -1,
+      "cursor_changes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          12,
+          4
+        ],
+        [
+          15,
+          5
+        ],
+        [
+          22,
+          6
+        ]
+      ],
+      "end_tick": {
+        "tick": 160,
+        "index": 6,
+        "pos": [
+          2.6500000059604645,
+          1.0,
+          2.5097042731940746
+        ],
+        "yaw": 269.8049,
+        "pitch": 0.0,
+        "ground": true,
+        "wall": true,
+        "vertical": true,
+        "target": [
+          5.5,
+          1.0,
+          2.5
+        ],
+        "requested": [
+          0.0899994707107119,
+          -0.09000000715255752,
+          -0.00031063052733162113
+        ],
+        "moved": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "velocity": [
+          -0.0,
+          0.0,
+          -0.0001696042876230488
+        ],
+        "speed": 0.3,
+        "input": [
+          0.0,
+          -0.30000001192092896,
+          0.30000001192092896
+        ]
+      }
+    },
+    "rb_open": {
+      "nodes": [
+        [
+          0,
+          1,
+          0,
+          "WALKABLE"
+        ],
+        [
+          1,
+          1,
+          0,
+          "WALKABLE"
+        ],
+        [
+          2,
+          1,
+          0,
+          "WALKABLE"
+        ],
+        [
+          3,
+          1,
+          0,
+          "WALKABLE"
+        ],
+        [
+          4,
+          1,
+          0,
+          "WALKABLE"
+        ],
+        [
+          5,
+          1,
+          0,
+          "WALKABLE"
+        ],
+        [
+          6,
+          1,
+          0,
+          "WALKABLE"
+        ],
+        [
+          7,
+          1,
+          0,
+          "WALKABLE"
+        ]
+      ],
+      "arrived": 36,
+      "crossed_x": 18,
+      "crossing_z": 0.5,
+      "wall_hits": 0,
+      "first_wall_hit": -1,
+      "finished_path": 37,
+      "cleared_path": -1,
+      "cursor_changes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          14,
+          5
+        ],
+        [
+          19,
+          6
+        ],
+        [
+          24,
+          7
+        ],
+        [
+          37,
+          8
+        ]
+      ],
+      "first_tick": {
+        "tick": 1,
+        "index": 1,
+        "pos": [
+          0.5120000001043081,
+          1.0,
+          0.5
+        ],
+        "yaw": 270.0,
+        "pitch": 0.0,
+        "ground": true,
+        "wall": false,
+        "vertical": true,
+        "target": [
+          1.5,
+          1.0,
+          0.5
+        ],
+        "requested": [
+          0.012000000208616246,
+          -0.012000000208616246,
+          0.0
+        ],
+        "moved": [
+          0.012000000104308128,
+          0.0,
+          0.0
+        ],
+        "velocity": [
+          0.010920000504553313,
+          0.0,
+          0.0
+        ],
+        "speed": 0.6,
+        "input": [
+          0.0,
+          -0.6000000238418579,
+          0.6000000238418579
+        ]
+      }
+    },
+    "rb_gap": {
+      "nodes": [
+        [
+          0,
+          1,
+          0,
+          "WALKABLE"
+        ],
+        [
+          1,
+          1,
+          1,
+          "WALKABLE"
+        ],
+        [
+          2,
+          1,
+          2,
+          "WALKABLE"
+        ],
+        [
+          2,
+          1,
+          3,
+          "WALKABLE"
+        ],
+        [
+          3,
+          1,
+          4,
+          "WALKABLE"
+        ],
+        [
+          4,
+          1,
+          4,
+          "WALKABLE"
+        ],
+        [
+          5,
+          1,
+          4,
+          "WALKABLE"
+        ],
+        [
+          6,
+          1,
+          3,
+          "WALKABLE"
+        ],
+        [
+          7,
+          1,
+          3,
+          "WALKABLE"
+        ]
+      ],
+      "arrived": 45,
+      "crossed_x": 26,
+      "crossing_z": 3.818937558680773,
+      "wall_hits": 1,
+      "first_wall_hit": 20,
+      "finished_path": 46,
+      "cleared_path": -1,
+      "cursor_changes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          12,
+          4
+        ],
+        [
+          19,
+          5
+        ],
+        [
+          23,
+          6
+        ],
+        [
+          28,
+          7
+        ],
+        [
+          33,
+          8
+        ],
+        [
+          46,
+          9
+        ]
+      ]
+    }
+  },
+  "forge_runs": [
+    {
+      "forge": "14.23.5.2859",
+      "ffd": "1.7.0",
+      "ffd_curse_file": 9963505,
+      "port_commit": "624ef75aee95c811d53cc25888767804cf19a4c1",
+      "artifact_sha256": {
+        "resourcefulbees-port.jar": "865fb44bfa7337f97bef063dfe0e5c6c12c11bf580c86b62676d854f05f74c88",
+        "farmers-future-delight-9963505.jar": "53ee00500a91a529c0fcab499cc04d0b1dc1c1f99b0ee6ab23467644577e6f59",
+        "rb-natural-offspring-persistence-probe.jar": "2fecbaeb8c7991ac937298e8a5c38a714ed82da8785169397592e62f430e8ad0"
+      },
+      "receipt_sha256": "c56eb9c5c5441063a730172f4cfd64a0b827eaf41bdf98c6ec0fa0a9ab1a68b4",
+      "receipt_passed": true,
+      "against_reference": {
+        "rb_wall": {
+          "same_path_nodes": true,
+          "first_position_error_over_1e_5": 1,
+          "max_position_error": 0.0566831392253137,
+          "position_error_through_2": 0.002253104458007997,
+          "first_cursor_mismatch": 22,
+          "cursor_mismatches": 1,
+          "ground_mismatches": 0,
+          "horizontal_collision_mismatches": 0,
+          "vertical_collision_mismatches": 0,
+          "target_mismatches": 1,
+          "max_velocity_error": 0.022829754922954477,
+          "max_input_field_error": 0.011999963841881548
+        },
+        "rb_open": {
+          "same_path_nodes": true,
+          "first_position_error_over_1e_5": 1,
+          "max_position_error": 0.14937577913008226,
+          "position_error_through_2": 0.00225840985672221,
+          "first_cursor_mismatch": null,
+          "cursor_mismatches": 0,
+          "ground_mismatches": 0,
+          "horizontal_collision_mismatches": 0,
+          "vertical_collision_mismatches": 0,
+          "target_mismatches": 0,
+          "max_velocity_error": 0.0021647723260876245,
+          "max_input_field_error": 0.011999963841881548
+        },
+        "rb_gap": {
+          "same_path_nodes": true,
+          "first_position_error_over_1e_5": 1,
+          "max_position_error": 0.2791807548068058,
+          "position_error_through_2": 0.002253104458007997,
+          "first_cursor_mismatch": 23,
+          "cursor_mismatches": 4,
+          "ground_mismatches": 1,
+          "horizontal_collision_mismatches": 1,
+          "vertical_collision_mismatches": 1,
+          "target_mismatches": 3,
+          "max_velocity_error": 0.04697722738899564,
+          "max_input_field_error": 0.42004287595434936
+        }
+      },
+      "runs": {
+        "ffd_wall": {
+          "arrived": -1,
+          "crossed_x": -1,
+          "crossing_z": null,
+          "wall_hits": 147,
+          "first_wall_hit": 14,
+          "finished_path": -1,
+          "cleared_path": -1,
+          "cursor_changes": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              8
+            ]
+          ]
+        },
+        "rb_gap": {
+          "arrived": 46,
+          "crossed_x": 27,
+          "crossing_z": 3.8491989773291735,
+          "wall_hits": 2,
+          "first_wall_hit": 20,
+          "finished_path": 47,
+          "cleared_path": -1,
+          "cursor_changes": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              8,
+              3
+            ],
+            [
+              12,
+              4
+            ],
+            [
+              19,
+              5
+            ],
+            [
+              24,
+              6
+            ],
+            [
+              29,
+              7
+            ],
+            [
+              34,
+              8
+            ],
+            [
+              47,
+              9
+            ]
+          ]
+        },
+        "rb_open": {
+          "arrived": 36,
+          "crossed_x": 18,
+          "crossing_z": 0.5,
+          "wall_hits": 0,
+          "first_wall_hit": -1,
+          "finished_path": 37,
+          "cleared_path": -1,
+          "cursor_changes": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              14,
+              5
+            ],
+            [
+              19,
+              6
+            ],
+            [
+              24,
+              7
+            ],
+            [
+              37,
+              8
+            ]
+          ],
+          "first_tick": {
+            "tick": 1,
+            "index": 1,
+            "pos": [
+              0.5117600010707974,
+              1.0,
+              0.5
+            ],
+            "yaw": 270.0,
+            "pitch": 0.0,
+            "ground": true,
+            "wall": false,
+            "vertical": true,
+            "target": [
+              1.5,
+              1.0,
+              0.5
+            ],
+            "velocity": [
+              0.010701601282843975,
+              0.0,
+              0.0
+            ],
+            "speed": 0.6,
+            "post_tick_input": [
+              0.0,
+              -0.6,
+              0.58800006
+            ]
+          }
+        },
+        "rb_wall": {
+          "arrived": -1,
+          "crossed_x": -1,
+          "crossing_z": null,
+          "wall_hits": 143,
+          "first_wall_hit": 18,
+          "finished_path": -1,
+          "cleared_path": -1,
+          "cursor_changes": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              8,
+              3
+            ],
+            [
+              12,
+              4
+            ],
+            [
+              15,
+              5
+            ],
+            [
+              23,
+              6
+            ]
+          ],
+          "end_tick": {
+            "tick": 160,
+            "index": 6,
+            "pos": [
+              2.6500000059604645,
+              1.0,
+              2.5019824449526453
+            ],
+            "yaw": 269.9588,
+            "pitch": 0.0,
+            "ground": true,
+            "wall": true,
+            "vertical": true,
+            "target": [
+              5.5,
+              1.0,
+              2.5
+            ],
+            "velocity": [
+              0.0,
+              0.0,
+              -3.693610895166193e-05
+            ],
+            "speed": 0.3,
+            "post_tick_input": [
+              0.0,
+              -0.3,
+              0.29400003
+            ]
+          }
+        }
+      }
+    },
+    {
+      "forge": "14.23.5.2859",
+      "ffd": "1.7.0",
+      "ffd_curse_file": 9963505,
+      "port_commit": "c95ba0398afd5a98d6848fa50448da68900f7704",
+      "artifact_sha256": {
+        "resourcefulbees-port.jar": "eaebf9ac0b6ec54310d984210f96650f78af623bd2546f77e765490b2594bbb4",
+        "farmers-future-delight-9963505.jar": "53ee00500a91a529c0fcab499cc04d0b1dc1c1f99b0ee6ab23467644577e6f59",
+        "rb-natural-offspring-persistence-probe.jar": "fefb14da3dad980f25660369594360396795488bf89f84cc56681be58bf85528"
+      },
+      "receipt_sha256": "e5c387ae9b0153eeb79eae2b73ccf90e523d9bd6a243de9b2dc7f83c48ca67d8",
+      "receipt_passed": true,
+      "against_reference": {
+        "rb_wall": {
+          "same_path_nodes": true,
+          "first_position_error_over_1e_5": 4,
+          "max_position_error": 0.008048463333301115,
+          "position_error_through_2": 6.283551753377441e-06,
+          "first_cursor_mismatch": null,
+          "cursor_mismatches": 0,
+          "ground_mismatches": 0,
+          "horizontal_collision_mismatches": 0,
+          "vertical_collision_mismatches": 0,
+          "target_mismatches": 0,
+          "max_velocity_error": 0.0001366256227469999,
+          "max_input_field_error": 3.371747884011707e-08
+        },
+        "rb_open": {
+          "same_path_nodes": true,
+          "first_position_error_over_1e_5": null,
+          "max_position_error": 1.5271701840902097e-06,
+          "position_error_through_2": 1.84793407242978e-08,
+          "first_cursor_mismatch": null,
+          "cursor_mismatches": 0,
+          "ground_mismatches": 0,
+          "horizontal_collision_mismatches": 0,
+          "vertical_collision_mismatches": 0,
+          "target_mismatches": 0,
+          "max_velocity_error": 2.2221772755237623e-08,
+          "max_input_field_error": 3.371747884011707e-08
+        },
+        "rb_gap": {
+          "same_path_nodes": true,
+          "first_position_error_over_1e_5": 4,
+          "max_position_error": 1.338817119634485e-05,
+          "position_error_through_2": 6.283551753377441e-06,
+          "first_cursor_mismatch": null,
+          "cursor_mismatches": 0,
+          "ground_mismatches": 0,
+          "horizontal_collision_mismatches": 0,
+          "vertical_collision_mismatches": 0,
+          "target_mismatches": 0,
+          "max_velocity_error": 3.3493571298879216e-06,
+          "max_input_field_error": 3.371747884011707e-08
+        }
+      },
+      "runs": {
+        "ffd_wall": {
+          "arrived": -1,
+          "crossed_x": -1,
+          "crossing_z": null,
+          "wall_hits": 147,
+          "first_wall_hit": 14,
+          "finished_path": -1,
+          "cleared_path": -1,
+          "cursor_changes": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              8
+            ]
+          ]
+        },
+        "rb_gap": {
+          "arrived": 45,
+          "crossed_x": 26,
+          "crossing_z": 3.818939368984509,
+          "wall_hits": 1,
+          "first_wall_hit": 20,
+          "finished_path": 46,
+          "cleared_path": -1,
+          "cursor_changes": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              8,
+              3
+            ],
+            [
+              12,
+              4
+            ],
+            [
+              19,
+              5
+            ],
+            [
+              23,
+              6
+            ],
+            [
+              28,
+              7
+            ],
+            [
+              33,
+              8
+            ],
+            [
+              46,
+              9
+            ]
+          ]
+        },
+        "rb_open": {
+          "arrived": 36,
+          "crossed_x": 18,
+          "crossing_z": 0.5,
+          "wall_hits": 0,
+          "first_wall_hit": -1,
+          "finished_path": 37,
+          "cleared_path": -1,
+          "cursor_changes": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              14,
+              5
+            ],
+            [
+              19,
+              6
+            ],
+            [
+              24,
+              7
+            ],
+            [
+              37,
+              8
+            ]
+          ],
+          "first_tick": {
+            "tick": 1,
+            "index": 1,
+            "pos": [
+              0.5120000001043081,
+              1.0,
+              0.5
+            ],
+            "yaw": 270.0,
+            "pitch": 0.0,
+            "ground": true,
+            "wall": false,
+            "vertical": true,
+            "target": [
+              1.5,
+              1.0,
+              0.5
+            ],
+            "velocity": [
+              0.010920000409632924,
+              0.0,
+              0.0
+            ],
+            "speed": 0.6,
+            "post_tick_input": [
+              0.0,
+              -0.6,
+              0.6
+            ]
+          }
+        },
+        "rb_wall": {
+          "arrived": -1,
+          "crossed_x": -1,
+          "crossing_z": null,
+          "wall_hits": 143,
+          "first_wall_hit": 18,
+          "finished_path": -1,
+          "cleared_path": -1,
+          "cursor_changes": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              8,
+              3
+            ],
+            [
+              12,
+              4
+            ],
+            [
+              15,
+              5
+            ],
+            [
+              22,
+              6
+            ]
+          ],
+          "end_tick": {
+            "tick": 160,
+            "index": 6,
+            "pos": [
+              2.6500000059604645,
+              1.0,
+              2.5016558098607735
+            ],
+            "yaw": 269.9655,
+            "pitch": 0.0,
+            "ground": true,
+            "wall": true,
+            "vertical": true,
+            "target": [
+              5.5,
+              1.0,
+              2.5
+            ],
+            "velocity": [
+              0.0,
+              0.0,
+              -3.297866487604888e-05
+            ],
+            "speed": 0.3,
+            "post_tick_input": [
+              0.0,
+              -0.3,
+              0.3
+            ]
+          }
+        }
+      }
+    },
+    {
+      "forge": "14.23.5.2859",
+      "ffd": "1.7.0",
+      "ffd_curse_file": 9963505,
+      "port_commit": "d9d89ad5dc48416467e037bb66e0b4f12e7ff1bd",
+      "artifact_sha256": {
+        "resourcefulbees-port.jar": "f2acbf7610579e1c738f384c3d967f476317a6a29d14353a029f04c78bab44c3",
+        "farmers-future-delight-9963505.jar": "53ee00500a91a529c0fcab499cc04d0b1dc1c1f99b0ee6ab23467644577e6f59",
+        "rb-natural-offspring-persistence-probe.jar": "d67f173cbd55baa70168e7ffdd3a6dc6117d391520d1e8761f9d3759f6cff607"
+      },
+      "receipt_sha256": "730ae0fee1064646c70cb517acfc02ab255facca2b2f516795cfbb16a186dcb9",
+      "receipt_passed": true,
+      "against_reference": {
+        "rb_wall": {
+          "same_path_nodes": true,
+          "first_position_error_over_1e_5": 4,
+          "max_position_error": 1.338817119634485e-05,
+          "position_error_through_2": 6.283551753377441e-06,
+          "first_cursor_mismatch": null,
+          "cursor_mismatches": 0,
+          "ground_mismatches": 0,
+          "horizontal_collision_mismatches": 0,
+          "vertical_collision_mismatches": 0,
+          "target_mismatches": 0,
+          "max_velocity_error": 3.3493571298879216e-06,
+          "max_input_field_error": 3.371747884011707e-08
+        },
+        "rb_open": {
+          "same_path_nodes": true,
+          "first_position_error_over_1e_5": null,
+          "max_position_error": 1.5271701840902097e-06,
+          "position_error_through_2": 1.84793407242978e-08,
+          "first_cursor_mismatch": null,
+          "cursor_mismatches": 0,
+          "ground_mismatches": 0,
+          "horizontal_collision_mismatches": 0,
+          "vertical_collision_mismatches": 0,
+          "target_mismatches": 0,
+          "max_velocity_error": 2.2221772755237623e-08,
+          "max_input_field_error": 3.371747884011707e-08
+        },
+        "rb_gap": {
+          "same_path_nodes": true,
+          "first_position_error_over_1e_5": 4,
+          "max_position_error": 1.338817119634485e-05,
+          "position_error_through_2": 6.283551753377441e-06,
+          "first_cursor_mismatch": null,
+          "cursor_mismatches": 0,
+          "ground_mismatches": 0,
+          "horizontal_collision_mismatches": 0,
+          "vertical_collision_mismatches": 0,
+          "target_mismatches": 0,
+          "max_velocity_error": 3.3493571298879216e-06,
+          "max_input_field_error": 3.371747884011707e-08
+        }
+      },
+      "runs": {
+        "ffd_wall": {
+          "arrived": -1,
+          "crossed_x": -1,
+          "crossing_z": null,
+          "wall_hits": 147,
+          "first_wall_hit": 14,
+          "finished_path": -1,
+          "cleared_path": -1,
+          "cursor_changes": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              8
+            ]
+          ]
+        },
+        "rb_gap": {
+          "arrived": 45,
+          "crossed_x": 26,
+          "crossing_z": 3.818939368984509,
+          "wall_hits": 1,
+          "first_wall_hit": 20,
+          "finished_path": 46,
+          "cleared_path": -1,
+          "cursor_changes": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              8,
+              3
+            ],
+            [
+              12,
+              4
+            ],
+            [
+              19,
+              5
+            ],
+            [
+              23,
+              6
+            ],
+            [
+              28,
+              7
+            ],
+            [
+              33,
+              8
+            ],
+            [
+              46,
+              9
+            ]
+          ]
+        },
+        "rb_open": {
+          "arrived": 36,
+          "crossed_x": 18,
+          "crossing_z": 0.5,
+          "wall_hits": 0,
+          "first_wall_hit": -1,
+          "finished_path": 37,
+          "cleared_path": -1,
+          "cursor_changes": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              14,
+              5
+            ],
+            [
+              19,
+              6
+            ],
+            [
+              24,
+              7
+            ],
+            [
+              37,
+              8
+            ]
+          ],
+          "first_tick": {
+            "tick": 1,
+            "index": 1,
+            "pos": [
+              0.5120000001043081,
+              1.0,
+              0.5
+            ],
+            "yaw": 270.0,
+            "pitch": 0.0,
+            "ground": true,
+            "wall": false,
+            "vertical": true,
+            "target": [
+              1.5,
+              1.0,
+              0.5
+            ],
+            "velocity": [
+              0.010920000409632924,
+              0.0,
+              0.0
+            ],
+            "speed": 0.6,
+            "post_tick_input": [
+              0.0,
+              -0.6,
+              0.6
+            ]
+          }
+        },
+        "rb_wall": {
+          "arrived": -1,
+          "crossed_x": -1,
+          "crossing_z": null,
+          "wall_hits": 143,
+          "first_wall_hit": 18,
+          "finished_path": -1,
+          "cleared_path": -1,
+          "cursor_changes": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              8,
+              3
+            ],
+            [
+              12,
+              4
+            ],
+            [
+              15,
+              5
+            ],
+            [
+              22,
+              6
+            ]
+          ],
+          "end_tick": {
+            "tick": 160,
+            "index": 6,
+            "pos": [
+              2.6500000059604645,
+              1.0,
+              2.509706325046233
+            ],
+            "yaw": 269.80484,
+            "pitch": 0.0,
+            "ground": true,
+            "wall": true,
+            "vertical": true,
+            "target": [
+              5.5,
+              1.0,
+              2.5
+            ],
+            "velocity": [
+              0.0,
+              0.0,
+              -0.00016960424554086397
+            ],
+            "speed": 0.3,
+            "post_tick_input": [
+              0.0,
+              -0.3,
+              0.3
+            ]
+          }
+        }
+      }
+    },
+    {
+      "forge": "14.23.5.2859",
+      "ffd": "1.7.1",
+      "ffd_curse_file": 9983436,
+      "port_commit": "d9d89ad5dc48416467e037bb66e0b4f12e7ff1bd",
+      "artifact_sha256": {
+        "resourcefulbees-port.jar": "f2acbf7610579e1c738f384c3d967f476317a6a29d14353a029f04c78bab44c3",
+        "farmers-future-delight-9983436.jar": "6bf5dce03cca58b9e0a448df329a9401f6b4215b639010e700634f2099e31b76",
+        "rb-natural-offspring-persistence-probe.jar": "d67f173cbd55baa70168e7ffdd3a6dc6117d391520d1e8761f9d3759f6cff607"
+      },
+      "receipt_sha256": "2657874ecc05db791d33a53e7a766b72c887f48f95d75fea4a512ba0a40fe6fd",
+      "receipt_passed": true,
+      "against_reference": {
+        "rb_wall": {
+          "same_path_nodes": true,
+          "first_position_error_over_1e_5": 4,
+          "max_position_error": 1.338817119634485e-05,
+          "position_error_through_2": 6.283551753377441e-06,
+          "first_cursor_mismatch": null,
+          "cursor_mismatches": 0,
+          "ground_mismatches": 0,
+          "horizontal_collision_mismatches": 0,
+          "vertical_collision_mismatches": 0,
+          "target_mismatches": 0,
+          "max_velocity_error": 3.3493571298879216e-06,
+          "max_input_field_error": 3.371747884011707e-08
+        },
+        "rb_open": {
+          "same_path_nodes": true,
+          "first_position_error_over_1e_5": null,
+          "max_position_error": 1.5271701840902097e-06,
+          "position_error_through_2": 1.84793407242978e-08,
+          "first_cursor_mismatch": null,
+          "cursor_mismatches": 0,
+          "ground_mismatches": 0,
+          "horizontal_collision_mismatches": 0,
+          "vertical_collision_mismatches": 0,
+          "target_mismatches": 0,
+          "max_velocity_error": 2.2221772755237623e-08,
+          "max_input_field_error": 3.371747884011707e-08
+        },
+        "rb_gap": {
+          "same_path_nodes": true,
+          "first_position_error_over_1e_5": 4,
+          "max_position_error": 1.338817119634485e-05,
+          "position_error_through_2": 6.283551753377441e-06,
+          "first_cursor_mismatch": null,
+          "cursor_mismatches": 0,
+          "ground_mismatches": 0,
+          "horizontal_collision_mismatches": 0,
+          "vertical_collision_mismatches": 0,
+          "target_mismatches": 0,
+          "max_velocity_error": 3.3493571298879216e-06,
+          "max_input_field_error": 3.371747884011707e-08
+        }
+      },
+      "runs": {
+        "ffd_wall": {
+          "arrived": -1,
+          "crossed_x": -1,
+          "crossing_z": null,
+          "wall_hits": 147,
+          "first_wall_hit": 14,
+          "finished_path": -1,
+          "cleared_path": -1,
+          "cursor_changes": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              8
+            ]
+          ]
+        },
+        "rb_gap": {
+          "arrived": 45,
+          "crossed_x": 26,
+          "crossing_z": 3.8189393689845126,
+          "wall_hits": 1,
+          "first_wall_hit": 20,
+          "finished_path": 46,
+          "cleared_path": -1,
+          "cursor_changes": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              8,
+              3
+            ],
+            [
+              12,
+              4
+            ],
+            [
+              19,
+              5
+            ],
+            [
+              23,
+              6
+            ],
+            [
+              28,
+              7
+            ],
+            [
+              33,
+              8
+            ],
+            [
+              46,
+              9
+            ]
+          ]
+        },
+        "rb_open": {
+          "arrived": 36,
+          "crossed_x": 18,
+          "crossing_z": 0.5,
+          "wall_hits": 0,
+          "first_wall_hit": -1,
+          "finished_path": 37,
+          "cleared_path": -1,
+          "cursor_changes": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              14,
+              5
+            ],
+            [
+              19,
+              6
+            ],
+            [
+              24,
+              7
+            ],
+            [
+              37,
+              8
+            ]
+          ],
+          "first_tick": {
+            "tick": 1,
+            "index": 1,
+            "pos": [
+              0.5120000001043081,
+              1.0,
+              0.5
+            ],
+            "yaw": 270.0,
+            "pitch": 0.0,
+            "ground": true,
+            "wall": false,
+            "vertical": true,
+            "target": [
+              1.5,
+              1.0,
+              0.5
+            ],
+            "velocity": [
+              0.010920000409632924,
+              0.0,
+              0.0
+            ],
+            "speed": 0.6,
+            "post_tick_input": [
+              0.0,
+              -0.6,
+              0.6
+            ]
+          }
+        },
+        "rb_wall": {
+          "arrived": -1,
+          "crossed_x": -1,
+          "crossing_z": null,
+          "wall_hits": 143,
+          "first_wall_hit": 18,
+          "finished_path": -1,
+          "cleared_path": -1,
+          "cursor_changes": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              8,
+              3
+            ],
+            [
+              12,
+              4
+            ],
+            [
+              15,
+              5
+            ],
+            [
+              22,
+              6
+            ]
+          ],
+          "end_tick": {
+            "tick": 160,
+            "index": 6,
+            "pos": [
+              2.6500000059604645,
+              1.0,
+              2.509706325046235
+            ],
+            "yaw": 269.80484,
+            "pitch": 0.0,
+            "ground": true,
+            "wall": true,
+            "vertical": true,
+            "target": [
+              5.5,
+              1.0,
+              2.5
+            ],
+            "velocity": [
+              0.0,
+              0.0,
+              -0.00016960424554086397
+            ],
+            "speed": 0.3,
+            "post_tick_input": [
+              0.0,
+              -0.3,
+              0.3
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "type": "resourcefulbees:hive",
+  "bees": "minecraft:bee",
+  "apiaryCombs": {
+    "resourcefulbees:t3": {
+      "id": "minecraft:honeycomb",
+      "count": 2,
+      "components": {
+        "minecraft:custom_data": "{batch:'apiary',serial:9007199254740993L}"
+      }
+    }
+  }
+}

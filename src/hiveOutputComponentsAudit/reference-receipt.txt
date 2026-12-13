@@ -1,0 +1,4 @@
+CACHE_26_3 openjdk version "25.0.3" 2026-04-21 LTS rb_sha256=c644833733af27fe872ef9f7162b2c4730229103f8a1923d05b1322ed313faa7 manifest_sha256=92eb218355b0561d4f566e79c7df6f7cdbfc9786bde598516b5a2179a597731c
+HIVE_OUTPUT_26_3 stock hive_t2=minecraft:honeycomb*1 apiary_t3=minecraft:honeycomb_block*4
+HIVE_OUTPUT_26_3 nest_t2.json tier=resourcefulbees:t2 stack=minecraft:iron_pickaxe*1 damage=7 repair_cost=3 unbreakable=true serial_type=LongTag custom_data={RepairCost:0b,Unbreakable:0b,batch:"nest",serial:9007199254740993L}
+HIVE_OUTPUT_26_3 apiary_t3.json tier=resourcefulbees:t3 stack=minecraft:honeycomb*2 damage=null repair_cost=0 unbreakable=false serial_type=LongTag custom_data={batch:"apiary",serial:9007199254740993L}

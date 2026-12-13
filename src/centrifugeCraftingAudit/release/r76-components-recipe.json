@@ -1,0 +1,16 @@
+{
+  "type": "resourcefulbees:centrifuge",
+  "ingredient": "minecraft:stick",
+  "rotations": 1,
+  "itemOutputs": [
+    {"pool": [{"item": {"id": "minecraft:charcoal", "count": 2, "components": {
+      "minecraft:custom_name": {"text": "R76 Tempered Charcoal"}, "minecraft:repair_cost": 4294967301
+    }}}]},
+    {"pool": [{"item": {"id": "minecraft:charcoal", "count": 2, "components": {
+      "minecraft:custom_name": {"text": "R76 Tempered Charcoal"}, "minecraft:repair_cost": 2.75
+    }}}]},
+    {"pool": [{"item": {"id": "minecraft:iron_ingot", "count": 2, "components": {
+      "minecraft:repair_cost": 0
+    }}}]}
+  ]
+}

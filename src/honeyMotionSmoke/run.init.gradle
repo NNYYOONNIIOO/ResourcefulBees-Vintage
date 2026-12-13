@@ -1,0 +1,79 @@
+// Opt-in development probe and independently reobfuscated release probe. No normal game main.
+gradle.projectsEvaluated {
+    def p = gradle.rootProject
+    File repo = p.projectDir.canonicalFile
+    if (!p.hasProperty('portWorkDir')) throw new GradleException('Set an external -PportWorkDir')
+    File scratch = p.file(p.property('portWorkDir')).canonicalFile
+    if (scratch.toPath().startsWith(repo.toPath()) || repo.toPath().startsWith(scratch.toPath())) {
+        throw new GradleException('Honey motion smoke requires an external -PportWorkDir')
+    }
+    String expected = p.findProperty('honeyMotionExpected') ?: 'parity'
+    if (!(expected in ['parity', 'baseline'])) throw new GradleException('Use parity or baseline')
+    String itemMode = p.findProperty('honeyItemExpected')
+    if (itemMode != null && (!(itemMode in ['legacy', 'parity']) || expected != 'parity')) {
+        throw new GradleException('The 62c2174+ item matrix needs -PhoneyItemExpected=legacy or parity')
+    }
+    File fixture = p.file('src/honeyMotionSmoke')
+    File output = new File(p.buildDir, 'honey-motion-probe')
+    def compileProbe = p.tasks.create('compileHoneyMotionProbe', JavaCompile) {
+        dependsOn p.tasks.classes
+        source p.fileTree(new File(fixture, 'java')) { include '**/*.java' }
+        classpath = p.sourceSets.main.runtimeClasspath
+        destinationDir = new File(output, 'classes')
+        sourceCompatibility = targetCompatibility = '1.8'
+    }
+    def probeJar = p.tasks.create('honeyMotionProbeJar', Jar) {
+        dependsOn compileProbe
+        from compileProbe.destinationDir
+        archiveName = 'rb-honey-motion-probe.jar'
+        destinationDir = output
+    }
+    def renameJar = p.buildscript.classLoader.loadClass('net.minecraftforge.gradle.userdev.tasks.RenameJar')
+    def mcpToSrg = p.tasks.getByName('createMcpToSrg')
+    p.tasks.create('honeyMotionSrgProbeJar', renameJar) {
+        dependsOn probeJar, mcpToSrg
+        input probeJar.archivePath
+        mappings mcpToSrg.outputs.files.singleFile
+        setOutput(new File(output, 'srg/rb-honey-motion-probe.jar'))
+        setClasspath(p.sourceSets.main.output + p.sourceSets.main.compileClasspath)
+        setArgs(['--in-jar', '{input}', '--out-jar', '{output}', '--srg-in', '{mappings}', '--live'])
+    }
+    File runDir = new File(scratch, 'run/server')
+    File result = new File(runDir, 'honey-motion-result.txt')
+    p.tasks.create('honeyMotionSmoke') { dependsOn 'runServer' }
+    p.tasks.withType(JavaExec).all { JavaExec launch ->
+        if (launch.name != 'runServer') return
+        launch.dependsOn compileProbe
+        launch.doFirst {
+            if (launch.main != 'net.minecraftforge.legacydev.MainServer' || launch.workingDir.canonicalFile != runDir
+                    || runDir.canonicalFile != runDir || (runDir.listFiles() ?: []).size() != 0) {
+                throw new GradleException("Expected the dev launcher and an unused run/server: ${runDir}")
+            }
+            p.copy { from new File(fixture, 'honey'); into new File(runDir, 'config/resourcefulbees/honey') }
+            new File(runDir, '.rb-honey-motion-probe').text = 'dev\n'
+            launch.environment 'tweakClass', 'com.teamresourceful.resourcefulbees.smoke.motion.launch.HoneyMotionTweaker'
+            launch.systemProperty 'java.awt.headless', 'true'
+            launch.systemProperty 'rb.motion.expected', expected
+            if (itemMode != null) launch.systemProperty 'rb.item.expected', itemMode
+            launch.classpath += p.files(compileProbe.destinationDir)
+        }
+        launch.doLast {
+            String sentinel = "PASS RB112 HONEY MOTION ${expected}: 36 impulse samples; 6 natural drops; 3 item samples"
+            List<String> lines = result.isFile() ? result.readLines('UTF-8') : []
+            if (lines.isEmpty() || lines.last() != sentinel || new File(runDir, 'eula.txt').exists()
+                    || new File(runDir, 'server.properties').exists()) {
+                throw new GradleException("Honey motion smoke did not pass without dedicated boot: ${result}")
+            }
+            p.logger.lifecycle("Verified ${sentinel}")
+            if (itemMode != null) {
+                String itemSentinel = "PASS RB112 HONEY ITEM ${itemMode}: 96 still/shifts, 6 currents, 10 controls"
+                File itemResult = new File(runDir, 'honey-item-result.txt')
+                List<String> rows = itemResult.isFile() ? itemResult.readLines('UTF-8') : []
+                if (rows.isEmpty() || rows.last() != itemSentinel || rows.size() != 113) {
+                    throw new GradleException("Honey item matrix did not pass: ${itemResult}")
+                }
+                p.logger.lifecycle("Verified ${itemSentinel}")
+            }
+        }
+    }
+}

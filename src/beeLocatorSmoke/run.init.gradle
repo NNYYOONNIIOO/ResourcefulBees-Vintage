@@ -1,0 +1,51 @@
+// Opt-in, no client launch, dedicated init, EULA or shared run directory.
+gradle.projectsEvaluated {
+    def p = gradle.rootProject
+    if (!p.hasProperty('portWorkDir') || p.file(p.property('portWorkDir')).canonicalFile == p.projectDir.canonicalFile) {
+        throw new GradleException('Bee locator smoke requires a separate -PportWorkDir')
+    }
+    File runDir = new File(p.file(p.property('portWorkDir')).canonicalFile, 'run/server')
+    File result = new File(runDir, 'bee-locator-result.txt')
+    def compileProbe = p.tasks.create('compileBeeLocatorSmoke', JavaCompile) {
+        dependsOn p.tasks.classes
+        source p.fileTree('src/beeLocatorSmoke/java') { include '**/*.java' }
+        classpath = p.sourceSets.main.runtimeClasspath
+        destinationDir = new File(p.buildDir, 'bee-locator-smoke-classes')
+        sourceCompatibility = targetCompatibility = '1.8'
+    }
+    if (p.hasProperty('beeLocatorRelease')) {
+        def probeJar = p.tasks.create('beeLocatorProbeJar', Jar) {
+            dependsOn compileProbe
+            from compileProbe.destinationDir
+            destinationDir = new File(p.buildDir, 'bee-locator-smoke')
+            archiveName = 'bee-locator-probe.jar'
+        }
+        def reobfProbe = p.extensions.getByName('reobf').create('beeLocatorProbeJar')
+        def mappings = p.tasks.getByName('createMcpToSrg')
+        reobfProbe.dependsOn probeJar, mappings
+        reobfProbe.setInput(probeJar.archivePath)
+        reobfProbe.setMappings(mappings.output)
+        reobfProbe.setClasspath(p.sourceSets.main.runtimeClasspath)
+    }
+    p.tasks.create('beeLocatorSmoke') { dependsOn 'runServer' }
+    p.tasks.withType(JavaExec).all { JavaExec launch ->
+        if (launch.name != 'runServer') return
+        launch.dependsOn compileProbe
+        launch.doFirst {
+            if (launch.main != 'net.minecraftforge.legacydev.MainServer' || launch.workingDir.canonicalFile != runDir
+                    || runDir.canonicalFile != runDir || (runDir.listFiles() ?: []).size() != 0) {
+                throw new GradleException("Bee locator smoke needs the Forge dev launcher and an unused run/server directory: ${runDir}")
+            }
+            launch.environment 'tweakClass', 'com.teamresourceful.resourcefulbees.locator.launch.BeeLocatorTweaker'
+            launch.maxHeapSize = '1536m'
+            launch.systemProperty 'java.awt.headless', 'true'
+            launch.classpath += p.files(compileProbe.destinationDir)
+        }
+        launch.doLast {
+            if (!result.isFile() || result.readLines('UTF-8').last() != 'PASS RB112 BEE LOCATOR'
+                    || new File(runDir, 'eula.txt').exists() || new File(runDir, 'server.properties').exists()) {
+                throw new GradleException("Bee locator smoke did not pass without a dedicated boot: ${result}")
+            }
+        }
+    }
+}

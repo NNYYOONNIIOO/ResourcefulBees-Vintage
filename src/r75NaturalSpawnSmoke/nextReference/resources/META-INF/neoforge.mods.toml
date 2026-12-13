@@ -1,0 +1,13 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="All Rights Reserved"
+[[mods]]
+modId="rb_r75_next_reference"
+version="1.0.0"
+displayName="RB R75 next-frame 26.3 terrain scout"
+[[dependencies.rb_r75_next_reference]]
+modId="resourcefulbees"
+type="required"
+versionRange="[2.0.1-alpha.1]"
+ordering="AFTER"
+side="CLIENT"

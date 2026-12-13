@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "parity_port_commit": "64c2457bcede73fd320fc2e5e9177785069b7e9f",
+  "parity_report_sha256": "7beecd492439fc264e14f3ab56b65b39ad4fdfad1351ad04a78f096141105a56",
+  "reference_only_receipt_sha256": "59d379a8a820f65d09249f55b8089e69c9dc8d41c04a6bb2814ff6f79ed5b555",
+  "scope": "Same candidate and probe as the 800-frame natural-start matrix, regular registered goals retained. The natural flight and hover path is not replayed on 26.3 in this suite; the single failed run cannot establish whether the difference is version-specific or a mismatch with the donor.",
+  "passed": false,
+  "runs": [
+    {
+      "mode": "default",
+      "ffd": "1.7.0",
+      "artifacts": {
+        "port": "249e15f3b051344623df16595b16a757e4c4d9fcf83a8b696ed93e532c5c2f16",
+        "probe": "a250517c33f5e569cd6903d4bb9f282ae5b5479eb834ba0e7b336c632c9d4fc7",
+        "ffd": "53ee00500a91a529c0fcab499cc04d0b1dc1c1f99b0ee6ab23467644577e6f59"
+      },
+      "receipt_sha256": "e6b650e06fdba99ee281d162a279b0f5c7caf7fe9d3be450e842257ee322c0de",
+      "checks": 39,
+      "retarget_tick": 46,
+      "nectar_tick": 1342,
+      "hive_tick": 1378,
+      "passed": true,
+      "native_controls": [
+        "native FFD bee keeps its own goal list",
+        "native FFD Dipper flower order remains functional",
+        "native FFD autonomous block flower scan remains functional"
+      ]
+    },
+    {
+      "mode": "manual",
+      "ffd": "1.7.0",
+      "artifacts": {
+        "port": "249e15f3b051344623df16595b16a757e4c4d9fcf83a8b696ed93e532c5c2f16",
+        "probe": "a250517c33f5e569cd6903d4bb9f282ae5b5479eb834ba0e7b336c632c9d4fc7",
+        "ffd": "53ee00500a91a529c0fcab499cc04d0b1dc1c1f99b0ee6ab23467644577e6f59"
+      },
+      "receipt_sha256": "b22b60bef418d8edc1ef8a9e1f72c72acfcc0859a1ba285611a3b752b983015e",
+      "checks": 47,
+      "retarget_tick": 35,
+      "nectar_tick": 1109,
+      "hive_tick": 1147,
+      "passed": true,
+      "native_controls": [
+        "native FFD bee keeps its own goal list",
+        "native FFD Dipper flower order remains functional",
+        "native FFD autonomous block flower scan remains functional"
+      ]
+    },
+    {
+      "mode": "default",
+      "ffd": "1.7.1",
+      "artifacts": {
+        "port": "249e15f3b051344623df16595b16a757e4c4d9fcf83a8b696ed93e532c5c2f16",
+        "probe": "a250517c33f5e569cd6903d4bb9f282ae5b5479eb834ba0e7b336c632c9d4fc7",
+        "ffd": "6bf5dce03cca58b9e0a448df329a9401f6b4215b639010e700634f2099e31b76"
+      },
+      "receipt_sha256": "b9a8744c9b3dfe219162a20384d05265f44dfaf5a2ac0e9f81d6ce8b7ca80e31",
+      "checks": 40,
+      "failure": "FAIL java.util.concurrent.ExecutionException: java.lang.AssertionError: journey did not finish; retargeted=true, nectar=false, bee=BlockPos{x=959, y=67, z=38}, flower=null, home=BlockPos{x=965, y=65, z=28}, occupants=0",
+      "visit_restarted_tick": 261,
+      "address_cleared_tick": 1461,
+      "visit_stopped_tick": 1463,
+      "flight": [
+        "world-ticked active block visit stops when the Dipper replaces its order (tick 57)",
+        "journey tick=58 visiting=false cooldown=0 bee=(969.525579898226, 66.07207512030543, 26.573964492767402) flower=BlockPos{x=969, y=65, z=29} verticalCollision=false",
+        "journey tick=200 visiting=false cooldown=58 bee=(979.2031443096133, 67.30763456010935, 28.98362770378297) flower=BlockPos{x=969, y=65, z=29} verticalCollision=false",
+        "journey tick=261 visiting=true cooldown=0 bee=(981.7606822409546, 66.96146298227379, 34.31017050288966) flower=BlockPos{x=969, y=65, z=29} verticalCollision=false",
+        "journey tick=400 visiting=true cooldown=0 bee=(977.1157099617299, 66.51020370550808, 34.390925370534944) flower=BlockPos{x=969, y=65, z=29} verticalCollision=false",
+        "journey tick=600 visiting=true cooldown=0 bee=(971.8069046680415, 66.51020370550808, 31.33451669658016) flower=BlockPos{x=969, y=65, z=29} verticalCollision=false",
+        "journey tick=800 visiting=true cooldown=0 bee=(969.3341278982579, 66.0, 29.479255219585582) flower=BlockPos{x=969, y=65, z=29} verticalCollision=false",
+        "journey tick=1000 visiting=true cooldown=0 bee=(969.2542274865482, 66.0, 29.406440458563893) flower=BlockPos{x=969, y=65, z=29} verticalCollision=false",
+        "journey tick=1200 visiting=true cooldown=0 bee=(969.5691597048158, 66.0, 29.718398410924728) flower=BlockPos{x=969, y=65, z=29} verticalCollision=false",
+        "journey tick=1400 visiting=true cooldown=0 bee=(969.4810806102334, 66.0, 29.418909532256535) flower=BlockPos{x=969, y=65, z=29} verticalCollision=false",
+        "journey tick=1461 visiting=true cooldown=0 bee=(969.4232492171024, 66.0, 29.441916628987762) flower=null verticalCollision=false",
+        "journey tick=1463 visiting=false cooldown=199 bee=(969.4232492171024, 66.0, 29.441916628987762) flower=null verticalCollision=false",
+        "journey tick=1600 visiting=false cooldown=62 bee=(968.4918588208258, 66.0, 37.55162966977389) flower=null verticalCollision=false"
+      ],
+      "passed": false,
+      "native_controls": [
+        "native FFD bee keeps its own goal list",
+        "native FFD Dipper flower order remains functional",
+        "native FFD autonomous block flower scan remains functional"
+      ]
+    },
+    {
+      "mode": "manual",
+      "ffd": "1.7.1",
+      "artifacts": {
+        "port": "249e15f3b051344623df16595b16a757e4c4d9fcf83a8b696ed93e532c5c2f16",
+        "probe": "a250517c33f5e569cd6903d4bb9f282ae5b5479eb834ba0e7b336c632c9d4fc7",
+        "ffd": "6bf5dce03cca58b9e0a448df329a9401f6b4215b639010e700634f2099e31b76"
+      },
+      "receipt_sha256": "073b476ba9b0731201a5da3fb591359fe2d4a1acb6544a4e34d6ae5680ee2444",
+      "checks": 49,
+      "retarget_tick": 57,
+      "nectar_tick": 1395,
+      "hive_tick": 1432,
+      "passed": true,
+      "native_controls": [
+        "native FFD bee keeps its own goal list",
+        "native FFD Dipper flower order remains functional",
+        "native FFD autonomous block flower scan remains functional"
+      ]
+    }
+  ]
+}

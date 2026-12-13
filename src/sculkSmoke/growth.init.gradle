@@ -1,0 +1,69 @@
+// Opt in with -I. Keep the growth/catalyst probe out of the normal build and other smoke launchers.
+gradle.projectsEvaluated {
+    def p = gradle.rootProject
+    if (!p.hasProperty('portWorkDir')) {
+        throw new GradleException('Sculk growth smoke requires -PportWorkDir=<unused scratch directory>')
+    }
+    File work = p.file(p.property('portWorkDir')).canonicalFile
+    File repo = p.projectDir.canonicalFile
+    if (work.toPath().startsWith(repo.toPath()) || repo.toPath().startsWith(work.toPath())) {
+        throw new GradleException('Sculk growth smoke requires a separate scratch directory')
+    }
+    File runDir = new File(work, 'run/server')
+    File fixture = new File(runDir, 'config/resourcefulbees/bees/Sculk Smoke.json')
+    File result = new File(runDir, 'sculk-growth-result.txt')
+    def compileProbe = p.tasks.create('compileSculkGrowthSmoke', JavaCompile) {
+        dependsOn p.tasks.classes
+        source p.fileTree('src/sculkSmoke/growth/java') { include '**/*.java' }
+        classpath = p.sourceSets.main.runtimeClasspath
+        destinationDir = new File(p.buildDir, 'sculk-growth-probe/classes')
+        options.encoding = 'UTF-8'
+        sourceCompatibility = '1.8'
+        targetCompatibility = '1.8'
+    }
+    def probeJar = p.tasks.create('sculkGrowthProbeJar', Jar) {
+        dependsOn compileProbe
+        from compileProbe.destinationDir
+        archiveName = 'rb-sculk-growth-probe.jar'
+        destinationDir = new File(p.buildDir, 'sculk-growth-probe')
+    }
+    def mappings = p.tasks.getByName('createMcpToSrg')
+    // Resolve the effective mapping output lazily: other opt-in probes can relocate it.
+    File remapper = new File(gradle.gradleUserHomeDir,
+            'caches/forge_gradle/maven_downloader/net/md-5/SpecialSource/1.8.3/SpecialSource-1.8.3-shaded.jar')
+    File srgJar = new File(probeJar.destinationDir, 'srg/rb-sculk-growth-probe.jar')
+    p.tasks.create('sculkGrowthSrgProbeJar', JavaExec) {
+        group = 'verification'
+        description = 'Compile the Sculk growth/catalyst probe for the stock Forge SRG runtime.'
+        dependsOn probeJar, mappings
+        inputs.files { [probeJar.archivePath, mappings.output, remapper] }
+        outputs.file srgJar
+        workingDir probeJar.destinationDir
+        main = 'net.md_5.specialsource.SpecialSource'
+        classpath = p.files(remapper) + compileProbe.classpath
+        doFirst {
+            if (!remapper.isFile()) throw new GradleException('Missing cached SpecialSource 1.8.3')
+            java.nio.file.Files.createDirectories(srgJar.parentFile.toPath())
+            args '--in-jar', probeJar.archivePath, '--out-jar', srgJar, '--srg-in', mappings.output, '--live'
+        }
+    }
+    p.tasks.withType(JavaExec).all { launch ->
+        if (launch.name != 'runServer') return
+        launch.dependsOn compileProbe
+        launch.doFirst {
+            if (launch.workingDir.canonicalFile != runDir || (runDir.listFiles() ?: []).size() != 0) {
+                throw new GradleException('Sculk growth needs an unused run/server directory (no eula.txt)')
+            }
+            java.nio.file.Files.createDirectories(fixture.parentFile.toPath())
+            java.nio.file.Files.copy(p.file('src/sculkSmoke/fixtures/Sculk Smoke.json').toPath(), fixture.toPath())
+            launch.environment 'tweakClass', 'com.teamresourceful.resourcefulbees.smoke.growth.launch.SculkGrowthTweaker'
+            launch.systemProperty 'java.awt.headless', 'true'
+            launch.classpath += p.files(compileProbe.destinationDir)
+        }
+        launch.doLast {
+            if (!result.isFile() || result.getText('UTF-8').trim() != 'PASS' || new File(runDir, 'eula.txt').exists()) {
+                throw new GradleException("Sculk growth did not pass without an EULA: ${result}")
+            }
+        }
+    }
+}

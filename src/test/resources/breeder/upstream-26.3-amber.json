@@ -1,0 +1,65 @@
+{
+  "parent1": {
+    "parent": {
+      "id": "orchard:amber_bee",
+      "neoforge:ingredient_type": "resourcefulbees:bee_jar"
+    },
+    "displayEntity": "orchard:amber_bee",
+    "feedAmount": 3,
+    "feedItems": [
+      "minecraft:poppy",
+      "minecraft:blue_orchid"
+    ]
+  },
+  "parent2": {
+    "parent": {
+      "id": "gardens:reed_bee",
+      "neoforge:ingredient_type": "resourcefulbees:bee_jar"
+    },
+    "displayEntity": "gardens:reed_bee",
+    "feedAmount": 1,
+    "feedItems": "minecraft:lava_bucket",
+    "returnItem": {
+      "id": "minecraft:bucket"
+    }
+  },
+  "outputs": [
+    {
+      "child": {
+        "id": "resourcefulbees:bee_jar",
+        "components": {
+          "resourcefulbees:jar_bee": {
+            "entity_type": "orchard:saffron_bee",
+            "insertion_game_time": 0,
+            "display_name": {
+              "translate": "entity.orchard.saffron_bee"
+            },
+            "color": "#c0fe"
+          }
+        }
+      },
+      "entity": "orchard:saffron_bee",
+      "weight": 2.0,
+      "chance": 0.25
+    },
+    {
+      "child": {
+        "id": "resourcefulbees:bee_jar",
+        "components": {
+          "resourcefulbees:jar_bee": {
+            "entity_type": "wilds:indigo_bee",
+            "insertion_game_time": 0,
+            "display_name": {
+              "translate": "entity.wilds.indigo_bee"
+            },
+            "color": "rainbow"
+          }
+        }
+      },
+      "entity": "wilds:indigo_bee",
+      "weight": 8.0,
+      "chance": 0.75
+    }
+  ],
+  "type": "resourcefulbees:breeder"
+}

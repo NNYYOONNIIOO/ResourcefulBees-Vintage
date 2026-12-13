@@ -1,0 +1,39 @@
+{
+  "expected_position_rng": "initiator",
+  "observed_position_rng": "initiator",
+  "passed": true,
+  "baseline_defect_reproduced": false,
+  "matches_expected": true,
+  "forge": "1.12.2-forge-14.23.5.2859",
+  "jvm_exit": 0,
+  "artifact_sha256": {
+    "resourcefulbees-port.jar": "37c9afbbee367ad552895cc8329f75fdb7432ab25067d74a4669bd46f78e7fa2",
+    "farmers-future-delight-9963505.jar": "53ee00500a91a529c0fcab499cc04d0b1dc1c1f99b0ee6ab23467644577e6f59",
+    "rb-natural-offspring-probe.jar": "cee8214a51f7530848be4e34d95f399fed4597dec3dda54ea0d04c1684dc8f87"
+  },
+  "world_gaussians": 15,
+  "world_doubles": 0,
+  "initiator_doubles": 15,
+  "partner_doubles": 0,
+  "packet_groups_matched": 5,
+  "particles_per_group": 50,
+  "equality_hatch_passed": true,
+  "just_above_failure_passed": true,
+  "natural_control_passed": true,
+  "shared_optional_outcomes": {
+    "dragon_equal": true,
+    "dragon_above": true,
+    "cancel": true,
+    "null_child": true,
+    "replace_child": true
+  },
+  "join_rejection_result": "preserved",
+  "outcomes_receipt": "D:\\codex\\2026-12-01\\qi-wa\\work\\rb12-natural-offspring-particles-20261205-run\\candidate-after-01\\verified-results.json",
+  "outcomes_sha256": "38cefc3ab9cf1d827c5c565f948214c511686f4aa716490f251259131a198b9c",
+  "particle_trace": "D:\\codex\\2026-12-01\\qi-wa\\work\\rb12-natural-offspring-particles-20261205-run\\candidate-after-01\\client\\natural-offspring-particles-result.json",
+  "particle_trace_sha256": "184236a2600d8dd16665f82e941fd3dd1737bcfe747fa1eabff74d6696b31c9e",
+  "client_log": "D:\\codex\\2026-12-01\\qi-wa\\work\\rb12-natural-offspring-particles-20261205-run\\candidate-after-01\\client.log",
+  "client_log_sha256": "7912e0d89be39cf4e39cc9a251ae290bda293b2e4b51b7bd770cc535313dc275",
+  "desktop": "D:\\codex\\2026-12-01\\qi-wa\\work\\rb12-natural-offspring-particles-20261205-run\\candidate-after-01\\desktop.txt",
+  "desktop_sha256": "fd3c93ddf2c0c57ffcc9b4846ca7ffbe0ab1c7483857b2d8286cbe0290f2115e"
+}

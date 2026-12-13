@@ -1,0 +1,19 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "all": "resourcefulbees:block/waxed_shelf",
+    "particle": "resourcefulbees:block/waxed_planks"
+  },
+  "elements": [
+    {
+      "from": [0, 4, 13],
+      "to": [16, 12, 13],
+      "faces": {
+        "north": {
+          "uv": [8, 12, 16, 16],
+          "texture": "#all"
+        }
+      }
+    }
+  ]
+}

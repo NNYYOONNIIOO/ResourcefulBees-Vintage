@@ -1,0 +1,12 @@
+{
+  "existingProfessionMode": 2,
+  "mappings": [
+    {
+      "profession": "resourcefulbees:beekeeper",
+      "career": "beekeeper",
+      "workstations": [
+        { "block": "resourcefulbees:nest/oak/1" }
+      ]
+    }
+  ]
+}

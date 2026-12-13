@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "farmers_future_delight:honeycomb"
+    }
+  ],
+  "result": {
+    "item": "resourcefulbees:wax"
+  }
+}

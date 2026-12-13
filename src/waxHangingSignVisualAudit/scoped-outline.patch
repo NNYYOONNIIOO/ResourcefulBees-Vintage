@@ -1,0 +1,22 @@
+diff --git a/src/main/java/com/teamresourceful/resourcefulbees/client/RenderWaxedHangingSign.java b/src/main/java/com/teamresourceful/resourcefulbees/client/RenderWaxedHangingSign.java
+index 75e50392..dd8a868b 100644
+--- a/src/main/java/com/teamresourceful/resourcefulbees/client/RenderWaxedHangingSign.java
++++ b/src/main/java/com/teamresourceful/resourcefulbees/client/RenderWaxedHangingSign.java
+@@ -11,0 +12 @@ import net.minecraft.entity.Entity;
++import net.minecraft.item.ItemStack;
+@@ -14,0 +16 @@ import xy177.farmersfuturedelight.common.FFDSignText;
++import xy177.farmersfuturedelight.common.registry.FFDItems;
+@@ -40,0 +43,6 @@ final class RenderWaxedHangingSign extends TileEntitySpecialRenderer<BlockWaxedH
++    private static boolean isFirstPersonScoping(Minecraft mc) {
++        if (mc.gameSettings.thirdPersonView != 0 || mc.player == null || !mc.player.isHandActive()) return false;
++        ItemStack active = mc.player.getActiveItemStack();
++        return !active.isEmpty() && active.getItem() == FFDItems.SPYGLASS;
++    }
++
+@@ -45,2 +53,4 @@ final class RenderWaxedHangingSign extends TileEntitySpecialRenderer<BlockWaxedH
+-        Entity camera = Minecraft.getMinecraft().getRenderViewEntity();
+-        boolean outline = color == 0 || camera != null && camera.getDistanceSqToCenter(sign.getPos()) < 256D;
++        Minecraft mc = Minecraft.getMinecraft();
++        Entity camera = mc.getRenderViewEntity();
++        boolean outline = color == 0 || isFirstPersonScoping(mc)
++                || camera != null && camera.getDistanceSqToCenter(sign.getPos()) < 256D;

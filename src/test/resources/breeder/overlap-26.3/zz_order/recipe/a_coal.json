@@ -1,0 +1,1 @@
+{"type": "resourcefulbees:breeder", "time": 100, "parent1": {"parent": "resourcefulbees:bee_jar", "feedItems": "minecraft:poppy", "feedAmount": 4}, "parent2": {"parent": "resourcefulbees:bee_jar", "feedItems": "minecraft:poppy", "feedAmount": 4}, "outputs": [{"child": "minecraft:diamond"}]}

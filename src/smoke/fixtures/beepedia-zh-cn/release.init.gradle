@@ -1,0 +1,26 @@
+import org.gradle.api.tasks.bundling.Jar
+
+// Package the existing smoke source set as a separate FML mod for a stock Forge client.
+gradle.projectsEvaluated {
+    def p = gradle.rootProject
+    if (!p.hasProperty('beepediaSmoke') || !p.hasProperty('portWorkDir')
+            || p.file(p.property('portWorkDir')).canonicalFile.toPath().startsWith(p.projectDir.canonicalFile.toPath())) {
+        throw new GradleException('Use -PbeepediaSmoke with an external -PportWorkDir')
+    }
+    def smoke = p.sourceSets.getByName('smoke')
+    def probe = p.tasks.create('beepediaLocalProbeJar', Jar) {
+        from smoke.output
+        archiveName = 'beepedia-smoke.jar'
+        destinationDir = new File(p.buildDir, 'beepedia-smoke-probe')
+    }
+    def rename = p.buildscript.classLoader.loadClass('net.minecraftforge.gradle.userdev.tasks.RenameJar')
+    def mcpToSrg = p.tasks.getByName('createMcpToSrg')
+    p.tasks.create('beepediaLocalSrgProbeJar', rename) {
+        dependsOn probe, mcpToSrg
+        input probe.archivePath
+        mappings mcpToSrg.outputs.files.singleFile
+        setOutput(new File(p.buildDir, 'beepedia-smoke-probe/srg/beepedia-smoke.jar'))
+        setClasspath(smoke.compileClasspath)
+        setArgs(['--in-jar', '{input}', '--out-jar', '{output}', '--srg-in', '{mappings}', '--live'])
+    }
+}

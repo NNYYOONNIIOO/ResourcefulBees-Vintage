@@ -1,0 +1,37 @@
+{
+  "parent": "resourcefulbees:resourcefulbees/scraper",
+  "criteria": {
+    "has_smoker": {
+      "conditions": {
+        "items": [
+          {
+            "item": "resourcefulbees:smoker"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.resourcefulbees.smoker.description"
+    },
+    "icon": {
+      "item": "resourcefulbees:smoker"
+    },
+    "title": {
+      "translate": "advancements.resourcefulbees.smoker.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_smoker"
+    ]
+  ],
+  "conditions": [
+    {
+      "type": "minecraft:item_exists",
+      "item": "resourcefulbees:gold_rose_bush"
+    }
+  ]
+}

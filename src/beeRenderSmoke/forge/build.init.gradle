@@ -1,0 +1,51 @@
+import org.gradle.api.tasks.bundling.Jar
+
+// Test-only mod, mapped separately to run with an ordinary release in mods/.
+gradle.projectsEvaluated {
+    def p = gradle.rootProject
+    if (!p.hasProperty('portWorkDir')) throw new GradleException('Use an external -PportWorkDir for the bee render probe')
+    if (p.file(p.property('portWorkDir')).canonicalFile.toPath().startsWith(p.projectDir.canonicalFile.toPath())) {
+        throw new GradleException('Use an external -PportWorkDir for the bee render probe')
+    }
+    def source = p.sourceSets.create('beeRenderProbe') {
+        java.srcDir('src/beeRenderSmoke/forge/java')
+        compileClasspath += p.sourceSets.main.output + p.configurations.compileClasspath
+    }
+    def displayChecks = p.sourceSets.create('beeDisplayProbeTest') {
+        java.srcDir('src/beeRenderSmoke/forge/test')
+        compileClasspath += source.output + p.sourceSets.main.output + p.sourceSets.main.compileClasspath
+        runtimeClasspath += source.output + p.sourceSets.main.runtimeClasspath
+    }
+    p.tasks.create('beeDisplayPlanTest', JavaExec) {
+        dependsOn displayChecks.classesTaskName
+        classpath = displayChecks.runtimeClasspath
+        main = 'local.rb112.beerender.BeeDisplayPlanTest'
+        doFirst {
+            def receipt = p.findProperty('beeDisplayPlanReceipt')
+            if (!receipt || !p.file(receipt).isFile()) {
+                throw new GradleException('Set -PbeeDisplayPlanReceipt to a bee display --static ASSETS_PASS receipt')
+            }
+            args p.file(receipt).absolutePath
+        }
+    }
+    p.tasks.create('beeDisplayUvTest', JavaExec) {
+        dependsOn displayChecks.classesTaskName
+        classpath = displayChecks.runtimeClasspath
+        main = 'com.teamresourceful.resourcefulbees.client.BeeDisplayUvControlTest'
+    }
+    def probe = p.tasks.create('beeRenderProbeJar', Jar) {
+        from source.output
+        archiveName = 'bee-render-probe.jar'
+        destinationDir = new File(p.buildDir, 'bee-render-probe')
+    }
+    def remap = p.buildscript.classLoader.loadClass('net.minecraftforge.gradle.userdev.tasks.RenameJar')
+    def mcpToSrg = p.tasks.getByName('createMcpToSrg')
+    p.tasks.create('beeRenderSrgProbeJar', remap) {
+        dependsOn probe, mcpToSrg
+        input probe.archivePath
+        mappings mcpToSrg.outputs.files.singleFile
+        setOutput(new File(p.buildDir, 'bee-render-probe/srg/bee-render-probe.jar'))
+        setClasspath(source.compileClasspath)
+        setArgs(['--in-jar', '{input}', '--out-jar', '{output}', '--srg-in', '{mappings}', '--live'])
+    }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["IHI", "IMI", "WWW"],
+  "key": {
+    "I": {"type": "resourcefulbees:item_tag", "tag": "c:ingots/iron"},
+    "H": {"type": "resourcefulbees:item_tag", "tag": "c:honeycombs"},
+    "M": {"item": "resourcefulbees:waxed_machine_block"},
+    "W": {"item": "resourcefulbees:waxed_slab"}
+  },
+  "result": {"item": "resourcefulbees:centrifuge"}
+}

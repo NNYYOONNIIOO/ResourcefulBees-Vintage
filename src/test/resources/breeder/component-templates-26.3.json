@@ -1,0 +1,41 @@
+{
+  "type": "resourcefulbees:breeder",
+  "time": 100,
+  "parent1": {
+    "parent": "resourcefulbees:bee_jar",
+    "feedItems": "minecraft:stick",
+    "feedAmount": 2,
+    "returnItem": {
+      "id": "minecraft:bone_meal",
+      "count": 7,
+      "components": {
+        "minecraft:custom_data": {
+          "fixture": {"stage": 4, "passed": true},
+          "Damage": 23
+        }
+      }
+    }
+  },
+  "parent2": {
+    "parent": "resourcefulbees:bee_jar",
+    "feedItems": "minecraft:flint"
+  },
+  "outputs": [{
+    "child": {
+      "id": "minecraft:iron_pickaxe",
+      "components": {
+        "minecraft:damage": 37,
+        "minecraft:repair_cost": 5,
+        "minecraft:unbreakable": {},
+        "minecraft:custom_data": {
+          "fixture": {"stage": 9, "label": "port-marker"},
+          "Unbreakable": false,
+          "sample": [1, 300, "mixed", {"": 3}],
+          "time": 4294967337,
+          "float": 1.25,
+          "double": 0.1
+        }
+      }
+    }
+  }]
+}

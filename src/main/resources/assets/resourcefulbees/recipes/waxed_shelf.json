@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SSS",
+    "   ",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "resourcefulbees:stripped_waxed_log"
+    }
+  },
+  "result": {
+    "item": "resourcefulbees:waxed_shelf",
+    "count": 6
+  }
+}

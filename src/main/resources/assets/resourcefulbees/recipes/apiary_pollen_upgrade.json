@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " F ",
+    "CMC",
+    " F "
+  ],
+  "key": {
+    "F": {
+      "item": "minecraft:yellow_flower",
+      "data": 0
+    },
+    "C": {
+      "item": "farmers_future_delight:honeycomb"
+    },
+    "M": {
+      "item": "resourcefulbees:waxed_machine_block"
+    }
+  },
+  "result": {
+    "item": "resourcefulbees:apiary_pollen_upgrade"
+  }
+}

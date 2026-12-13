@@ -1,0 +1,15 @@
+diff --git a/src/main/java/com/teamresourceful/resourcefulbees/breeder/ContainerBreeder.java b/src/main/java/com/teamresourceful/resourcefulbees/breeder/ContainerBreeder.java
+--- a/src/main/java/com/teamresourceful/resourcefulbees/breeder/ContainerBreeder.java
++++ b/src/main/java/com/teamresourceful/resourcefulbees/breeder/ContainerBreeder.java
+@@ -56,9 +56,8 @@ public final class ContainerBreeder extends Container {
+         if (index < TileBreeder.SLOTS) {
+             if (!mergeItemStack(stack, TileBreeder.SLOTS, inventorySlots.size(), true)) return ItemStack.EMPTY;
+         } else if (!mergeItemStack(stack, 0, TileBreeder.OUTPUT_START, false)) {
+-            int mainEnd = TileBreeder.SLOTS + 27;
+-            if (!(index < mainEnd ? mergeItemStack(stack, mainEnd, inventorySlots.size(), false)
+-                    : mergeItemStack(stack, TileBreeder.SLOTS, mainEnd, false))) return ItemStack.EMPTY;
++            // Like the donor menu, a failed insertion leaves the player slot alone.
++            return ItemStack.EMPTY;
+         }
+         if (result.getCount() == stack.getCount()) return ItemStack.EMPTY;
+         if (stack.isEmpty()) slot.putStack(ItemStack.EMPTY);

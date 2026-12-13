@@ -1,0 +1,80 @@
+{
+  "schema": "rb-open-world-loose-bee-terrain-frame/v1",
+  "frame_id": "overworld-plains-seed-1313166164-ring-320",
+  "base_protocol_sha256": "f590a8f3740a2e653f78ca7bdfa51ea746a48b67d63ebeb1b9a37587023083b6",
+  "layer": "overworld/plains",
+  "world_seed": 1313166164,
+  "fresh_normal_save": true,
+  "candidate_ring": {
+    "outer_extent_xz": 320,
+    "exclude_extent_xz": 256,
+    "spacing": 64,
+    "order": [
+      "radius_squared",
+      "z",
+      "x"
+    ]
+  },
+  "survey": {
+    "horizontal_block_radius": 128,
+    "grid_offsets": [
+      -112,
+      -80,
+      -48,
+      -16,
+      16,
+      48,
+      80,
+      112
+    ],
+    "order": [
+      "z",
+      "x"
+    ],
+    "cells_per_candidate": 52,
+    "plains_at_least": 39,
+    "chooser": "first_dry_clear_plains_center_with_coverage; do_not_replace_after_login"
+  },
+  "centers_xz": [
+    [0, -320],
+    [-320, 0],
+    [320, 0],
+    [0, 320],
+    [-64, -320],
+    [64, -320],
+    [-320, -64],
+    [320, -64],
+    [-320, 64],
+    [320, 64],
+    [-64, 320],
+    [64, 320],
+    [-128, -320],
+    [128, -320],
+    [-320, -128],
+    [320, -128],
+    [-320, 128],
+    [320, 128],
+    [-128, 320],
+    [128, 320],
+    [-192, -320],
+    [192, -320],
+    [-320, -192],
+    [320, -192],
+    [-320, 192],
+    [320, 192],
+    [-192, 320],
+    [192, 320],
+    [-256, -320],
+    [256, -320],
+    [-320, -256],
+    [320, -256],
+    [-320, 256],
+    [320, 256],
+    [-256, 320],
+    [256, 320],
+    [-320, -320],
+    [320, -320],
+    [-320, 320],
+    [320, 320]
+  ]
+}

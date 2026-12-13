@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+    <Appenders>
+        <Console name="Plain" target="SYSTEM_OUT">
+            <PatternLayout charset="UTF-8" pattern="%d{HH:mm:ss.SSS} [%t/%p] [%c] %m%n%ex{full}"/>
+        </Console>
+    </Appenders>
+    <Loggers>
+        <Root level="info"><AppenderRef ref="Plain"/></Root>
+    </Loggers>
+</Configuration>

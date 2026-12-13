@@ -1,0 +1,37 @@
+{
+  "parent": "resourcefulbees:resourcefulbees/t2_hive_upgrade",
+  "criteria": {
+    "has_t3_hive_upgrade": {
+      "conditions": {
+        "items": [
+          {
+            "item": "resourcefulbees:t3_nest_upgrade"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.resourcefulbees.t3_hive_upgrade.description"
+    },
+    "icon": {
+      "item": "resourcefulbees:t3_nest_upgrade"
+    },
+    "title": {
+      "translate": "advancements.resourcefulbees.t3_hive_upgrade.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_t3_hive_upgrade"
+    ]
+  ],
+  "conditions": [
+    {
+      "type": "minecraft:item_exists",
+      "item": "resourcefulbees:gold_rose_bush"
+    }
+  ]
+}

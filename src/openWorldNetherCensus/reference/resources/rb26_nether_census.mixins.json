@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "rb26.nether.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["NetherCacheObserver", "NetherHolderObserver", "NetherRegionObserver"],
+  "injectors": {"defaultRequire": 1}
+}

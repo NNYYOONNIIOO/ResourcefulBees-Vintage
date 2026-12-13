@@ -1,0 +1,7 @@
+{
+  "resourcefulbees:bottle/v1": {"color": "#e7a74e"},
+  "resourcefulbees:fluid/v1": {
+    "rendering": {"color": "#e7a74e"},
+    "attributes": {"motionScale": 0.125, "fallDistanceModifier": 0.8, "canPushEntities": true}
+  }
+}

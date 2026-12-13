@@ -1,0 +1,322 @@
+{
+  "fixed_26_3": {
+    "source_fixture_revision": "a6779082cf1ce9cbf66be0cc2caec2ff974a1d20",
+    "result": {
+      "path": "D:/codex/2026-12-01/qi-wa/work/rb26-natural-offspring-20261205/run-primary-local-01/game/natural-offspring-results.json",
+      "sha256": "27e4d659eb3205a9e7475b79cfe1c8c4ed210607d8163e609aef8304364fdc66"
+    },
+    "jar_sha256": "c644833733af27fe872ef9f7162b2c4730229103f8a1923d05b1322ed313faa7"
+  },
+  "forge": "1.12.2-14.23.5.2859",
+  "ffd_file": 9963505,
+  "ffd_sha256": "53ee00500a91a529c0fcab499cc04d0b1dc1c1f99b0ee6ab23467644577e6f59",
+  "probe_sha256": "644e966e19f31e0ddd5e8b5c0e85019c8e847f5b4ca1c0534045af85d212e3e9",
+  "inputs_sha256": {
+    "Offspring_01_Parent_A.json": "a7c0a642031070f5c052d58e6078963535dbb3413d2cf4774a23b002b42d1c87",
+    "Offspring_02_Parent_B.json": "6d889fe1ecf1b14ff8e1225555af4c3aad7d0a2a8a50ef3c87e318b1a062b91b",
+    "Offspring_03_Other.json": "acd1878934504bc09f9dc2708a6f23357badb2a63d9d5d22538861c5bdc26ba1",
+    "Offspring_04_Light.json": "2e0476214bf7d504136f8987d509d04636ef0ed64007a12a1ff8090f21bdf01a",
+    "Offspring_05_Heavy.json": "9ad3b2beb0b3222f08d2c293de40602f6cc7780ec4b6e57d7d09cab8217a33b4",
+    "Offspring_06_Zero.json": "14e67ecdb7f424adf9e277201b6ad401c7002c78827f6ceba6c4b6185b3be1da"
+  },
+  "probe_build_log": {
+    "path": "D:/codex/2026-12-01/qi-wa/work/rb12-live-weighted-20261205/build-probe-01.log",
+    "sha256": "c1582f82e681284e716c0044482073194167b0e7c39a37e70e797b814753a85f"
+  },
+  "baseline": {
+    "revision": "e5a760b",
+    "port_sha256": "b1ce0b45d505540b7b7e0ceb2a8528b72ce4464251c6e7310fc7c656e8256c00",
+    "receipt": {
+      "path": "D:/codex/2026-12-01/qi-wa/work/rb12-live-weighted-20261205/baseline-01/verified-results.json",
+      "sha256": "7694aaf069170a6f4a5686a2139dabc2cf7c4946d4f610f0485ebbf70d5e14e7"
+    },
+    "registry": {
+      "poolKind": "legacy-list",
+      "independentRandoms": false,
+      "javaRandom": false,
+      "reversedSameKey": true,
+      "zeroKey": false,
+      "unrelatedKey": false,
+      "zeroEntries": null,
+      "buckets": [
+        {
+          "upperExclusive": 1.0,
+          "child": "resourcefulbees:offspring_04_light_bee"
+        },
+        {
+          "upperExclusive": 4.0,
+          "child": "resourcefulbees:offspring_05_heavy_bee"
+        }
+      ],
+      "generic": [
+        {
+          "label": "generic_a",
+          "child": "resourcefulbees:offspring_05_heavy_bee",
+          "fresh": true
+        },
+        {
+          "label": "generic_b",
+          "child": "resourcefulbees:offspring_05_heavy_bee",
+          "fresh": true
+        }
+      ],
+      "draws": [
+        {
+          "label": "generic_a",
+          "donor": "initiator",
+          "roll": 0.25
+        },
+        {
+          "label": "generic_b",
+          "donor": "initiator",
+          "roll": 0.25
+        },
+        {
+          "label": "weighted_below",
+          "donor": "initiator",
+          "roll": 0.24999999999999997
+        },
+        {
+          "label": "weighted_exact_chance_equal",
+          "donor": "initiator",
+          "roll": 0.25
+        },
+        {
+          "label": "weighted_above_reversed",
+          "donor": "initiator",
+          "roll": 0.25000000000000006
+        },
+        {
+          "label": "chance_just_above_reversed",
+          "donor": "initiator",
+          "roll": 0.25
+        }
+      ]
+    },
+    "same_outcomes_as_reference": [
+      {
+        "label": "weighted_below",
+        "initiator": "resourcefulbees:offspring_01_parent_a_bee",
+        "partner": "resourcefulbees:offspring_02_parent_b_bee",
+        "chosen": "resourcefulbees:offspring_04_light_bee",
+        "weight_draw": 0.24999999999999997,
+        "chance_draw": 0.25,
+        "chance_bits": "0x3e800000",
+        "elapsed_ticks": 58,
+        "spawned": true,
+        "persistent": true,
+        "xp_orbs": 1,
+        "stat_delta": 1,
+        "parent_cooldowns": [
+          1301,
+          1709
+        ],
+        "age_at_spawn": -1234,
+        "age_at_tick_end": -1233
+      },
+      {
+        "label": "weighted_exact_chance_equal",
+        "initiator": "resourcefulbees:offspring_01_parent_a_bee",
+        "partner": "resourcefulbees:offspring_02_parent_b_bee",
+        "chosen": "resourcefulbees:offspring_05_heavy_bee",
+        "weight_draw": 0.25,
+        "chance_draw": 0.5,
+        "chance_bits": "0x3f000000",
+        "elapsed_ticks": 58,
+        "spawned": true,
+        "persistent": true,
+        "xp_orbs": 1,
+        "stat_delta": 1,
+        "parent_cooldowns": [
+          1301,
+          1709
+        ],
+        "age_at_spawn": -2345,
+        "age_at_tick_end": -2344
+      },
+      {
+        "label": "weighted_above_reversed",
+        "initiator": "resourcefulbees:offspring_02_parent_b_bee",
+        "partner": "resourcefulbees:offspring_01_parent_a_bee",
+        "chosen": "resourcefulbees:offspring_05_heavy_bee",
+        "weight_draw": 0.25000000000000006,
+        "chance_draw": 0.25,
+        "chance_bits": "0x3e800000",
+        "elapsed_ticks": 58,
+        "spawned": true,
+        "persistent": true,
+        "xp_orbs": 1,
+        "stat_delta": 1,
+        "parent_cooldowns": [
+          1709,
+          1301
+        ],
+        "age_at_spawn": -2345,
+        "age_at_tick_end": -2344
+      },
+      {
+        "label": "chance_just_above_reversed",
+        "initiator": "resourcefulbees:offspring_02_parent_b_bee",
+        "partner": "resourcefulbees:offspring_01_parent_a_bee",
+        "chosen": "resourcefulbees:offspring_05_heavy_bee",
+        "weight_draw": 0.25,
+        "chance_draw": 0.5000000596046448,
+        "chance_bits": "0x3f000001",
+        "elapsed_ticks": 58,
+        "spawned": false,
+        "persistent": false,
+        "xp_orbs": 0,
+        "stat_delta": 1,
+        "parent_cooldowns": [
+          1709,
+          1301
+        ],
+        "age_at_spawn": null,
+        "age_at_tick_end": 0
+      }
+    ]
+  },
+  "candidate": {
+    "revision": "1f7a6b0",
+    "port_sha256": "c1220407890e5819a352e8fa1952f03cbefe8bae739cbf7bf1bf63d5b8734ab2",
+    "receipt": {
+      "path": "D:/codex/2026-12-01/qi-wa/work/rb12-live-weighted-20261205/candidate-01/verified-results.json",
+      "sha256": "7e5e77e0f9269bd5605a56c51c7d8004b73d6936feed5a5dad53026ceaae83c0"
+    },
+    "registry": {
+      "poolKind": "pair-random",
+      "independentRandoms": true,
+      "javaRandom": true,
+      "reversedSameKey": true,
+      "zeroKey": true,
+      "unrelatedKey": false,
+      "zeroEntries": 0,
+      "buckets": [
+        {
+          "upperExclusive": 1.0,
+          "child": "resourcefulbees:offspring_04_light_bee"
+        },
+        {
+          "upperExclusive": 4.0,
+          "child": "resourcefulbees:offspring_05_heavy_bee"
+        }
+      ],
+      "generic": [
+        {
+          "label": "generic_a",
+          "child": "resourcefulbees:offspring_01_parent_a_bee",
+          "fresh": true
+        },
+        {
+          "label": "generic_b",
+          "child": "resourcefulbees:offspring_02_parent_b_bee",
+          "fresh": true
+        }
+      ],
+      "draws": [
+        {
+          "label": "weighted_below",
+          "donor": "pair",
+          "roll": 0.24999999999999997
+        },
+        {
+          "label": "weighted_exact_chance_equal",
+          "donor": "pair",
+          "roll": 0.25
+        },
+        {
+          "label": "weighted_above_reversed",
+          "donor": "pair",
+          "roll": 0.25000000000000006
+        },
+        {
+          "label": "chance_just_above_reversed",
+          "donor": "pair",
+          "roll": 0.25
+        }
+      ]
+    },
+    "same_outcomes_as_reference": [
+      {
+        "label": "weighted_below",
+        "initiator": "resourcefulbees:offspring_01_parent_a_bee",
+        "partner": "resourcefulbees:offspring_02_parent_b_bee",
+        "chosen": "resourcefulbees:offspring_04_light_bee",
+        "weight_draw": 0.24999999999999997,
+        "chance_draw": 0.25,
+        "chance_bits": "0x3e800000",
+        "elapsed_ticks": 58,
+        "spawned": true,
+        "persistent": true,
+        "xp_orbs": 1,
+        "stat_delta": 1,
+        "parent_cooldowns": [
+          1301,
+          1709
+        ],
+        "age_at_spawn": -1234,
+        "age_at_tick_end": -1233
+      },
+      {
+        "label": "weighted_exact_chance_equal",
+        "initiator": "resourcefulbees:offspring_01_parent_a_bee",
+        "partner": "resourcefulbees:offspring_02_parent_b_bee",
+        "chosen": "resourcefulbees:offspring_05_heavy_bee",
+        "weight_draw": 0.25,
+        "chance_draw": 0.5,
+        "chance_bits": "0x3f000000",
+        "elapsed_ticks": 58,
+        "spawned": true,
+        "persistent": true,
+        "xp_orbs": 1,
+        "stat_delta": 1,
+        "parent_cooldowns": [
+          1301,
+          1709
+        ],
+        "age_at_spawn": -2345,
+        "age_at_tick_end": -2344
+      },
+      {
+        "label": "weighted_above_reversed",
+        "initiator": "resourcefulbees:offspring_02_parent_b_bee",
+        "partner": "resourcefulbees:offspring_01_parent_a_bee",
+        "chosen": "resourcefulbees:offspring_05_heavy_bee",
+        "weight_draw": 0.25000000000000006,
+        "chance_draw": 0.25,
+        "chance_bits": "0x3e800000",
+        "elapsed_ticks": 58,
+        "spawned": true,
+        "persistent": true,
+        "xp_orbs": 1,
+        "stat_delta": 1,
+        "parent_cooldowns": [
+          1709,
+          1301
+        ],
+        "age_at_spawn": -2345,
+        "age_at_tick_end": -2344
+      },
+      {
+        "label": "chance_just_above_reversed",
+        "initiator": "resourcefulbees:offspring_02_parent_b_bee",
+        "partner": "resourcefulbees:offspring_01_parent_a_bee",
+        "chosen": "resourcefulbees:offspring_05_heavy_bee",
+        "weight_draw": 0.25,
+        "chance_draw": 0.5000000596046448,
+        "chance_bits": "0x3f000001",
+        "elapsed_ticks": 58,
+        "spawned": false,
+        "persistent": false,
+        "xp_orbs": 0,
+        "stat_delta": 1,
+        "parent_cooldowns": [
+          1709,
+          1301
+        ],
+        "age_at_spawn": null,
+        "age_at_tick_end": 0
+      }
+    ]
+  }
+}

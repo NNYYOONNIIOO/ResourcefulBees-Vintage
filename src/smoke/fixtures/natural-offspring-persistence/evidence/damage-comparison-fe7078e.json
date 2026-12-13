@@ -1,0 +1,271 @@
+{
+  "schema": 1,
+  "environment": {
+    "forge": "14.23.5.2859",
+    "java": "1.8.0_202",
+    "ffd_curse_file": 9963505,
+    "inputs_sha256": {
+      "forge_installer": "dbba1cd1bf34a4b82148bac50a6150f63ffcb2d5dc7d88a0508c27fdcff15b76",
+      "private_launcher": "7de97e7699830251e64e43cb5dd36f4b06bdb6154c7fce65ea1f0e0bca083c21",
+      "java_executable": "c2d63ebea9083233fd24d0b6f149655311592b17bff684e252b8e73b14809f47"
+    }
+  },
+  "flags": [
+    "--controls",
+    "--despawn",
+    "--hurt"
+  ],
+  "build": {
+    "path": "D:\\codex\\2026-12-01\\qi-wa\\work\\forge-validation\\hurt-build.log",
+    "sha256": "6923857b64a85e454dce4c350363158362f8b8bf7788c74915479fc732286803"
+  },
+  "junit": 468,
+  "unchanged_assets": 1304,
+  "artifact_sha256_after_fix": {
+    "resourcefulbees-port.jar": "ae98657dbe3decfc3e01e9ff23c5bed39e2fbb51e67cd06930f9be28d7268f2e",
+    "farmers-future-delight-9963505.jar": "53ee00500a91a529c0fcab499cc04d0b1dc1c1f99b0ee6ab23467644577e6f59",
+    "rb-natural-offspring-persistence-probe.jar": "2703b9e916d9ec4ae844df9b0fc4501dc2c99aa98edce6af5943ee811231d252"
+  },
+  "before": {
+    "commit": "efa0d4a6389f0fdfeb7e32ad1d8783f965f195ea",
+    "receipt": {
+      "path": "D:\\codex\\2026-12-01\\qi-wa\\work\\forge-validation\\hurt-comparison-old\\verified-results.json",
+      "sha256": "758f64f0cc177004e360e782d60a6bed1c01365d9b5bdf92b2db7f9e9660caa8"
+    },
+    "jvm_exit": 0,
+    "jar_sha256": "8dc69cfd9fe893c1112016dcde9ae5fc911ee41c8ae51bf171e3bd98a3bea248",
+    "probe_sha256": "2703b9e916d9ec4ae844df9b0fc4501dc2c99aa98edce6af5943ee811231d252",
+    "failure": "java.lang.IllegalStateException: partial_adult_hit: feed=3, love=0, health=9.0 (before=10.0)",
+    "damage": {
+      "partial_adult_hit": {
+        "accepted": true,
+        "before": {
+          "species": "resourcefulbees:coal_bee",
+          "feedCount": 3,
+          "inLove": 0,
+          "loveCause": null,
+          "health": 10.0
+        },
+        "after": {
+          "species": "resourcefulbees:coal_bee",
+          "feedCount": 3,
+          "inLove": 0,
+          "loveCause": null,
+          "health": 9.0
+        }
+      }
+    }
+  },
+  "after": {
+    "commit": "fe7078ec655ede9d1d5cd810e3f31b034a61f427",
+    "receipt": {
+      "path": "D:\\codex\\2026-12-01\\qi-wa\\work\\forge-validation\\hurt-comparison-new\\verified-results.json",
+      "sha256": "1f2141e43a5b0b2160111ea6f7ebd3fab5cc1aa8a17b2d12c870731410320a0a"
+    },
+    "damage": {
+      "absorbed_hit": {
+        "accepted": true,
+        "before": {
+          "species": "resourcefulbees:wither_bee",
+          "feedCount": 12,
+          "inLove": 600,
+          "loveCause": "a8fb2f3d-07bf-3248-82a1-a47e36c3a899",
+          "health": 10.0
+        },
+        "after": {
+          "species": "resourcefulbees:wither_bee",
+          "feedCount": 0,
+          "inLove": 0,
+          "loveCause": "a8fb2f3d-07bf-3248-82a1-a47e36c3a899",
+          "health": 10.0
+        }
+      },
+      "active_love_hit": {
+        "accepted": true,
+        "before": {
+          "species": "resourcefulbees:wither_bee",
+          "feedCount": 12,
+          "inLove": 600,
+          "loveCause": "a8fb2f3d-07bf-3248-82a1-a47e36c3a899",
+          "health": 10.0
+        },
+        "after": {
+          "species": "resourcefulbees:wither_bee",
+          "feedCount": 0,
+          "inLove": 0,
+          "loveCause": "a8fb2f3d-07bf-3248-82a1-a47e36c3a899",
+          "health": 9.0
+        }
+      },
+      "canceled_attack": {
+        "accepted": false,
+        "before": {
+          "species": "resourcefulbees:wither_bee",
+          "feedCount": 12,
+          "inLove": 600,
+          "loveCause": "a8fb2f3d-07bf-3248-82a1-a47e36c3a899",
+          "health": 10.0
+        },
+        "after": {
+          "species": "resourcefulbees:wither_bee",
+          "feedCount": 12,
+          "inLove": 600,
+          "loveCause": "a8fb2f3d-07bf-3248-82a1-a47e36c3a899",
+          "health": 10.0
+        }
+      },
+      "canceled_hurt": {
+        "accepted": true,
+        "before": {
+          "species": "resourcefulbees:wither_bee",
+          "feedCount": 12,
+          "inLove": 600,
+          "loveCause": "a8fb2f3d-07bf-3248-82a1-a47e36c3a899",
+          "health": 10.0
+        },
+        "after": {
+          "species": "resourcefulbees:wither_bee",
+          "feedCount": 12,
+          "inLove": 600,
+          "loveCause": "a8fb2f3d-07bf-3248-82a1-a47e36c3a899",
+          "health": 10.0
+        }
+      },
+      "equal_hit_during_cooldown": {
+        "accepted": false,
+        "before": {
+          "species": "resourcefulbees:coal_bee",
+          "feedCount": 1,
+          "inLove": 0,
+          "loveCause": null,
+          "health": 9.0
+        },
+        "after": {
+          "species": "resourcefulbees:coal_bee",
+          "feedCount": 1,
+          "inLove": 0,
+          "loveCause": null,
+          "health": 9.0
+        }
+      },
+      "fire_resistance": {
+        "accepted": false,
+        "before": {
+          "species": "resourcefulbees:coal_bee",
+          "feedCount": 4,
+          "inLove": 600,
+          "loveCause": "a8fb2f3d-07bf-3248-82a1-a47e36c3a899",
+          "health": 10.0
+        },
+        "after": {
+          "species": "resourcefulbees:coal_bee",
+          "feedCount": 4,
+          "inLove": 600,
+          "loveCause": "a8fb2f3d-07bf-3248-82a1-a47e36c3a899",
+          "health": 10.0
+        }
+      },
+      "invulnerable": {
+        "accepted": false,
+        "before": {
+          "species": "resourcefulbees:wither_bee",
+          "feedCount": 12,
+          "inLove": 600,
+          "loveCause": "a8fb2f3d-07bf-3248-82a1-a47e36c3a899",
+          "health": 10.0
+        },
+        "after": {
+          "species": "resourcefulbees:wither_bee",
+          "feedCount": 12,
+          "inLove": 600,
+          "loveCause": "a8fb2f3d-07bf-3248-82a1-a47e36c3a899",
+          "health": 10.0
+        }
+      },
+      "partial_adult_hit": {
+        "accepted": true,
+        "before": {
+          "species": "resourcefulbees:coal_bee",
+          "feedCount": 3,
+          "inLove": 0,
+          "loveCause": null,
+          "health": 10.0
+        },
+        "after": {
+          "species": "resourcefulbees:coal_bee",
+          "feedCount": 0,
+          "inLove": 0,
+          "loveCause": null,
+          "health": 9.0
+        }
+      },
+      "stronger_hit_during_cooldown": {
+        "accepted": true,
+        "before": {
+          "species": "resourcefulbees:coal_bee",
+          "feedCount": 1,
+          "inLove": 0,
+          "loveCause": null,
+          "health": 9.0
+        },
+        "after": {
+          "species": "resourcefulbees:coal_bee",
+          "feedCount": 0,
+          "inLove": 0,
+          "loveCause": null,
+          "health": 8.0
+        }
+      },
+      "trait_fire_immunity": {
+        "accepted": false,
+        "before": {
+          "species": "resourcefulbees:wither_bee",
+          "feedCount": 12,
+          "inLove": 600,
+          "loveCause": "a8fb2f3d-07bf-3248-82a1-a47e36c3a899",
+          "health": 10.0
+        },
+        "after": {
+          "species": "resourcefulbees:wither_bee",
+          "feedCount": 12,
+          "inLove": 600,
+          "loveCause": "a8fb2f3d-07bf-3248-82a1-a47e36c3a899",
+          "health": 10.0
+        }
+      }
+    },
+    "phases": {
+      "write": {
+        "jvm_exit": 0,
+        "pid": 29552,
+        "sha256": {
+          "spec.json": "57e12b9b33fcb521497c6faab2e63a4c78af59a0d94aa56e59f56ffc11f57d15",
+          "client.log": "9d04c19f10c7b107d7194940ecdf1c0642c460e11c07292f39adad467acb74d8",
+          "desktop.txt": "bf39e1973ba6075221b12d66ca3916daf39a4ab94a91b2fe4b27c13869a2604b",
+          "offspring-persistence-write.json": "72fc32bfd04f1dd89a750e1ffdea5f61d3c5f80679c734b1d312a642d3bfc187"
+        },
+        "client_feeds": {
+          "loveWither": 12,
+          "partialCoal": 3
+        }
+      },
+      "reopen": {
+        "jvm_exit": 0,
+        "pid": 39988,
+        "sha256": {
+          "spec.json": "87e7bdfef772565607c93a8d2cf52b8216a2f3194ec2e7ead607886a6a0570eb",
+          "client.log": "932dcc415eec0069cc02c0a4d7ec068ba18c8bf5e2dcf98c9f2386b3a403ce77",
+          "desktop.txt": "9efefaf026d4f586343271b8308829a2d35950841a5a0ea5e3779b5e5bee23ba",
+          "offspring-persistence-reopen.json": "c5c441379a2e21b4427f76a9fe2cc7ff99c0b1d196c88f3a10167dc3683bdd48"
+        },
+        "client_feeds": {
+          "loveWither": 12,
+          "partialCoal": 3
+        }
+      }
+    },
+    "despawn_boundary_count": 15,
+    "despawn_removal_entity_ticks": 1,
+    "natural_hatch_ticks": 59
+  }
+}

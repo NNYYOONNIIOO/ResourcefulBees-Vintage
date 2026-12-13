@@ -1,0 +1,60 @@
+// Use a mapped JEI 4 development jar and its MCP-mapped AT sidecar, never the production mod classpath.
+gradle.projectsEvaluated {
+    def p = gradle.rootProject
+    File scratch = p.file(p.property('portWorkDir')).canonicalFile
+    if (p.projectDir.canonicalFile.toPath().startsWith(scratch.toPath())) {
+        throw new GradleException('Use a fresh external -PportWorkDir for the JEI world smoke')
+    }
+    File runDir = new File(scratch, 'run/client')
+    def sidecarPath = p.findProperty('jeiDevAtJar')
+    File sidecar = sidecarPath == null ? null : p.file(sidecarPath).canonicalFile
+    def source = p.sourceSets.create('jeiWorldProbe') {
+        java.srcDir('src/jeiWorldSmoke/java')
+        compileClasspath += p.sourceSets.main.output + p.configurations.compileClasspath
+    }
+    def probe = p.tasks.create('jeiWorldProbeJar', Jar) {
+        from source.output
+        from(p.file('src/jeiWorldSmoke/reference/flower-domains.tsv')) { into 'rb-jei-probe' }
+        archiveName = 'rb-jei-world-probe.jar'
+        destinationDir = new File(p.buildDir, 'jei-world-probe')
+    }
+    // The same test can run with the reobfuscated mod and the original FFD/JEI distributions.
+    def remap = p.buildscript.classLoader.loadClass('net.minecraftforge.gradle.userdev.tasks.RenameJar')
+    def mcpToSrg = p.tasks.getByName('createMcpToSrg')
+    p.tasks.create('jeiWorldSrgProbeJar', remap) {
+        dependsOn probe, mcpToSrg
+        input probe.archivePath
+        mappings mcpToSrg.outputs.files.singleFile
+        setOutput(new File(p.buildDir, 'jei-world-probe/srg/rb-jei-world-probe.jar'))
+        setClasspath(source.compileClasspath)
+        setArgs(['--in-jar', '{input}', '--out-jar', '{output}', '--srg-in', '{mappings}', '--live'])
+    }
+    p.tasks.withType(JavaExec).all { JavaExec launch ->
+        if (launch.name != 'runClient') return
+        boolean checkScreenshotResources = p.hasProperty('screenshotResourcesSmoke')
+        if (checkScreenshotResources) launch.systemProperty 'resourcefulbees.smoke.screenshotResources', true
+        launch.dependsOn probe
+        launch.doFirst {
+            if (sidecar == null || !sidecar.isFile()) throw new GradleException('Missing JEI MCP development AT sidecar')
+            if (runDir.canonicalFile != runDir || (runDir.exists() && runDir.listFiles()?.length != 0)) {
+                throw new GradleException('The JEI world smoke requires an unused client directory')
+            }
+            def jei = p.configurations.compileClasspath.resolvedConfiguration.resolvedArtifacts.findAll {
+                it.moduleVersion.id.group == 'mezz.jei' && it.name == 'jei_1.12.2'
+            }
+            if (jei.size() != 1) throw new GradleException('Expected one mapped JEI development JAR')
+            p.copy { from probe.archivePath, sidecar, jei[0].file; into new File(runDir, 'mods') }
+            if (checkScreenshotResources) new File(runDir, 'options.txt').setText('lang:zh_cn\nguiScale:2\n', 'UTF-8')
+            p.copy {
+                from p.file('src/jeiWorldSmoke/fixtures/Jei Entity Flower.json')
+                into new File(runDir, 'config/resourcefulbees/bees')
+            }
+        }
+        launch.doLast {
+            File result = new File(runDir, 'jei-world-result.txt')
+            if (!result.isFile() || result.getText('UTF-8').trim() != 'PASS') {
+                throw new GradleException(result.isFile() ? result.getText('UTF-8').trim() : 'No JEI world smoke result')
+            }
+        }
+    }
+}

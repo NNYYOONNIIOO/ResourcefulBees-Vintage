@@ -1,0 +1,56 @@
+{
+  "type": "resourcefulbees:breeder",
+  "time": 100,
+  "parent1": {
+    "parent": "resourcefulbees:bee_jar",
+    "feedItems": "minecraft:coal"
+  },
+  "parent2": {
+    "parent": "resourcefulbees:bee_jar",
+    "feedItems": "minecraft:charcoal"
+  },
+  "outputs": [
+    {
+      "child": {
+        "id": "resourcefulbees:bee_jar",
+        "components": {
+          "resourcefulbees:jar_bee": {
+            "entity_data": {
+              "AgeLocked": 0,
+              "HasStung": 0,
+              "Health": 5.0,
+              "flower_pos": [
+                71,
+                64,
+                -39
+              ],
+              "HasNectar": 1,
+              "Invulnerable": 0,
+              "ForcedAge": 0,
+              "AbsorptionAmount": 0.0,
+              "NoAI": 1,
+              "current_impulse_context_reset_grace_time": 0,
+              "InLove": 0,
+              "anger_end_time": -1,
+              "CustomName": "Real entity name",
+              "PersistenceRequired": 0,
+              "attributes": [],
+              "id": "minecraft:bee",
+              "UUID": [
+                681552441,
+                1377323794,
+                -2040529751,
+                594166269
+              ],
+              "Age": -86
+            },
+            "entity_type": "minecraft:pig",
+            "insertion_game_time": 2530,
+            "display_name": "Display label",
+            "color": "#edc343"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+// Opt-in combined probe in its own output; does not modify the shared offspring fixture or port JAR.
+gradle.projectsEvaluated {
+    def p = gradle.rootProject
+    if (!p.hasProperty('portWorkDir')) {
+        throw new GradleException('Pass an external -PportWorkDir for natural offspring particle smoke')
+    }
+    File repo = p.projectDir.canonicalFile
+    File scratch = p.file(p.property('portWorkDir')).canonicalFile
+    if (scratch.toPath().startsWith(repo.toPath()) || repo.toPath().startsWith(scratch.toPath())) {
+        throw new GradleException('Pass a separate external -PportWorkDir for natural offspring particle smoke')
+    }
+    File output = new File(p.buildDir, 'natural-offspring-particles-probe')
+    def compileProbe = p.tasks.create('compileNaturalOffspringParticlesProbe', JavaCompile) {
+        dependsOn p.tasks.compileJava
+        ['natural-offspring', 'natural-offspring-particles'].each { fixture ->
+            source p.fileTree("src/smoke/fixtures/$fixture/java") { include '**/*.java' }
+        }
+        classpath = p.sourceSets.main.compileClasspath + p.sourceSets.main.output.classesDirs
+        destinationDir = new File(output, 'classes')
+        sourceCompatibility = targetCompatibility = '1.8'
+        options.encoding = 'UTF-8'
+    }
+    def probeJar = p.tasks.create('naturalOffspringParticlesProbeJar', Jar) {
+        dependsOn compileProbe
+        from compileProbe.destinationDir
+        archiveName = 'rb-natural-offspring-particles-probe.jar'
+        destinationDir = output
+    }
+    def remap = p.buildscript.classLoader.loadClass('net.minecraftforge.gradle.userdev.tasks.RenameJar')
+    def mcpToSrg = p.tasks.getByName('createMcpToSrg')
+    p.tasks.create('naturalOffspringParticlesSrgProbeJar', remap) {
+        dependsOn probeJar, mcpToSrg
+        input probeJar.archivePath
+        mappings mcpToSrg.outputs.files.singleFile
+        setOutput(new File(output, 'srg/rb-natural-offspring-particles-probe.jar'))
+        setClasspath(compileProbe.classpath)
+        setArgs(['--in-jar', '{input}', '--out-jar', '{output}', '--srg-in', '{mappings}', '--live'])
+    }
+}

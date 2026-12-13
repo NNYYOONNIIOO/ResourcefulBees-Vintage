@@ -1,0 +1,11 @@
+{
+  "entity.bee.pollinate": {
+    "subtitle": "subtitles.entity.bee.pollinate",
+    "sounds": [
+      {
+        "name": "farmers_future_delight:entity.bee.pollinate",
+        "type": "event"
+      }
+    ]
+  }
+}

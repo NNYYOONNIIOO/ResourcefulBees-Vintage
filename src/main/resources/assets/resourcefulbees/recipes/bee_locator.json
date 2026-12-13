@@ -1,0 +1,11 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [" E ", "ICI", "IRI"],
+  "key": {
+    "E": {"item": "minecraft:end_rod"},
+    "I": {"type": "resourcefulbees:item_tag", "tag": "c:ingots/iron"},
+    "C": {"item": "minecraft:compass"},
+    "R": {"item": "minecraft:comparator"}
+  },
+  "result": {"item": "resourcefulbees:bee_locator"}
+}

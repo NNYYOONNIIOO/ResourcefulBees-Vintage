@@ -1,0 +1,15 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="rb26_flowhive_discovery"
+version="1.0.0"
+displayName="Fixed RB26 Native Flow Hive Discovery"
+
+[[dependencies.rb26_flowhive_discovery]]
+modId="resourcefulbees"
+type="required"
+versionRange="[2.0.1-alpha.1]"
+ordering="AFTER"
+side="BOTH"

@@ -1,0 +1,11 @@
+{
+  "advancements.resourcefulbees.root.title": "缤纷蜜蜂：陈酿",
+  "book.resourcefulbees.bee_category.desc": "在本章节中, 你将了解到有关蜜蜂饲养的基本信息。$(br2)涉及的主题包括: 蜜蜂$(or)生成$()的方式和地点、如何$(or)培育$()蜜蜂、什么是蜜蜂$(or)特质$(), 和为什么它们是重要的、以及缤纷蜜蜂：陈酿如何将方块$(or)突变$()成其他方块。",
+  "gui.resourcefulbees.missing_registry.title": "缤纷蜜蜂：陈酿缺少自定义注册项！",
+  "itemGroup.resourcefulbees": "缤纷蜜蜂：陈酿",
+  "itemGroup.resourcefulbees.bees": "缤纷蜜蜂：陈酿 | 刷怪蛋",
+  "itemGroup.resourcefulbees.combs": "缤纷蜜蜂：陈酿 | 蜜脾",
+  "itemGroup.resourcefulbees.hives": "缤纷蜜蜂：陈酿 | 蜂巢",
+  "itemGroup.resourcefulbees.honey": "缤纷蜜蜂：陈酿 | 蜂蜜",
+  "mod.resourcefulbees.name": "缤纷蜜蜂：陈酿"
+}

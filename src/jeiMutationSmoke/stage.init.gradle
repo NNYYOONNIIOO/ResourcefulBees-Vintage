@@ -1,0 +1,73 @@
+import org.gradle.api.tasks.bundling.Jar
+
+// Development-only stage or opt-in Forge client probe; never changes runtime dependencies.
+gradle.projectsEvaluated {
+    def p = gradle.rootProject
+    if (!p.hasProperty('portWorkDir')) throw new GradleException('Set -PportWorkDir to a new scratch directory')
+    def scratch = p.file(p.property('portWorkDir')).canonicalFile
+    if (scratch == p.projectDir.canonicalFile) throw new GradleException('Do not stage the probe in the checkout')
+
+    def source = p.sourceSets.create('mutationJeiSmoke') {
+        java.srcDir(p.file('src/jeiMutationSmoke/java'))
+        compileClasspath += p.sourceSets.main.output + p.configurations.compileClasspath
+    }
+    def probe = p.tasks.create('mutationJeiProbeJar', Jar) {
+        from(source.output)
+        archiveName = 'MutationJeiProbe.jar'
+        destinationDir = new File(p.buildDir, 'mutation-jei-probe')
+    }
+    def resolveJei = {
+        def jei = p.configurations.compileClasspath.resolvedConfiguration.resolvedArtifacts.findAll {
+            it.moduleVersion.id.group == 'mezz.jei' && it.name == 'jei_1.12.2'
+        }
+        assert jei.size() == 1 && jei[0].moduleVersion.id.version.startsWith('4.16.1.1013_mapped_')
+        jei[0].file
+    }
+    def defaults = { File run ->
+        File options = new File(run, 'options.txt')
+        if (!options.exists()) options.setText('guiScale:2\nlang:en_us\nfullscreen:false\npauseOnLostFocus:false\nsoundCategory_master:0.0\nrenderDistance:4\n', 'UTF-8')
+    }
+    File run = new File(scratch, 'run/client')
+    def stage = p.tasks.create('stageMutationJeiSmoke') {
+        dependsOn probe, p.tasks.stageDevMod, p.tasks.devAccessTransformerJar, p.tasks.verifyFfdMapping
+        doLast {
+            def mods = new File(run, 'mods')
+            def runtime = p.configurations.runtimeClasspath.resolvedConfiguration.resolvedArtifacts
+            def ffd = runtime.findAll { it.moduleVersion.id.group == 'curse.maven' && it.name == 'farmers-future-delight-1637097' }
+            // verifyFfdMapping has checked the exact mapped build pin on runtimeClasspath.
+            assert ffd.size() == 1
+            assert !runtime.any { it.moduleVersion.id.group == 'mezz.jei' }
+            p.copy { from probe.archivePath, p.tasks.devAccessTransformerJar.archivePath, ffd[0].file, resolveJei(); into mods }
+            defaults(run)
+            logger.lifecycle("Staged Mutation JEI smoke in ${run}; no client was launched")
+        }
+    }
+
+    if (!p.hasProperty('mutationJeiSmoke')) return
+    if (!p.hasProperty('jeiDevAtJar')) throw new GradleException('Set -PjeiDevAtJar to the MCP development AT sidecar')
+    File sidecar = p.file(p.property('jeiDevAtJar')).canonicalFile
+    if (!sidecar.isFile()) throw new GradleException("Missing JEI MCP development AT sidecar: ${sidecar}")
+    p.tasks.withType(JavaExec).all { JavaExec launch ->
+        if (launch.name != 'runClient') return
+        gradle.taskGraph.whenReady { graph ->
+            if (!graph.hasTask(launch)) return
+            if (graph.hasTask(stage) || run.canonicalFile != run || (run.exists() && run.listFiles()?.length != 0)) {
+                throw new GradleException('Use an unused client directory and do not combine staging with runClient')
+            }
+        }
+        launch.dependsOn probe
+        launch.doFirst {
+            // Ordinary runClient already stages the pinned FFD and Resourceful Bees AT.
+            p.copy { from probe.archivePath, sidecar, resolveJei(); into new File(run, 'mods') }
+            defaults(run)
+        }
+        launch.doLast {
+            File result = new File(run, 'mutation-result.txt')
+            def lines = result.isFile() ? result.readLines('UTF-8') : []
+            if (!lines || lines.last() != 'PASS: Mutation GUI and world replacement checks complete'
+                    || lines.any { it.startsWith('FAIL:') }) {
+                throw new GradleException("Mutation JEI smoke did not complete: ${lines ? lines.last() : 'no report written'}")
+            }
+        }
+    }
+}

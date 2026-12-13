@@ -1,0 +1,62 @@
+{
+  "schema": "rb-r72-parity-receipt/v1",
+  "run": "3f75d3c3068e4e6e8f17c8f880b02652",
+  "status": "PASS",
+  "sha256": {
+    "installer": "dbba1cd1bf34a4b82148bac50a6150f63ffcb2d5dc7d88a0508c27fdcff15b76",
+    "port": "7601869e258c763b44321e528912821bb8bc32d7ee3a52c64b69151f675fcab7",
+    "ffd": "6bf5dce03cca58b9e0a448df329a9401f6b4215b639010e700634f2099e31b76",
+    "jei": "52d0782ad805c20b1061711faa64a5fdc4640639738f7cedb1e5b0be46fc8685",
+    "probe": "a21b7f8e5ce4889cc7afcb51752fc6b2117e7ac5b4a438d1f1c34242e00d4eba"
+  },
+  "lanes": [
+    "courier",
+    "centrifuge",
+    "beebox",
+    "apiary",
+    "honeypot",
+    "beepedia",
+    "locator",
+    "hivebreak"
+  ],
+  "launch_attempted": true,
+  "exit_code": 0,
+  "child_exit_confirmed": true,
+  "inputs_unchanged": true,
+  "error": null,
+  "frames": {
+    "centrifuge": {
+      "file": "parity-ffd171-r72-01-centrifuge.png",
+      "sha256": "e119284dadd10ce8b5b0657296706adb0d1e74ee352879507bb46261daaca92a",
+      "width": 1024,
+      "height": 768
+    },
+    "beepedia": {
+      "file": "parity-ffd171-r72-01-beepedia.png",
+      "sha256": "cd39457e100bedb551192173ebb65a86c8f26554d68882a5a28541bfc425c618",
+      "width": 1024,
+      "height": 768
+    }
+  },
+  "lane_failures": {},
+  "publication_failures": {},
+  "java_version": "java version \"1.8.0_202\"",
+  "desktop_witness": "Input desktop: Default; private child desktop: WinSta0\\RBJeiSmoke-c73076354da74f7c998fa24ecffc5098\r\nPrivate child PID: 18828\r\nPrivate child exit: 0\r\n",
+  "trace": {
+    "file": "parity-ffd171-r72-01-trace.json",
+    "sha256": "9189da4cc31f1899a673527ab0f970cf2770ab35a1d66a8810ead8e84b2974bb"
+  },
+  "save_sha256": {
+    "level.dat": "6426ca1cc6499f09d6cc41bc897ffe8c528efeea79b5a8ef579c0a31bac5037b",
+    "region/r.-1.-1.mca": "620972ccc4c29ffa77ef2371d9651b6f0b4ac85af8d235412809583683efe16d",
+    "region/r.-1.0.mca": "30571170a725af3833b6f89d6a49fbfcc5a2c00162fcce8eb3d3dee51091e43b",
+    "region/r.-1.1.mca": "53df38bfa5ee8d303f99e8da2bb5afdcb1cad0a5e23052c6862abcc4b48578b2",
+    "region/r.-2.0.mca": "e469c40b0f889d14370bbc35f63f45331b07c3b93f3b38bdcd89f5c120f74d91",
+    "region/r.-2.1.mca": "0ac4f42bf8860690304e9690a9b071e08f6a54c5af85b18b66bd6e7de6ddef4f",
+    "region/r.-3.0.mca": "ff11bcb7f71bda4c15514efc97f1fd8f4f4769302c268808d5e7df1cff30fae9",
+    "region/r.-3.1.mca": "4d7ac76b45522b290eb0a5b0e5c4bc61e283c96208218482f4b3333918df7f2d",
+    "region/r.-4.0.mca": "157a73ea5bc642d8a8ab93534ba14b18aebd17c99246187439ca9a169ba3c2c1",
+    "region/r.-4.1.mca": "778f5b0ade278df33c8cdcecc56028cb3b77025d4b5d397854b76ff7abbc3c24"
+  },
+  "disposition": "discard_after_receipt"
+}

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["S S", " I ", "S S"],
+  "key": {
+    "I": {"type": "resourcefulbees:item_tag", "tag": "c:ingots/iron"},
+    "S": {"type": "resourcefulbees:item_tag", "tag": "c:rods/wooden"}
+  },
+  "result": {"item": "resourcefulbees:centrifuge_crank"}
+}

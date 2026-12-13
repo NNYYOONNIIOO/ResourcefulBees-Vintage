@@ -1,0 +1,10 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": ["HWH", "WCW", "HWH"],
+  "key": {
+    "H": {"type": "resourcefulbees:bee_jar"},
+    "W": {"type": "resourcefulbees:item_tag", "tag": "c:wax"},
+    "C": {"item": "minecraft:compass"}
+  },
+  "result": {"item": "resourcefulbees:bee_locator"}
+}

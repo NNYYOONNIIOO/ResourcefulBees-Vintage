@@ -1,0 +1,2 @@
+protocol.json -text -whitespace
+*.toml text eol=lf

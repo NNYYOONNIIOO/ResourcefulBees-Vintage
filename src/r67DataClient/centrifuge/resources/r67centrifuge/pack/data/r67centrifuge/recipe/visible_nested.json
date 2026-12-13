@@ -1,0 +1,33 @@
+{
+  "type": "resourcefulbees:centrifuge",
+  "rotations": 2,
+  "ingredient": {
+    "neoforge:ingredient_type": "neoforge:compound",
+    "children": [],
+    "ingredients": [
+      {
+        "neoforge:ingredient_type": "neoforge:difference",
+        "base": {
+          "neoforge:ingredient_type": "neoforge:components",
+          "items": {
+            "type": "neoforge:and",
+            "values": [
+              {"type": "neoforge:or", "values": ["#r67centrifuge:charcoal", ["minecraft:coal", "minecraft:stick"]]},
+              ["minecraft:coal", "minecraft:charcoal"]
+            ]
+          },
+          "components": {},
+          "strict": false
+        },
+        "subtracted": "minecraft:coal"
+      }
+    ]
+  },
+  "itemOutputs": [
+    {"pool": [{"item": {"id": "minecraft:brick", "count": 3}}]},
+    {"chance": 0, "pool": [{"item": "minecraft:apple"}]}
+  ],
+  "fluidOutputs": [
+    {"pool": [{"fluid": {"id": "minecraft:water", "amount": 137}}]}
+  ]
+}

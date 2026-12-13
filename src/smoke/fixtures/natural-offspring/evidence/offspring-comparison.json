@@ -1,0 +1,239 @@
+{
+  "source_commit": "1f7a6b0e73aaaff80460883088b4192a5e02e741",
+  "jar": "D:/codex/2026-12-01/qi-wa/outputs/ResourcefulBees-Vintage-Forge-1.12.2-1f7a6b0/resourcefulbees-vintage-1.12.2-0.1.0-dev.jar",
+  "sha256": "c1220407890e5819a352e8fa1952f03cbefe8bae739cbf7bf1bf63d5b8734ab2",
+  "target": {
+    "minecraft": "1.12.2",
+    "forge": "14.23.5.2859",
+    "java": "8u202",
+    "ffd_file": 9963505,
+    "ffd_runtime": "1.7.0",
+    "ffd_required_range": "[1.7.0,)",
+    "ffd_sha256": "53ee00500a91a529c0fcab499cc04d0b1dc1c1f99b0ee6ab23467644577e6f59"
+  },
+  "tool_tests": 17,
+  "junit": {
+    "tests": 467,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "jei_junit": {
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "build": {
+    "path": "D:/codex/2026-12-01/qi-wa/work/rb12-natural-offspring-final-20261205/build-production.log",
+    "sha256": "29e7e7b3df708196a4e833df3b80d77e3154e5c73ab9a708ef9b039204b7e0d5"
+  },
+  "assets_unchanged_since_e5a760b": 1304,
+  "entry_payloads_since_e5a760b": {
+    "added": [
+      "com/teamresourceful/resourcefulbees/data/BeeFamilies$Pool.class"
+    ],
+    "removed": [],
+    "changed": [
+      "com/teamresourceful/resourcefulbees/data/BeeDefinition$Family.class",
+      "com/teamresourceful/resourcefulbees/data/BeeDefinition$Layer$Effect.class",
+      "com/teamresourceful/resourcefulbees/data/BeeDefinition$Layer.class",
+      "com/teamresourceful/resourcefulbees/data/BeeDefinition.class",
+      "com/teamresourceful/resourcefulbees/data/BeeFamilies$Offspring.class",
+      "com/teamresourceful/resourcefulbees/data/BeeFamilies.class",
+      "com/teamresourceful/resourcefulbees/entity/BeeBreedGoal.class",
+      "com/teamresourceful/resourcefulbees/entity/EntityResourcefulBee$1.class",
+      "com/teamresourceful/resourcefulbees/entity/EntityResourcefulBee.class"
+    ]
+  },
+  "creative_tabs_zh_cn": {
+    "itemGroup.resourcefulbees": "缤纷蜜蜂：陈酿",
+    "itemGroup.resourcefulbees.bees": "缤纷蜜蜂：陈酿 | 刷怪蛋",
+    "itemGroup.resourcefulbees.combs": "缤纷蜜蜂：陈酿 | 蜜脾",
+    "itemGroup.resourcefulbees.hives": "缤纷蜜蜂：陈酿 | 蜂巢",
+    "itemGroup.resourcefulbees.honey": "缤纷蜜蜂：陈酿 | 蜂蜜"
+  },
+  "creative_runtime": {
+    "path": "D:/codex/2026-12-01/qi-wa/work/rb12-natural-offspring-final-20261205/creative-final/verified-results.json",
+    "sha256": "ce3fbcad3b95ef769423e1850f7df3fe4327ed9b356191e76bc8a3ed198e6305"
+  },
+  "beepedia_breeding_runtime": [
+    {
+      "receipt": {
+        "path": "D:/codex/2026-12-01/qi-wa/work/rb12-natural-offspring-final-20261205/breeding-zh_cn-narrow-final/verified-results.json",
+        "sha256": "adb1563ef4197474d1eaa32949c8ed948a25e7837050c023451260e8a98dbe00"
+      },
+      "locale": "zh_cn",
+      "viewport": [
+        320,
+        240
+      ],
+      "screenshots": 16
+    },
+    {
+      "receipt": {
+        "path": "D:/codex/2026-12-01/qi-wa/work/rb12-natural-offspring-final-20261205/breeding-en_us-wide-final/verified-results.json",
+        "sha256": "046da9b9f4ff4afccfec85ce4b7b9f386f375af85306ea2584eb135a2559c95a"
+      },
+      "locale": "en_us",
+      "viewport": [
+        512,
+        384
+      ],
+      "screenshots": 15
+    }
+  ],
+  "forge_courtship": {
+    "case_count": 12,
+    "receipt": {
+      "path": "D:/codex/2026-12-01/qi-wa/work/rb12-natural-offspring-final-20261205/courtship-final/verified-results.json",
+      "sha256": "5db2ebfe882958fa48ef1bca5181c812938556bf6bb278f0914a8d24753c8462"
+    }
+  },
+  "forge_offspring": {
+    "legacy": {
+      "receipt": {
+        "path": "D:/codex/2026-12-01/qi-wa/work/rb12-natural-offspring-run-20261205/baseline-join-01/verified-results.json",
+        "sha256": "0e798367e4cf127ae40d7aa6fc920014b7a481585b701189b3e30df0311727f6"
+      },
+      "passed": false,
+      "port_sha256": "b1ce0b45d505540b7b7e0ceb2a8528b72ce4464251c6e7310fc7c656e8256c00",
+      "probe_sha256": "a6dada991494f62dd2b1830553b47defe4d923a681ff1a7f650dda72ea098162",
+      "generic_aligned": false,
+      "matched_expected": true,
+      "join_rejection": {
+        "spawned": false,
+        "statDelta": 1,
+        "firstAge": 5999,
+        "secondAge": 5999,
+        "initiatorHearts": 0,
+        "partnerHearts": 0,
+        "xpOrbs": 0,
+        "xpValue": 0
+      }
+    },
+    "before_rejection_fix": {
+      "receipt": {
+        "path": "D:/codex/2026-12-01/qi-wa/work/rb12-natural-offspring-run-20261205/prefix-4d5aed0-join-01/verified-results.json",
+        "sha256": "f5e8e90410a1c5e8ae3c51a192cc809014d0e0aa7ff46ed5c7c7fca162c50bc1"
+      },
+      "passed": false,
+      "port_sha256": "54d2a5d4f4a7895421a28fd0a117bd8887c4b14164e6d98c895cdbf4869c56c1",
+      "probe_sha256": "a6dada991494f62dd2b1830553b47defe4d923a681ff1a7f650dda72ea098162",
+      "generic_aligned": true,
+      "matched_expected": true,
+      "join_rejection": {
+        "spawned": false,
+        "statDelta": 1,
+        "firstAge": 5999,
+        "secondAge": 5999,
+        "initiatorHearts": 0,
+        "partnerHearts": 0,
+        "xpOrbs": 0,
+        "xpValue": 0
+      }
+    },
+    "final": {
+      "receipt": {
+        "path": "D:/codex/2026-12-01/qi-wa/work/rb12-natural-offspring-run-20261205/candidate-1f7a6b0-join-01/verified-results.json",
+        "sha256": "a6b7e78af815afdfb01974e863abc6681dfc7a938ade8e2a46df1d8a00987da2"
+      },
+      "passed": true,
+      "port_sha256": "c1220407890e5819a352e8fa1952f03cbefe8bae739cbf7bf1bf63d5b8734ab2",
+      "probe_sha256": "a6dada991494f62dd2b1830553b47defe4d923a681ff1a7f650dda72ea098162",
+      "generic_aligned": true,
+      "matched_expected": true,
+      "join_rejection": {
+        "spawned": false,
+        "statDelta": 1,
+        "firstAge": 5999,
+        "secondAge": 5999,
+        "initiatorHearts": 1,
+        "partnerHearts": 0,
+        "xpOrbs": 1,
+        "xpValue": 3
+      }
+    }
+  },
+  "upstream": {
+    "minecraft": "26.3",
+    "neoforge": "26.3.0.46-beta",
+    "resourcefulbees": "2.0.1-alpha.1",
+    "jar_sha256": "c644833733af27fe872ef9f7162b2c4730229103f8a1923d05b1322ed313faa7",
+    "probe_source": "a6779082cf1ce9cbf66be0cc2caec2ff974a1d20",
+    "evidence_commit": "df6a455cdf0b8e1cc6070f4c9e4dff15e23b4797",
+    "primary": {
+      "results": {
+        "path": "D:/codex/2026-12-01/qi-wa/work/rb26-natural-offspring-20261205/run-primary-local-01/game/natural-offspring-results.json",
+        "sha256": "27e4d659eb3205a9e7475b79cfe1c8c4ed210607d8163e609aef8304364fdc66"
+      },
+      "inputs": {
+        "path": "D:/codex/2026-12-01/qi-wa/work/rb26-natural-offspring-20261205/run-primary-local-01/inputs.json",
+        "sha256": "89f6d70c578ab69fbc016b8c705c6ab05cd3f9eec4347a9a50af2c45444820ac"
+      },
+      "verifier": {
+        "path": "D:/codex/2026-12-01/qi-wa/work/rb12-natural-offspring-final-20261205/verify-reference-primary.log",
+        "sha256": "e7f7ae2990c4090000c6e5fd0effdf643f9a1fd2c03066e736edadcf820ca548"
+      },
+      "log": {
+        "path": "D:/codex/2026-12-01/qi-wa/work/rb26-natural-offspring-20261205/run-primary-local-01/jvm.log",
+        "sha256": "5b51c9c6dcf9ef34b0bceb974c217e45298f58f51c869e0399da6bf007bc47fe"
+      },
+      "cases": [
+        "weighted_below",
+        "weighted_exact_chance_equal",
+        "weighted_above_reversed",
+        "chance_just_above_reversed"
+      ],
+      "caughtLookups": []
+    },
+    "events": {
+      "results": {
+        "path": "D:/codex/2026-12-01/qi-wa/work/rb26-natural-offspring-20261205/run-events-local-01/game/natural-offspring-results.json",
+        "sha256": "f345a8db38b1a9be20dfc03996d0c46f9661e1bd9b34dafabe9d5356f1047ab1"
+      },
+      "inputs": {
+        "path": "D:/codex/2026-12-01/qi-wa/work/rb26-natural-offspring-20261205/run-events-local-01/inputs.json",
+        "sha256": "db7cff8f4379c4be37004354201c0401a5cfc8adbbff2fd15544a0b71d7eb22e"
+      },
+      "verifier": {
+        "path": "D:/codex/2026-12-01/qi-wa/work/rb12-natural-offspring-final-20261205/verify-reference-events.log",
+        "sha256": "1bb7bc1ccacc6a51d9e960778b80e708486eff33df0d905410360f9459caa61f"
+      },
+      "log": {
+        "path": "D:/codex/2026-12-01/qi-wa/work/rb26-natural-offspring-20261205/run-events-local-01/jvm.log",
+        "sha256": "f1cb8e78762809a862633fbbb5826b67596125d329af21fdb71a99e7c6f79eb6"
+      },
+      "cases": [
+        "baby_event_cancelled",
+        "baby_event_null_then_retry",
+        "baby_event_replaced",
+        "child_join_rejected"
+      ],
+      "caughtLookups": [
+        {
+          "label": "zero-only",
+          "key": true,
+          "entries": 0,
+          "exception": "java.lang.NullPointerException",
+          "topClass": "com.teamresourceful.resourcefullib.common.collections.WeightedCollection",
+          "topMethod": "next"
+        },
+        {
+          "label": "absent",
+          "key": false,
+          "entries": null,
+          "exception": "java.lang.NullPointerException",
+          "topClass": "com.teamresourceful.resourcefulbees.common.registries.custom.BeeRegistry",
+          "topMethod": "getWeightedChild"
+        }
+      ]
+    }
+  },
+  "limits": [
+    "Accepted behavior slices only; not a completed 1:1 port.",
+    "Forge weighted multi-child bucket boundaries were tested in JUnit, not with the stock-client goal.",
+    "Zero-only upstream lookup throws; Forge uses no-child instead of reproducing the crash.",
+    "Not a comparison of failure particle coordinate RNG, spawn positioning, save/restart or dedicated server."
+  ]
+}

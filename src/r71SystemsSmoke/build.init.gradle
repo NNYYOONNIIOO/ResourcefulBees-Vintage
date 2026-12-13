@@ -1,0 +1,37 @@
+import org.gradle.api.tasks.bundling.Jar
+import org.gradle.api.tasks.compile.JavaCompile
+
+gradle.projectsEvaluated {
+    def p = gradle.rootProject
+    def work = p.findProperty('portWorkDir')
+    if (work == null || p.file(work).canonicalFile != new File(p.projectDir.parentFile.parentFile, 'work/forge-validation/port-build').canonicalFile) {
+        throw new GradleException('Use the established work/forge-validation/port-build directory')
+    }
+    def out = new File(p.buildDir, 'r71-systems-probe')
+    def compile = p.tasks.create('compileR71SystemsProbe', JavaCompile) {
+        dependsOn p.tasks.classes, p.tasks.verifyFfdMapping
+        source p.fileTree('src/r71SystemsSmoke/java') { include '**/*.java' }
+        classpath = p.sourceSets.main.output + p.configurations.compileClasspath
+        destinationDir = new File(out, 'classes')
+        sourceCompatibility = targetCompatibility = '1.8'
+        options.encoding = 'UTF-8'
+        options.compilerArgs += ['-proc:none']
+    }
+    def jar = p.tasks.create('r71SystemsProbeJar', Jar) {
+        dependsOn compile
+        from compile.destinationDir
+        archiveName = 'rb-r71-systems-mcp.jar'
+        destinationDir = out
+        preserveFileTimestamps = false
+        reproducibleFileOrder = true
+    }
+    def mcpToSrg = p.tasks.getByName('createMcpToSrg')
+    p.tasks.create('r71SystemsSrgProbeJar', p.buildscript.classLoader.loadClass('net.minecraftforge.gradle.userdev.tasks.RenameJar')) {
+        dependsOn jar, mcpToSrg
+        input jar.archivePath
+        mappings mcpToSrg.outputs.files.singleFile
+        setOutput(new File(out, 'srg/rb-r71-systems.jar'))
+        setClasspath(compile.classpath)
+        setArgs(['--in-jar', '{input}', '--out-jar', '{output}', '--srg-in', '{mappings}', '--live'])
+    }
+}

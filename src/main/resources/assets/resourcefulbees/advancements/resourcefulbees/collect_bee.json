@@ -1,0 +1,39 @@
+{
+  "parent": "resourcefulbees:resourcefulbees/bee_jar",
+  "criteria": {
+    "has_filled_jar": {
+      "conditions": {
+        "items": [
+          {
+            "item": "resourcefulbees:bee_jar",
+            "type": "resourcefulbees:jar_bee"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.resourcefulbees.collect_bee.description"
+    },
+    "icon": {
+      "item": "resourcefulbees:bee_jar",
+      "nbt": "{JarBee:{EntityType:\"farmers_future_delight:bee\",InsertionTime:0L,DisplayName:\"{\\\"translate\\\":\\\"entity.farmers_future_delight.bee.name\\\"}\",Color:15582019}}"
+    },
+    "title": {
+      "translate": "advancements.resourcefulbees.collect_bee.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_filled_jar"
+    ]
+  ],
+  "conditions": [
+    {
+      "type": "minecraft:item_exists",
+      "item": "resourcefulbees:gold_rose_bush"
+    }
+  ]
+}

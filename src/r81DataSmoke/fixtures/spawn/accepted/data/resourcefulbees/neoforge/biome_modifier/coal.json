@@ -1,0 +1,8 @@
+{
+  "neoforge:conditions": [{"type": "neoforge:registered", "value": "minecraft:cactus_flower"}],
+  "neoforge:value": {
+    "type": "resourcefulbees:spawns",
+    "whitelist": "#minecraft:is_overworld",
+    "spawn": {"type": "resourcefulbees:coal_bee", "weight": 59, "count": 4}
+  }
+}

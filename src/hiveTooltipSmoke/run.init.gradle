@@ -1,0 +1,34 @@
+// Standalone release client probe; does not enter the distribution JAR or start a client.
+gradle.projectsEvaluated {
+    def p = gradle.rootProject
+    if (!p.hasProperty('portWorkDir')) throw new GradleException('Set an external -PportWorkDir')
+    def repo = p.projectDir.canonicalFile.toPath()
+    def work = p.file(p.property('portWorkDir')).canonicalFile.toPath()
+    if (work.startsWith(repo) || repo.startsWith(work)) throw new GradleException('Use a separate scratch directory')
+
+    File output = new File(p.buildDir, 'hive-tooltip-probe')
+    def compileProbe = p.tasks.create('compileHiveTooltipProbe', JavaCompile) {
+        dependsOn p.tasks.classes
+        source p.fileTree('src/hiveTooltipSmoke/java') { include '**/*.java' }
+        classpath = p.sourceSets.main.runtimeClasspath
+        destinationDir = new File(output, 'classes')
+        sourceCompatibility = targetCompatibility = '1.8'
+        options.encoding = 'UTF-8'
+    }
+    def probeJar = p.tasks.create('hiveTooltipProbeJar', Jar) {
+        dependsOn compileProbe
+        from compileProbe.destinationDir
+        archiveName = 'rb-hive-tooltip-probe.jar'
+        destinationDir = output
+    }
+    def renameJar = p.buildscript.classLoader.loadClass('net.minecraftforge.gradle.userdev.tasks.RenameJar')
+    def mcpToSrg = p.tasks.getByName('createMcpToSrg')
+    p.tasks.create('hiveTooltipSrgProbeJar', renameJar) {
+        dependsOn probeJar, mcpToSrg
+        input probeJar.archivePath
+        mappings mcpToSrg.outputs.files.singleFile
+        setOutput(new File(output, 'srg/rb-hive-tooltip-probe.jar'))
+        setClasspath(p.sourceSets.main.compileClasspath)
+        setArgs(['--in-jar', '{input}', '--out-jar', '{output}', '--srg-in', '{mappings}', '--live'])
+    }
+}

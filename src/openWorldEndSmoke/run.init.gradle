@@ -1,0 +1,37 @@
+// Opt-in End scout only. Production and normal runs do not include this source set.
+gradle.projectsEvaluated {
+    def p = gradle.rootProject
+    if (!p.hasProperty('portWorkDir')) throw new GradleException('Set external -PportWorkDir')
+    def repo = p.projectDir.canonicalFile.toPath()
+    def work = p.file(p.property('portWorkDir')).canonicalFile.toPath()
+    if (repo.startsWith(work) || work.startsWith(repo)) throw new GradleException('Use separate build scratch')
+
+    File output = new File(p.buildDir, 'open-world-end-scout')
+    def compiled = p.tasks.create('compileOpenWorldEndScout', JavaCompile) {
+        dependsOn p.tasks.classes, p.tasks.verifyFfdMapping
+        source p.fileTree('src/openWorldEndSmoke/java') { include '**/*.java' }
+        classpath = p.sourceSets.main.runtimeClasspath
+        destinationDir = new File(output, 'classes')
+        sourceCompatibility = targetCompatibility = '1.8'
+        options.encoding = 'UTF-8'
+    }
+    def probe = p.tasks.create('openWorldEndScoutJar', Jar) {
+        dependsOn compiled
+        from compiled.destinationDir
+        destinationDir = output
+        archiveName = 'rb-open-world-end-scout.jar'
+        manifest.attributes('Premain-Class': 'com.teamresourceful.resourcefulbees.smoke.openworldend.launch.EndRequestAgent')
+    }
+    def renameJar = p.buildscript.classLoader.loadClass('net.minecraftforge.gradle.userdev.tasks.RenameJar')
+    def mcpToSrg = p.tasks.getByName('createMcpToSrg')
+    p.tasks.create('openWorldEndScoutSrgProbeJar', renameJar) {
+        group = 'verification'
+        description = 'Compile and reobfuscate the standalone Normal End blind scout.'
+        dependsOn probe, mcpToSrg
+        input probe.archivePath
+        mappings mcpToSrg.outputs.files.singleFile
+        setOutput(new File(output, 'srg/rb-open-world-end-scout.jar'))
+        setClasspath(p.sourceSets.main.output + p.sourceSets.main.compileClasspath)
+        setArgs(['--in-jar', '{input}', '--out-jar', '{output}', '--srg-in', '{mappings}', '--live'])
+    }
+}

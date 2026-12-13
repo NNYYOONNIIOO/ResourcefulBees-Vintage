@@ -1,0 +1,20 @@
+{
+  "type": "resourcefulbees:breeder",
+  "time": 100,
+  "parent1": {
+    "parent": "minecraft:coal",
+    "feedAmount": 2,
+    "feedItems": {
+      "neoforge:ingredient_type": "neoforge:compound",
+      "children": [
+        "#rbcompound:apiary_feed",
+        ["minecraft:allium", "minecraft:oxeye_daisy"],
+        "minecraft:dandelion"
+      ]
+    },
+    "returnItem": {"id": "minecraft:glass_bottle"}
+  },
+  "parent2": {"parent": "minecraft:clay_ball", "feedItems": "minecraft:flint"},
+  "optional": "minecraft:prismarine_shard",
+  "outputs": [{"child": {"id": "minecraft:gold_nugget"}, "weight": 1.0, "chance": 1.0}]
+}

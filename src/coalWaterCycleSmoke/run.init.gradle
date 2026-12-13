@@ -1,0 +1,43 @@
+// Opt-in compile/remap only. Does not attach to runServer, runClient or normal build.
+gradle.projectsEvaluated {
+    def p = gradle.rootProject
+    if (!p.hasProperty('portWorkDir') || p.file(p.property('portWorkDir')).canonicalFile == p.projectDir.canonicalFile) {
+        throw new GradleException('Supply the external build directory via -PportWorkDir')
+    }
+    def output = new File(p.buildDir, 'coal-water-cycle-probe')
+    def compileProbe = p.tasks.create('compileCoalWaterCycleSmoke', JavaCompile) {
+        dependsOn p.tasks.classes
+        source p.fileTree('src/coalWaterCycleSmoke/java') { include '**/*.java' }
+        source p.fileTree('src/coalWaterCycleSmoke/common') { include '**/*.java' }
+        classpath = p.sourceSets.main.output + p.sourceSets.main.runtimeClasspath
+        destinationDir = new File(output, 'classes')
+        options.encoding = 'UTF-8'
+        sourceCompatibility = '1.8'
+        targetCompatibility = '1.8'
+    }
+    def probe = p.tasks.create('coalWaterCycleProbeJar', Jar) {
+        dependsOn compileProbe
+        from compileProbe.destinationDir
+        archiveName = 'rb-coal-water-cycle-probe.jar'
+        destinationDir = output
+    }
+    def mappings = p.tasks.getByName('createMcpToSrg')
+    def remapper = new File(gradle.gradleUserHomeDir,
+            'caches/forge_gradle/maven_downloader/net/md-5/SpecialSource/1.8.3/SpecialSource-1.8.3-shaded.jar')
+    def srgJar = new File(output, 'srg/rb-coal-water-cycle-probe.jar')
+    p.tasks.create('coalWaterCycleSrgProbeJar', JavaExec) {
+        group = 'verification'
+        description = 'Build the standalone dedicated Forge 2859 coal water-cycle witness.'
+        dependsOn probe, mappings
+        inputs.files { [probe.archivePath, mappings.output, remapper] }
+        outputs.file srgJar
+        workingDir output
+        main = 'net.md_5.specialsource.SpecialSource'
+        classpath = p.files(remapper) + compileProbe.classpath
+        doFirst {
+            if (!remapper.isFile()) throw new GradleException('Missing cached SpecialSource 1.8.3')
+            java.nio.file.Files.createDirectories(srgJar.parentFile.toPath())
+            args '--in-jar', probe.archivePath, '--out-jar', srgJar, '--srg-in', mappings.output, '--live'
+        }
+    }
+}

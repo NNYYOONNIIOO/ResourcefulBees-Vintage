@@ -1,0 +1,56 @@
+rb-controller-route-keyboard/v2	c7d668bd43554ef997e7e682a6f669e1
+runtime	srg	integrated-local	survival	code-keyTyped
+open	1	427	240	-1	0	0	18
+select	15	0	0
+select	15	1	0
+select	28	1	1
+routes	1	1	1	00000000-0000-c076-0000-000000000001
+panel	136	203	0
+row	4	72	20
+row	5	95	20
+row	6	118	20
+row	7	141	18
+row	8	162	18
+row	9	183	20
+key	first-tab	203	1	0	0	0	-
+key	top-up-0	200	0	0	0	0	-
+key	next-tab-1	15	0	1	0	0	-
+key	top-up-1	200	1	1	0	0	-
+key	next-tab-2	15	1	2	0	0	-
+key	top-up-2	200	2	2	0	0	-
+key	next-tab-3	15	2	3	0	0	-
+key	top-up-3	200	3	3	0	0	-
+key	enter-summary	208	3	12	0	0	-
+key	detail-down-4	208	12	4	0	0	-
+key	detail-down-5	208	4	5	0	0	-
+key	detail-down-6	208	5	6	0	2	-
+key	detail-down-7	208	6	7	2	23	-
+key	detail-down-8	208	7	8	23	44	-
+key	detail-down-9	208	8	9	44	67	-
+key	bottom-down	208	9	9	67	67	-
+key	detail-up	200	9	8	67	67	-
+key	return-bottom	208	8	9	67	67	-
+key	wrap-tab	15	9	0	67	67	-
+key	wrapped-top-up	200	0	0	67	67	-
+key	to-picker-1	15	0	1	67	67	-
+key	to-picker-2	15	1	2	67	67	-
+key	to-picker-3	15	2	3	67	67	-
+key	to-picker-12	15	3	12	67	67	-
+key	picker-open	28	12	-1	67	67	ROUTE
+key	picker-escape	1	-1	-1	67	67	-
+key	unfocused-up	200	-1	-1	67	67	-
+key	unfocused-down	208	-1	-1	67	67	-
+key	tab-reacquires	15	-1	0	67	67	-
+key	to-final-1	15	0	1	67	67	-
+key	to-final-2	15	1	2	67	67	-
+key	to-final-3	15	2	3	67	67	-
+key	to-final-12	15	3	12	67	67	-
+key	to-final-4	15	12	4	67	67	-
+key	to-final-5	15	4	5	67	67	-
+key	to-final-6	15	5	6	67	67	-
+key	to-final-7	15	6	7	67	67	-
+key	to-final-8	15	7	8	67	67	-
+key	to-final-9	15	8	9	67	67	-
+stable	1	1	1	00000000-0000-c076-0000-000000000001	0
+rebind	208	9	9	67	67	true
+closed	1	1	true	true	18

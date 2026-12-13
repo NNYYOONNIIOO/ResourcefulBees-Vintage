@@ -1,0 +1,37 @@
+// Opt-in probe only; never enters the production source set, runtime, or JAR.
+gradle.projectsEvaluated {
+    def p = gradle.rootProject
+    if (!p.hasProperty('portWorkDir')) throw new GradleException('Set external -PportWorkDir')
+    def projectRoot = p.projectDir.canonicalFile.toPath()
+    def work = p.file(p.property('portWorkDir')).canonicalFile.toPath()
+    if (projectRoot.startsWith(work) || work.startsWith(projectRoot)) throw new GradleException('Use separate build scratch')
+
+    File output = new File(p.buildDir, 'loose-bee-budget-probe')
+    def compileProbe = p.tasks.create('compileLooseBeeBudgetProbe', JavaCompile) {
+        dependsOn p.tasks.classes, p.tasks.verifyFfdMapping
+        source p.fileTree('src/looseBeeBudgetSmoke/java') { include '**/*.java' }
+        classpath = p.sourceSets.main.runtimeClasspath
+        destinationDir = new File(output, 'classes')
+        sourceCompatibility = targetCompatibility = '1.8'
+        options.encoding = 'UTF-8'
+    }
+    def probe = p.tasks.create('looseBeeBudgetProbeJar', Jar) {
+        dependsOn compileProbe
+        from compileProbe.destinationDir
+        destinationDir = output
+        archiveName = 'rb-loose-bee-budget-probe.jar'
+        manifest.attributes('Premain-Class': 'com.teamresourceful.resourcefulbees.smoke.loosebeebudget.launch.BudgetAgent')
+    }
+    def renameJar = p.buildscript.classLoader.loadClass('net.minecraftforge.gradle.userdev.tasks.RenameJar')
+    def mcpToSrg = p.tasks.getByName('createMcpToSrg')
+    p.tasks.create('looseBeeBudgetSrgProbeJar', renameJar) {
+        group = 'verification'
+        description = 'Reobfuscate the standalone Forge/FFD live loose-bee budget diagnostic.'
+        dependsOn probe, mcpToSrg
+        input probe.archivePath
+        mappings mcpToSrg.outputs.files.singleFile
+        setOutput(new File(output, 'srg/rb-loose-bee-budget-probe.jar'))
+        setClasspath(p.sourceSets.main.output + p.sourceSets.main.compileClasspath)
+        setArgs(['--in-jar', '{input}', '--out-jar', '{output}', '--srg-in', '{mappings}', '--live'])
+    }
+}

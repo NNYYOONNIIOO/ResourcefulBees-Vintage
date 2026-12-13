@@ -1,0 +1,972 @@
+{
+  "schema": 1,
+  "scope": "Controlled navigator calls in real worlds; real A* for the explicit path requests, not autonomous movement",
+  "reference_26_3": {
+    "version": "2.0.1-alpha.1",
+    "bundle_sha256": "d052f14d7a173734fba553711e5b570162e2f2a313267ee31a21b975a679be64",
+    "inner_sha256": "a362163eec5d1612d520772bc16e5b39c09e3b234fdc045f56bf544284ee8ae6",
+    "compiled_donor_sha256": {
+      "BeePathNavigation.java": "91a42518e2d90004dd55f6f636e2e074ae41381a19a87f7015c4b98ff9663681",
+      "BeeNodeEvaluator.java": "2485a2f4e50efc4dbf7a4db99be51a9c1df7a9b1206996689c4347e736534896"
+    },
+    "probe_sha256": {
+      "FlightClockReference.java": "3e8552716af20c1fbc840511d53a329e31e47639f809ec8ab51c0b13696bb6db",
+      "FlightNavigationReference.java": "c7c81b88f72dc537d1700ff05f7fab3bae81494c566aedd887a392372baa32e9",
+      "LevelUtils.java": "e90ee768a3477bb0e74d9c2c10e0cf8b4590995f592af9b139402a1e6e57d8b9",
+      "FlightTravelReference.java": "2cde7a73f3c5b635e968c4d16112f625ef7459d5095b62445dedee112bf0ac1e",
+      "FlightClockScenarios.java": "1b2ce67452278c15f4168c4c591c65cf964007b9ec2a564858653e839037c5b1"
+    },
+    "log_sha256": "7a51805b22fa26c7cb64554e66fafac7d550475a1e4492423f79f470bfbfdc06",
+    "fluid_adapter": "Built-in vanilla water/lava only; no modded-block or NeoForge fluid-hook coverage"
+  },
+  "donor": {
+    "exact_100": {
+      "active": true,
+      "index": 0,
+      "delayed": false,
+      "stuck": false,
+      "samePath": null
+    },
+    "exact_101": {
+      "active": true,
+      "index": 0,
+      "delayed": false,
+      "stuck": false,
+      "samePath": null
+    },
+    "exact_end": {
+      "active": true,
+      "index": 0,
+      "delayed": false,
+      "stuck": false,
+      "samePath": null
+    },
+    "fast_100": {
+      "active": true,
+      "index": 0,
+      "delayed": false,
+      "stuck": false,
+      "samePath": null
+    },
+    "fast_101": {
+      "active": false,
+      "index": -1,
+      "delayed": false,
+      "stuck": true,
+      "samePath": null
+    },
+    "fast_fresh_plan": {
+      "active": true,
+      "index": 0,
+      "delayed": false,
+      "stuck": false,
+      "samePath": null
+    },
+    "handoff_31": {
+      "active": true,
+      "index": 1,
+      "delayed": false,
+      "stuck": false,
+      "samePath": null
+    },
+    "handoff_32": {
+      "active": false,
+      "index": -1,
+      "delayed": false,
+      "stuck": false,
+      "samePath": null
+    },
+    "handoff_8": {
+      "active": true,
+      "index": 0,
+      "delayed": false,
+      "stuck": false,
+      "samePath": null
+    },
+    "handoff_9": {
+      "active": true,
+      "index": 1,
+      "delayed": false,
+      "stuck": false,
+      "samePath": null
+    },
+    "replan_20": {
+      "active": true,
+      "index": 0,
+      "delayed": true,
+      "stuck": false,
+      "samePath": true
+    },
+    "replan_21": {
+      "active": true,
+      "index": 0,
+      "delayed": true,
+      "stuck": false,
+      "samePath": true
+    },
+    "replan_dismounted": {
+      "active": true,
+      "index": 1,
+      "delayed": false,
+      "stuck": false,
+      "samePath": false
+    },
+    "replan_initial": {
+      "active": true,
+      "index": 0,
+      "delayed": false,
+      "stuck": false,
+      "samePath": false
+    },
+    "resume_15": {
+      "active": true,
+      "index": 0,
+      "delayed": false,
+      "stuck": false,
+      "samePath": null
+    },
+    "resume_16": {
+      "active": false,
+      "index": -1,
+      "delayed": false,
+      "stuck": false,
+      "samePath": null
+    },
+    "slow_100": {
+      "active": true,
+      "index": 0,
+      "delayed": false,
+      "stuck": false,
+      "samePath": null
+    },
+    "slow_101": {
+      "active": true,
+      "index": 0,
+      "delayed": false,
+      "stuck": false,
+      "samePath": null
+    },
+    "slow_end": {
+      "active": true,
+      "index": 0,
+      "delayed": false,
+      "stuck": false,
+      "samePath": null
+    },
+    "wall_after": {
+      "active": true,
+      "index": 0,
+      "delayed": false,
+      "stuck": false,
+      "samePath": null
+    },
+    "wall_before": {
+      "active": true,
+      "index": 0,
+      "delayed": false,
+      "stuck": false,
+      "samePath": null
+    },
+    "zero_100": {
+      "active": true,
+      "index": 0,
+      "delayed": false,
+      "stuck": false,
+      "samePath": null
+    },
+    "zero_101": {
+      "active": true,
+      "index": 0,
+      "delayed": false,
+      "stuck": false,
+      "samePath": null
+    },
+    "zero_end": {
+      "active": true,
+      "index": 0,
+      "delayed": false,
+      "stuck": false,
+      "samePath": null
+    }
+  },
+  "forge": [
+    {
+      "port_commit": "2f1aacfa6a62d432528be4500508694254592da9",
+      "ffd": "1.7.0",
+      "forge": "14.23.5.2859",
+      "jar_sha256": "8fecfe295acae2c3c8ac7a92d114868c07f077e440fed12fb82da0e0d83b608d",
+      "probe_sha256": "0bfc6dda01bc44ddfa5337de1667eff59874400c74cf451c90f816fb6bf3ff54",
+      "receipt_sha256": "854e589d816c6e9e866235fcdd51597623f40e10d45735f32b23efa31ba48e58",
+      "samples": {
+        "ffd": {
+          "exact_100": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": null,
+            "samePath": null
+          },
+          "exact_101": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": null,
+            "samePath": null
+          },
+          "exact_end": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": null,
+            "samePath": null
+          },
+          "fast_100": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": null,
+            "samePath": null
+          },
+          "fast_101": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": null,
+            "samePath": null
+          },
+          "fast_fresh_plan": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": null,
+            "samePath": null
+          },
+          "handoff_31": {
+            "active": true,
+            "delayed": false,
+            "index": 1,
+            "stuck": null,
+            "samePath": null
+          },
+          "handoff_32": {
+            "active": true,
+            "delayed": false,
+            "index": 1,
+            "stuck": null,
+            "samePath": null
+          },
+          "handoff_8": {
+            "active": true,
+            "delayed": false,
+            "index": 1,
+            "stuck": null,
+            "samePath": null
+          },
+          "handoff_9": {
+            "active": true,
+            "delayed": false,
+            "index": 1,
+            "stuck": null,
+            "samePath": null
+          },
+          "replan_20": {
+            "active": true,
+            "delayed": true,
+            "index": 0,
+            "stuck": null,
+            "samePath": true
+          },
+          "replan_21": {
+            "active": false,
+            "delayed": false,
+            "index": -1,
+            "stuck": null,
+            "samePath": false
+          },
+          "replan_dismounted": {
+            "active": false,
+            "delayed": false,
+            "index": -1,
+            "stuck": null,
+            "samePath": false
+          },
+          "replan_initial": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": null,
+            "samePath": false
+          },
+          "resume_15": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": null,
+            "samePath": null
+          },
+          "resume_16": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": null,
+            "samePath": null
+          },
+          "slow_100": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": null,
+            "samePath": null
+          },
+          "slow_101": {
+            "active": false,
+            "delayed": false,
+            "index": -1,
+            "stuck": null,
+            "samePath": null
+          },
+          "slow_end": {
+            "active": false,
+            "delayed": false,
+            "index": -1,
+            "stuck": null,
+            "samePath": null
+          },
+          "wall_after": {
+            "active": false,
+            "delayed": false,
+            "index": -1,
+            "stuck": null,
+            "samePath": null
+          },
+          "wall_before": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": null,
+            "samePath": null
+          },
+          "zero_100": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": null,
+            "samePath": null
+          },
+          "zero_101": {
+            "active": false,
+            "delayed": false,
+            "index": -1,
+            "stuck": null,
+            "samePath": null
+          },
+          "zero_end": {
+            "active": false,
+            "delayed": false,
+            "index": -1,
+            "stuck": null,
+            "samePath": null
+          }
+        },
+        "rb": {
+          "exact_100": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": false,
+            "samePath": null
+          },
+          "exact_101": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": false,
+            "samePath": null
+          },
+          "exact_end": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": false,
+            "samePath": null
+          },
+          "fast_100": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": false,
+            "samePath": null
+          },
+          "fast_101": {
+            "active": false,
+            "delayed": false,
+            "index": -1,
+            "stuck": true,
+            "samePath": null
+          },
+          "fast_fresh_plan": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": false,
+            "samePath": null
+          },
+          "handoff_31": {
+            "active": true,
+            "delayed": false,
+            "index": 1,
+            "stuck": false,
+            "samePath": null
+          },
+          "handoff_32": {
+            "active": false,
+            "delayed": false,
+            "index": -1,
+            "stuck": false,
+            "samePath": null
+          },
+          "handoff_8": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": false,
+            "samePath": null
+          },
+          "handoff_9": {
+            "active": true,
+            "delayed": false,
+            "index": 1,
+            "stuck": false,
+            "samePath": null
+          },
+          "replan_20": {
+            "active": true,
+            "delayed": true,
+            "index": 0,
+            "stuck": false,
+            "samePath": true
+          },
+          "replan_21": {
+            "active": true,
+            "delayed": true,
+            "index": 0,
+            "stuck": false,
+            "samePath": true
+          },
+          "replan_dismounted": {
+            "active": true,
+            "delayed": false,
+            "index": 1,
+            "stuck": false,
+            "samePath": false
+          },
+          "replan_initial": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": false,
+            "samePath": false
+          },
+          "resume_15": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": false,
+            "samePath": null
+          },
+          "resume_16": {
+            "active": false,
+            "delayed": false,
+            "index": -1,
+            "stuck": false,
+            "samePath": null
+          },
+          "slow_100": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": false,
+            "samePath": null
+          },
+          "slow_101": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": false,
+            "samePath": null
+          },
+          "slow_end": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": false,
+            "samePath": null
+          },
+          "wall_after": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": false,
+            "samePath": null
+          },
+          "wall_before": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": false,
+            "samePath": null
+          },
+          "zero_100": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": false,
+            "samePath": null
+          },
+          "zero_101": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": false,
+            "samePath": null
+          },
+          "zero_end": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": false,
+            "samePath": null
+          }
+        }
+      },
+      "different_from_26_3": {
+        "exact_100": [],
+        "exact_101": [],
+        "exact_end": [],
+        "fast_100": [],
+        "fast_101": [],
+        "fast_fresh_plan": [],
+        "handoff_31": [],
+        "handoff_32": [],
+        "handoff_8": [],
+        "handoff_9": [],
+        "replan_20": [],
+        "replan_21": [],
+        "replan_dismounted": [],
+        "replan_initial": [],
+        "resume_15": [],
+        "resume_16": [],
+        "slow_100": [],
+        "slow_101": [],
+        "slow_end": [],
+        "wall_after": [],
+        "wall_before": [],
+        "zero_100": [],
+        "zero_101": [],
+        "zero_end": []
+      }
+    },
+    {
+      "port_commit": "2f1aacfa6a62d432528be4500508694254592da9",
+      "ffd": "1.7.1",
+      "forge": "14.23.5.2859",
+      "jar_sha256": "8fecfe295acae2c3c8ac7a92d114868c07f077e440fed12fb82da0e0d83b608d",
+      "probe_sha256": "0bfc6dda01bc44ddfa5337de1667eff59874400c74cf451c90f816fb6bf3ff54",
+      "receipt_sha256": "e1fbefe2350c6f24f594eb5a0f9ec977c59f37c88faf685d7b25eceebcc8e27d",
+      "samples": {
+        "ffd": {
+          "exact_100": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": null,
+            "samePath": null
+          },
+          "exact_101": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": null,
+            "samePath": null
+          },
+          "exact_end": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": null,
+            "samePath": null
+          },
+          "fast_100": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": null,
+            "samePath": null
+          },
+          "fast_101": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": null,
+            "samePath": null
+          },
+          "fast_fresh_plan": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": null,
+            "samePath": null
+          },
+          "handoff_31": {
+            "active": true,
+            "delayed": false,
+            "index": 1,
+            "stuck": null,
+            "samePath": null
+          },
+          "handoff_32": {
+            "active": true,
+            "delayed": false,
+            "index": 1,
+            "stuck": null,
+            "samePath": null
+          },
+          "handoff_8": {
+            "active": true,
+            "delayed": false,
+            "index": 1,
+            "stuck": null,
+            "samePath": null
+          },
+          "handoff_9": {
+            "active": true,
+            "delayed": false,
+            "index": 1,
+            "stuck": null,
+            "samePath": null
+          },
+          "replan_20": {
+            "active": true,
+            "delayed": true,
+            "index": 0,
+            "stuck": null,
+            "samePath": true
+          },
+          "replan_21": {
+            "active": false,
+            "delayed": false,
+            "index": -1,
+            "stuck": null,
+            "samePath": false
+          },
+          "replan_dismounted": {
+            "active": false,
+            "delayed": false,
+            "index": -1,
+            "stuck": null,
+            "samePath": false
+          },
+          "replan_initial": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": null,
+            "samePath": false
+          },
+          "resume_15": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": null,
+            "samePath": null
+          },
+          "resume_16": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": null,
+            "samePath": null
+          },
+          "slow_100": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": null,
+            "samePath": null
+          },
+          "slow_101": {
+            "active": false,
+            "delayed": false,
+            "index": -1,
+            "stuck": null,
+            "samePath": null
+          },
+          "slow_end": {
+            "active": false,
+            "delayed": false,
+            "index": -1,
+            "stuck": null,
+            "samePath": null
+          },
+          "wall_after": {
+            "active": false,
+            "delayed": false,
+            "index": -1,
+            "stuck": null,
+            "samePath": null
+          },
+          "wall_before": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": null,
+            "samePath": null
+          },
+          "zero_100": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": null,
+            "samePath": null
+          },
+          "zero_101": {
+            "active": false,
+            "delayed": false,
+            "index": -1,
+            "stuck": null,
+            "samePath": null
+          },
+          "zero_end": {
+            "active": false,
+            "delayed": false,
+            "index": -1,
+            "stuck": null,
+            "samePath": null
+          }
+        },
+        "rb": {
+          "exact_100": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": false,
+            "samePath": null
+          },
+          "exact_101": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": false,
+            "samePath": null
+          },
+          "exact_end": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": false,
+            "samePath": null
+          },
+          "fast_100": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": false,
+            "samePath": null
+          },
+          "fast_101": {
+            "active": false,
+            "delayed": false,
+            "index": -1,
+            "stuck": true,
+            "samePath": null
+          },
+          "fast_fresh_plan": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": false,
+            "samePath": null
+          },
+          "handoff_31": {
+            "active": true,
+            "delayed": false,
+            "index": 1,
+            "stuck": false,
+            "samePath": null
+          },
+          "handoff_32": {
+            "active": false,
+            "delayed": false,
+            "index": -1,
+            "stuck": false,
+            "samePath": null
+          },
+          "handoff_8": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": false,
+            "samePath": null
+          },
+          "handoff_9": {
+            "active": true,
+            "delayed": false,
+            "index": 1,
+            "stuck": false,
+            "samePath": null
+          },
+          "replan_20": {
+            "active": true,
+            "delayed": true,
+            "index": 0,
+            "stuck": false,
+            "samePath": true
+          },
+          "replan_21": {
+            "active": true,
+            "delayed": true,
+            "index": 0,
+            "stuck": false,
+            "samePath": true
+          },
+          "replan_dismounted": {
+            "active": true,
+            "delayed": false,
+            "index": 1,
+            "stuck": false,
+            "samePath": false
+          },
+          "replan_initial": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": false,
+            "samePath": false
+          },
+          "resume_15": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": false,
+            "samePath": null
+          },
+          "resume_16": {
+            "active": false,
+            "delayed": false,
+            "index": -1,
+            "stuck": false,
+            "samePath": null
+          },
+          "slow_100": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": false,
+            "samePath": null
+          },
+          "slow_101": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": false,
+            "samePath": null
+          },
+          "slow_end": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": false,
+            "samePath": null
+          },
+          "wall_after": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": false,
+            "samePath": null
+          },
+          "wall_before": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": false,
+            "samePath": null
+          },
+          "zero_100": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": false,
+            "samePath": null
+          },
+          "zero_101": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": false,
+            "samePath": null
+          },
+          "zero_end": {
+            "active": true,
+            "delayed": false,
+            "index": 0,
+            "stuck": false,
+            "samePath": null
+          }
+        }
+      },
+      "different_from_26_3": {
+        "exact_100": [],
+        "exact_101": [],
+        "exact_end": [],
+        "fast_100": [],
+        "fast_101": [],
+        "fast_fresh_plan": [],
+        "handoff_31": [],
+        "handoff_32": [],
+        "handoff_8": [],
+        "handoff_9": [],
+        "replan_20": [],
+        "replan_21": [],
+        "replan_dismounted": [],
+        "replan_initial": [],
+        "resume_15": [],
+        "resume_16": [],
+        "slow_100": [],
+        "slow_101": [],
+        "slow_end": [],
+        "wall_after": [],
+        "wall_before": [],
+        "zero_100": [],
+        "zero_101": [],
+        "zero_end": []
+      }
+    }
+  ],
+  "verification": {
+    "commit": "2f1aacfa6a62d432528be4500508694254592da9",
+    "passed": true,
+    "failures": [],
+    "stable_native_cases": [
+      "exact_100",
+      "exact_101",
+      "exact_end",
+      "fast_100",
+      "fast_101",
+      "fast_fresh_plan",
+      "replan_20",
+      "replan_21",
+      "replan_dismounted",
+      "replan_initial",
+      "slow_100",
+      "slow_101",
+      "slow_end",
+      "wall_after",
+      "wall_before",
+      "zero_100",
+      "zero_101",
+      "zero_end"
+    ],
+    "baseline_sha256": "e37d2bd84a51b13c6d80bf8c30836ef41f49fd74d7033af2778dfbf6c43ceeed"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "item": "farmers_future_delight:honeycomb"
+    }
+  ],
+  "result": {
+    "item": "resourcefulbees:beepedia"
+  }
+}

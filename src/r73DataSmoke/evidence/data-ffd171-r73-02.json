@@ -1,0 +1,64 @@
+{
+  "schema": "rb-r73-data-receipt/v1",
+  "run": "f63b22e728a24ed095289f73dd002c96",
+  "status": "PASS",
+  "error": null,
+  "sha256": {
+    "installer": "dbba1cd1bf34a4b82148bac50a6150f63ffcb2d5dc7d88a0508c27fdcff15b76",
+    "port": "5470644b6622c389f6ae32350d7d923576814ab2b8f2965faff099066f5e1e41",
+    "ffd": "6bf5dce03cca58b9e0a448df329a9401f6b4215b639010e700634f2099e31b76",
+    "probe": "131b1f149b2e22de4b0de8560f7625046416757ede9bdec2a7b3e2cd7b1da714"
+  },
+  "phases": {
+    "write": {
+      "launch_attempted": true,
+      "exit_code": 0,
+      "child_exit_confirmed": true,
+      "run": "f63b22e728a24ed095289f73dd002c96",
+      "java_version": "java version \"1.8.0_202\"",
+      "desktop_witness": "Input desktop: Default; private child desktop: WinSta0\\RBJeiSmoke-25a76e8a4c4741b0b3134063c6080fc8\r\nPrivate child PID: 26492\r\nPrivate child exit: 0\r\n",
+      "trace": {
+        "file": "data-ffd171-r73-02-write-trace.json",
+        "sha256": "7e9aac94a989cca180ab13b2d6aaa25c00d644b632f1792c455fdb7e10cd0557"
+      },
+      "pid": 26492,
+      "save_sha256": {
+        "level.dat": "b773b6fee963e87fab8bb6095b01886d86a5f09292c900184948619802098f6e",
+        "region/r.-1.0.mca": "6018cb8d22bbae4ad8391595719342dabc757b85eb55e6e4e83c10f000e25dbb",
+        "region/r.0.0.mca": "937c5d6b59af9c4a137c7b88770dae9a8a3a4d2dbbd739bb3daf3335be2e5466",
+        "region/r.10.10.mca": "f85a2066dc161e16a97e4caf6bc9a061ea1231675f0e5697d2b5e39f1418f6d1"
+      }
+    },
+    "read": {
+      "launch_attempted": true,
+      "exit_code": 0,
+      "child_exit_confirmed": true,
+      "desktop_witness": "Input desktop: Default; private child desktop: WinSta0\\RBJeiSmoke-1eb642f92cb44acc910c8034f44df0ee\r\nPrivate child PID: 30688\r\nPrivate child exit: 0\r\n",
+      "trace": {
+        "file": "data-ffd171-r73-02-read-trace.json",
+        "sha256": "fb6086e49dc87981dbf79efda9b305bc509f7354661e1a47ef20fc9cdb2dbc81"
+      },
+      "pid": 30688,
+      "save_sha256": {
+        "level.dat": "ca1820e0b8736dd3402082e1029563aa77a98e55065c2a623b83dc2e8f4eedc6",
+        "region/r.-1.0.mca": "4b778c236be582e7df529b4f5d00bca59211f21d08d72f15633c356fd86cbd97",
+        "region/r.0.0.mca": "a2cafcc6c5c265f373e0c620b409b7354be711605e7ac91a21e3ce0faa5f4414",
+        "region/r.10.10.mca": "d9c9c68002d9bf278bf2590d7206c7efeeed5460b8184fb692e9a995ea856ad1"
+      }
+    }
+  },
+  "inputs_unchanged": true,
+  "lane_failures": {},
+  "publication_failures": {},
+  "java_version": "java version \"1.8.0_202\"",
+  "before_read": {
+    "save_sha256": {
+      "level.dat": "b773b6fee963e87fab8bb6095b01886d86a5f09292c900184948619802098f6e",
+      "region/r.-1.0.mca": "6018cb8d22bbae4ad8391595719342dabc757b85eb55e6e4e83c10f000e25dbb",
+      "region/r.0.0.mca": "937c5d6b59af9c4a137c7b88770dae9a8a3a4d2dbbd739bb3daf3335be2e5466",
+      "region/r.10.10.mca": "f85a2066dc161e16a97e4caf6bc9a061ea1231675f0e5697d2b5e39f1418f6d1"
+    },
+    "write_trace_sha256": "7e9aac94a989cca180ab13b2d6aaa25c00d644b632f1792c455fdb7e10cd0557"
+  },
+  "disposition": "discard_after_receipt"
+}

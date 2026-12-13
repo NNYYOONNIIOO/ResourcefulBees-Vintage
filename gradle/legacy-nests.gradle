@@ -1,0 +1,53 @@
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
+
+// Forge's 1.12 blockstate loader adds "block/" itself; modern item definitions
+// need a legacy inventory-model wrapper, not a second copy of the geometry.
+def modernAssets = file('upstream/26.3/generated/assets/resourcefulbees')
+def mainAssets = file('upstream/26.3/main/assets/resourcefulbees')
+def nestStates = fileTree(modernAssets) { include 'blockstates/nest/**/*.json' }
+def inventoryModels = fileTree(modernAssets) { include 'items/nest/**/*.json' }
+def nestGeometry = fileTree(modernAssets) { include 'models/block/nest/**/*.json' }
+def legacyNests = new File(buildDir, 'generated/legacy-nests/assets/resourcefulbees')
+def read = { File source -> new JsonSlurper().parse(source, 'UTF-8') }
+def emit = { String path, Object content ->
+    File target = new File(legacyNests, path)
+    target.parentFile.mkdirs()
+    target.setText(JsonOutput.prettyPrint(JsonOutput.toJson(content)) + '\n', 'UTF-8')
+}
+
+task generateLegacyNestResources {
+    inputs.files(nestStates, inventoryModels, nestGeometry).withPathSensitivity(PathSensitivity.RELATIVE)
+    outputs.dir(legacyNests)
+    doLast {
+        def seen = [] as Set
+        nestStates.visit { entry ->
+            if (entry.directory) return
+            def name = entry.relativePath.pathString - 'blockstates/'
+            def inventory = read(new File(modernAssets, 'items/' + name)).model
+            def blockModel = 'resourcefulbees:block/' + name[0..-6]
+            if (inventory.type != 'minecraft:model' || inventory.model != blockModel || !seen.add(name)) {
+                throw new GradleException("Unexpected nest inventory model: ${name}")
+            }
+            Map variants = read(entry.file).variants
+            if (variants.size() != 24) throw new GradleException("Incomplete nest state map: ${name}")
+            variants.each { state, variant ->
+                def expectedModel = state.endsWith('honey_level=5') ? blockModel + '_honey' : blockModel
+                if (variant.model != expectedModel || !new File(modernAssets, 'models/block/' + expectedModel.split('/', 2)[1] + '.json').isFile()) {
+                    throw new GradleException("Unexpected nest block model: ${name} ${state}")
+                }
+                variant.model = variant.model.replace('resourcefulbees:block/', 'resourcefulbees:')
+            }
+            emit('blockstates/' + name, [variants: variants])
+            emit('models/item/' + name, [parent: inventory.model])
+        }
+        if (seen.size() != 17 * 4) throw new GradleException("Expected 68 original nest assets, got ${seen.size()}")
+    }
+}
+
+processResources {
+    dependsOn generateLegacyNestResources
+    from(legacyNests) { into 'assets/resourcefulbees' }
+    from(nestGeometry) { into 'assets/resourcefulbees' }
+    from(mainAssets) { include 'models/block/nest.json'; into 'assets/resourcefulbees' }
+}

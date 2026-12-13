@@ -1,0 +1,119 @@
+{
+  "schema": "rb-controller-route-keyboard/v2",
+  "port": "resourcefulbees-r76-production-b-srg.jar",
+  "minecraft": "1.12.2",
+  "forge": "1.12.2-14.23.5.2859",
+  "ffd": "1.7.1:9983436",
+  "input_mode": "code-keyTyped-private-desktop",
+  "run_id": "c7d668bd43554ef997e7e682a6f669e1",
+  "sha256": {
+    "installer": "dbba1cd1bf34a4b82148bac50a6150f63ffcb2d5dc7d88a0508c27fdcff15b76",
+    "ffd_jar": "6bf5dce03cca58b9e0a448df329a9401f6b4215b639010e700634f2099e31b76",
+    "port_jar": "aa5c1e38d32ee5524351a8293b77587ac9056395e5e7d642e5ec721e36edc46f",
+    "java": "c2d63ebea9083233fd24d0b6f149655311592b17bff684e252b8e73b14809f47",
+    "probe_jar": "239e1ebfa7e678eb590a696d3a10ec9076a495896eadfa7fc4fd64eb0fad6d11"
+  },
+  "java_executable": "C:\\Program Files\\Java\\jdk1.8.0_202\\bin\\java.exe",
+  "passed": true,
+  "launch_attempted": true,
+  "child_exit_confirmed": true,
+  "exit_code": 0,
+  "error": null,
+  "host_files": {
+    "client.log": {
+      "path": "controller-route-keys-r76-ffd171-20261209-01-client.log",
+      "sha256": "9ed1d357d60f7e61eb122e0db1b6073d8daa0ac7f69c12fdc174a51edbcc0492"
+    },
+    "desktop.txt": {
+      "path": "controller-route-keys-r76-ffd171-20261209-01-desktop.txt",
+      "sha256": "e88372b439d729d2e1c4bf2f413f7e739b2943d00c1746e1c81933c0090fd444"
+    },
+    "spec.json": {
+      "path": "controller-route-keys-r76-ffd171-20261209-01-spec.json",
+      "sha256": "7fa6dedae0e1d63bb460a53363597a7d1b38de4c5dfca1133f362e3f2f66c831"
+    }
+  },
+  "runtime": {
+    "path": "D:\\codex\\2026-12-01\\qi-wa\\work\\forge-validation\\run\\rb-active-instance",
+    "policy": "discard_after_receipt"
+  },
+  "java_version": "java version \"1.8.0_202\"",
+  "desktop_witness": "Input desktop: Default; private child desktop: WinSta0\\RBJeiSmoke-a576f50ca10f4efd971773394efb89d6\r\nPrivate child PID: 33912\r\nPrivate child exit: 0\r\n",
+  "trace": {
+    "path": "controller-route-keys-r76-ffd171-20261209-01-actions.tsv",
+    "sha256": "6eaa634b485978529c90f7ddb90d8438110bfa26addd9a635cdca67189ec9ba7"
+  },
+  "result": {
+    "path": "controller-route-keys-r76-ffd171-20261209-01-result.txt",
+    "sha256": "db14acb24713f00cf2bd6ae3c91b52b890e3466a2790f8f620820c876df225a7"
+  },
+  "verdict": "COMPLETE\tc7d668bd43554ef997e7e682a6f669e1",
+  "witness": {
+    "window": 1,
+    "logical_size": [
+      427,
+      240
+    ],
+    "input_mode": "code-keyTyped",
+    "page": "routes",
+    "route": "00000000-0000-c076-0000-000000000001",
+    "details": {
+      "viewport_height": 136,
+      "content_height": 203,
+      "scroll_max": 67,
+      "key_calls": 39,
+      "top_up_retained": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "bottom_down_retained": 9,
+      "scroll_advances": [
+        {
+          "focus": 6,
+          "from_scroll": 0,
+          "to_scroll": 2,
+          "prior_row_bottom": 138,
+          "resulting_row_bottom": 136
+        },
+        {
+          "focus": 7,
+          "from_scroll": 2,
+          "to_scroll": 23,
+          "prior_row_bottom": 157,
+          "resulting_row_bottom": 136
+        },
+        {
+          "focus": 8,
+          "from_scroll": 23,
+          "to_scroll": 44,
+          "prior_row_bottom": 157,
+          "resulting_row_bottom": 136
+        },
+        {
+          "focus": 9,
+          "from_scroll": 44,
+          "to_scroll": 67,
+          "prior_row_bottom": 159,
+          "resulting_row_bottom": 136
+        }
+      ],
+      "tab_wrap": [
+        9,
+        0
+      ],
+      "picker_dismissed_focus": -1,
+      "unfocused_arrows": [
+        -1,
+        -1
+      ],
+      "tab_reacquired": 0
+    },
+    "rebound_key": "DOWN",
+    "focus_after_rebound": 9,
+    "close_packets": 1,
+    "closed_on_both_ends": true,
+    "restored_inventory": "E"
+  }
+}

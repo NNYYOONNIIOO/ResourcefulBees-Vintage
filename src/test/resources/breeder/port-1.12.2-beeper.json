@@ -1,0 +1,59 @@
+{
+  "parent1": {
+    "parent": {
+      "id": "resourcefulbees:beeper_bee",
+      "neoforge:ingredient_type": "resourcefulbees:bee_jar"
+    },
+    "displayEntity": "resourcefulbees:beeper_bee",
+    "feedAmount": 1,
+    "feedItems": "minecraft:poppy"
+  },
+  "parent2": {
+    "parent": {
+      "id": "resourcefulbees:beeper_bee",
+      "neoforge:ingredient_type": "resourcefulbees:bee_jar"
+    },
+    "displayEntity": "resourcefulbees:beeper_bee",
+    "feedAmount": 1,
+    "feedItems": "minecraft:poppy"
+  },
+  "outputs": [
+    {
+      "child": {
+        "id": "resourcefulbees:bee_jar",
+        "components": {
+          "resourcefulbees:jar_bee": {
+            "entity_type": "resourcefulbees:beeper_bee",
+            "insertion_game_time": 0,
+            "display_name": {
+              "translate": "entity_type.resourcefulbees.beeper_bee"
+            },
+            "color": "#c9f0a"
+          }
+        }
+      },
+      "entity": "resourcefulbees:beeper_bee",
+      "weight": 10.0,
+      "chance": 1.0
+    },
+    {
+      "child": {
+        "id": "resourcefulbees:bee_jar",
+        "components": {
+          "resourcefulbees:jar_bee": {
+            "entity_type": "resourcefulbees:courier_bee",
+            "insertion_game_time": 0,
+            "display_name": {
+              "translate": "entity_type.resourcefulbees.courier_bee"
+            },
+            "color": "#c9f0a"
+          }
+        }
+      },
+      "entity": "resourcefulbees:courier_bee",
+      "weight": 10.0,
+      "chance": 1.0
+    }
+  ],
+  "type": "resourcefulbees:breeder"
+}

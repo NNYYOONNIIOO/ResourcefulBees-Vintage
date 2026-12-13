@@ -1,0 +1,323 @@
+{
+  "production": "e5a760b28f886b272fbec9e5684e5c4e1ed14f30",
+  "probe_checkout": "5d681a623973775e310a87b810b2a94e48aa379c",
+  "upstream": {
+    "minecraft": "26.3",
+    "neoforge": "26.3.0.46-beta",
+    "resourcefulbees": "2.0.1-alpha.1",
+    "jar_sha256": "c644833733af27fe872ef9f7162b2c4730229103f8a1923d05b1322ed313faa7",
+    "primary": {
+      "probe_commit": "e9f8d14",
+      "scenario_count": 8,
+      "receipt": "D:\\codex\\2026-12-01\\qi-wa\\work\\rb26-natural-breed-goal-20261205\\run-03\\verified-results.json",
+      "sha256": "892710d49d1b8e772d273acee8b6ec2a1fd86dfcdf281d83e08fa807eb70f5ed"
+    },
+    "supplemental": {
+      "probe_commit": "b82de94",
+      "scenario_count": 2,
+      "receipt": "D:\\codex\\2026-12-01\\qi-wa\\work\\rb26-natural-breed-goal-20261205\\run-supplemental-01\\verified-results.json",
+      "sha256": "8884761bf8f155cea923ded4c0e68ebb9ff2b5ecfd2cf479843f372f0fc97479"
+    }
+  },
+  "forge": {
+    "passed_scenarios": 12,
+    "passes": "D:\\codex\\2026-12-01\\qi-wa\\work\\rb12-natural-breed-goal-main-20261205\\courtship-candidate1\\verified-results.json",
+    "passes_sha256": "54961f3ee81d857cbb845d4eddeb43c5c9a9d7dd71f7abc73455a9649aa58f70",
+    "baseline": "D:\\codex\\2026-12-01\\qi-wa\\work\\rb12-natural-breed-goal-main-20261205\\courtship-baseline1\\verified-results.json",
+    "baseline_sha256": "4256a9bb561b7130a61fd5b40e4c01c0d7884957eb4a74b3289bcf2d94c65602",
+    "same_srg_probe_sha256": "4329bfe139f0580e29a27548039698a942b64a1368218b0c428a90f03fdb57ef"
+  },
+  "production_courtship": [
+    {
+      "scenario": "EARLIEST",
+      "failures": [],
+      "worldTicks": 59,
+      "births": 1,
+      "panicWorldTicks": 0,
+      "firstActive": 1,
+      "firstBirth": 59,
+      "firstStop": -1,
+      "firstPanic": -1,
+      "correctParents": true,
+      "initiatorInLoveAtBirth": true,
+      "partnerInLoveAtBirth": true,
+      "birthDistanceSq": 6.25
+    },
+    {
+      "scenario": "STRICT_DISTANCE",
+      "failures": [],
+      "worldTicks": 124,
+      "births": 0,
+      "panicWorldTicks": 0,
+      "firstActive": 1,
+      "firstBirth": -1,
+      "firstStop": 121,
+      "firstPanic": -1,
+      "correctParents": false,
+      "initiatorInLoveAtBirth": false,
+      "partnerInLoveAtBirth": false,
+      "birthDistanceSq": 0.0
+    },
+    {
+      "scenario": "LAST_CHANCE",
+      "failures": [],
+      "worldTicks": 119,
+      "births": 1,
+      "panicWorldTicks": 0,
+      "firstActive": 1,
+      "firstBirth": 119,
+      "firstStop": -1,
+      "firstPanic": -1,
+      "correctParents": true,
+      "initiatorInLoveAtBirth": true,
+      "partnerInLoveAtBirth": true,
+      "birthDistanceSq": 6.25
+    },
+    {
+      "scenario": "INITIATOR_LOSES_LOVE",
+      "failures": [],
+      "worldTicks": 59,
+      "births": 1,
+      "panicWorldTicks": 0,
+      "firstActive": 1,
+      "firstBirth": 59,
+      "firstStop": -1,
+      "firstPanic": -1,
+      "correctParents": true,
+      "initiatorInLoveAtBirth": false,
+      "partnerInLoveAtBirth": true,
+      "birthDistanceSq": 6.25
+    },
+    {
+      "scenario": "PARTNER_LOSES_LOVE",
+      "failures": [],
+      "worldTicks": 66,
+      "births": 0,
+      "panicWorldTicks": 0,
+      "firstActive": 1,
+      "firstBirth": -1,
+      "firstStop": 21,
+      "firstPanic": -1,
+      "correctParents": false,
+      "initiatorInLoveAtBirth": false,
+      "partnerInLoveAtBirth": false,
+      "birthDistanceSq": 0.0
+    },
+    {
+      "scenario": "EXACT_SEARCH_RANGE",
+      "failures": [],
+      "worldTicks": 12,
+      "births": 0,
+      "panicWorldTicks": 0,
+      "firstActive": 1,
+      "firstBirth": -1,
+      "firstStop": -1,
+      "firstPanic": -1,
+      "correctParents": false,
+      "initiatorInLoveAtBirth": false,
+      "partnerInLoveAtBirth": false,
+      "birthDistanceSq": 0.0
+    },
+    {
+      "scenario": "OUTSIDE_SEARCH_RANGE",
+      "failures": [],
+      "worldTicks": 12,
+      "births": 0,
+      "panicWorldTicks": 0,
+      "firstActive": -1,
+      "firstBirth": -1,
+      "firstStop": -1,
+      "firstPanic": -1,
+      "correctParents": false,
+      "initiatorInLoveAtBirth": false,
+      "partnerInLoveAtBirth": false,
+      "birthDistanceSq": 0.0
+    },
+    {
+      "scenario": "PANICKING_CANDIDATE",
+      "failures": [],
+      "worldTicks": 32,
+      "births": 0,
+      "panicWorldTicks": 32,
+      "firstActive": -1,
+      "firstBirth": -1,
+      "firstStop": -1,
+      "firstPanic": 1,
+      "correctParents": false,
+      "initiatorInLoveAtBirth": false,
+      "partnerInLoveAtBirth": false,
+      "birthDistanceSq": 0.0
+    },
+    {
+      "scenario": "PARTNER_STARTS_PANIC",
+      "failures": [],
+      "worldTicks": 32,
+      "births": 0,
+      "panicWorldTicks": 14,
+      "firstActive": 1,
+      "firstBirth": -1,
+      "firstStop": 21,
+      "firstPanic": 19,
+      "correctParents": false,
+      "initiatorInLoveAtBirth": false,
+      "partnerInLoveAtBirth": false,
+      "birthDistanceSq": 0.0
+    }
+  ],
+  "baseline_courtship": [
+    {
+      "scenario": "EARLIEST",
+      "failures": [
+        "Wrong birth tick relative to the first running tick"
+      ],
+      "worldTicks": 60,
+      "births": 1,
+      "panicWorldTicks": 0,
+      "firstActive": 1,
+      "firstBirth": 60,
+      "firstStop": -1,
+      "firstPanic": -1,
+      "correctParents": true,
+      "initiatorInLoveAtBirth": true,
+      "partnerInLoveAtBirth": true,
+      "birthDistanceSq": 6.25
+    },
+    {
+      "scenario": "STRICT_DISTANCE",
+      "failures": [
+        "Exactly 3 blocks should not breed; a full courtship should stop at +120"
+      ],
+      "worldTicks": 124,
+      "births": 0,
+      "panicWorldTicks": 0,
+      "firstActive": 1,
+      "firstBirth": -1,
+      "firstStop": 61,
+      "firstPanic": -1,
+      "correctParents": false,
+      "initiatorInLoveAtBirth": false,
+      "partnerInLoveAtBirth": false,
+      "birthDistanceSq": 0.0
+    },
+    {
+      "scenario": "LAST_CHANCE",
+      "failures": [
+        "Wrong birth tick relative to the first running tick"
+      ],
+      "worldTicks": 123,
+      "births": 1,
+      "panicWorldTicks": 0,
+      "firstActive": 1,
+      "firstBirth": 123,
+      "firstStop": 61,
+      "firstPanic": -1,
+      "correctParents": true,
+      "initiatorInLoveAtBirth": true,
+      "partnerInLoveAtBirth": true,
+      "birthDistanceSq": 6.25
+    },
+    {
+      "scenario": "INITIATOR_LOSES_LOVE",
+      "failures": [
+        "Expected one Coal -> Skeleton event at d^2=6.25",
+        "Wrong birth tick relative to the first running tick",
+        "Unexpected love state at birth",
+        "Cancelled Forge event should leave no child and still put both parents on cooldown"
+      ],
+      "worldTicks": 66,
+      "births": 0,
+      "panicWorldTicks": 0,
+      "firstActive": 1,
+      "firstBirth": -1,
+      "firstStop": 20,
+      "firstPanic": -1,
+      "correctParents": false,
+      "initiatorInLoveAtBirth": false,
+      "partnerInLoveAtBirth": false,
+      "birthDistanceSq": 0.0
+    },
+    {
+      "scenario": "PARTNER_LOSES_LOVE",
+      "failures": [
+        "Loss of partner love did not stop on the next active update"
+      ],
+      "worldTicks": 66,
+      "births": 0,
+      "panicWorldTicks": 0,
+      "firstActive": 1,
+      "firstBirth": -1,
+      "firstStop": 20,
+      "firstPanic": -1,
+      "correctParents": false,
+      "initiatorInLoveAtBirth": false,
+      "partnerInLoveAtBirth": false,
+      "birthDistanceSq": 0.0
+    },
+    {
+      "scenario": "EXACT_SEARCH_RANGE",
+      "failures": [],
+      "worldTicks": 12,
+      "births": 0,
+      "panicWorldTicks": 0,
+      "firstActive": 1,
+      "firstBirth": -1,
+      "firstStop": -1,
+      "firstPanic": -1,
+      "correctParents": false,
+      "initiatorInLoveAtBirth": false,
+      "partnerInLoveAtBirth": false,
+      "birthDistanceSq": 0.0
+    },
+    {
+      "scenario": "OUTSIDE_SEARCH_RANGE",
+      "failures": [
+        "Outside the 8-block radius must not acquire"
+      ],
+      "worldTicks": 12,
+      "births": 0,
+      "panicWorldTicks": 0,
+      "firstActive": 1,
+      "firstBirth": -1,
+      "firstStop": -1,
+      "firstPanic": -1,
+      "correctParents": false,
+      "initiatorInLoveAtBirth": false,
+      "partnerInLoveAtBirth": false,
+      "birthDistanceSq": 0.0
+    },
+    {
+      "scenario": "PANICKING_CANDIDATE",
+      "failures": [
+        "A loved candidate with a running panic task must not be acquired"
+      ],
+      "worldTicks": 32,
+      "births": 0,
+      "panicWorldTicks": 32,
+      "firstActive": 7,
+      "firstBirth": -1,
+      "firstStop": -1,
+      "firstPanic": 1,
+      "correctParents": false,
+      "initiatorInLoveAtBirth": false,
+      "partnerInLoveAtBirth": false,
+      "birthDistanceSq": 0.0
+    },
+    {
+      "scenario": "PARTNER_STARTS_PANIC",
+      "failures": [
+        "A retained, loved partner starting a panic task should interrupt courtship on its next update"
+      ],
+      "worldTicks": 32,
+      "births": 0,
+      "panicWorldTicks": 14,
+      "firstActive": 1,
+      "firstBirth": -1,
+      "firstStop": -1,
+      "firstPanic": 19,
+      "correctParents": false,
+      "initiatorInLoveAtBirth": false,
+      "partnerInLoveAtBirth": false,
+      "birthDistanceSq": 0.0
+    }
+  ]
+}

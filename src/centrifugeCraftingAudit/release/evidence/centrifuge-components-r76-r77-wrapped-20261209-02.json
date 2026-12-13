@@ -1,0 +1,90 @@
+{
+  "schema": "rb-centrifuge-components-r76-v1",
+  "release": "r76",
+  "run_id": "86f3681bd1354dcba250cb33ea4ac443",
+  "minecraft": "1.12.2",
+  "forge": "1.12.2-14.23.5.2859",
+  "ffd": "1.7.1:9983436",
+  "inputs": {
+    "java": "C:\\Program Files\\Java\\jdk1.8.0_202\\bin\\java.exe",
+    "gradle_home": "C:\\Users\\wubid\\.gradle",
+    "installer": "D:\\codex\\2026-12-01\\qi-wa\\work\\forge-validation\\inputs\\forge-installer.jar",
+    "ffd_jar": "D:\\codex\\2026-12-01\\qi-wa\\work\\forge-validation\\inputs\\maven\\curse\\maven\\farmers-future-delight-1637097\\9983436\\farmers-future-delight-1637097-9983436.jar",
+    "port_jar": "D:\\codex\\2026-12-01\\qi-wa\\work\\forge-validation\\port-build\\build\\libs\\resourcefulbees-1.12.2-0.1.0-dev.jar",
+    "probe_jar": "D:\\codex\\2026-12-01\\qi-wa\\work\\forge-validation\\centrifuge-crafting-audit\\components-r77-wrapped-srg-retry\\rb-centrifuge-components-probe.jar"
+  },
+  "sha256": {
+    "java": "c2d63ebea9083233fd24d0b6f149655311592b17bff684e252b8e73b14809f47",
+    "installer": "dbba1cd1bf34a4b82148bac50a6150f63ffcb2d5dc7d88a0508c27fdcff15b76",
+    "ffd_jar": "6bf5dce03cca58b9e0a448df329a9401f6b4215b639010e700634f2099e31b76",
+    "port_jar": "7da5ca15177a4bfb1d6a5b8ff61b62704e5baa56b02df5db52bc16c220d75af4",
+    "probe_jar": "93af1a588b24d7735efecffd83ecbf57f549812c793bae1e83901f71313ec424"
+  },
+  "passed": true,
+  "world_saved": true,
+  "error": null,
+  "launch_attempted": true,
+  "child_exit_confirmed": true,
+  "exit_code": 0,
+  "java_version": "java version \"1.8.0_202\"",
+  "desktop_witness": "Input desktop: Default; private child desktop: WinSta0\\RBJeiSmoke-a75244009dd24b45a20fffda2474bd8f\r\nPrivate child PID: 31336\r\nPrivate child exit: 0\r\n",
+  "trace": {
+    "path": "centrifuge-components-r76-r77-wrapped-20261209-02-actions.tsv",
+    "sha256": "77ec3c594ee1df3dcff88895ed238166cdaf353486200564ad9638f0190b3a50"
+  },
+  "verdict": "COMPLETE\t86f3681bd1354dcba250cb33ea4ac443",
+  "witness": {
+    "recipe": "rb_r76:centrifuge/components",
+    "reload_tick": 38,
+    "output_tick": 46,
+    "pos": [
+      513,
+      4,
+      923
+    ],
+    "products": [
+      {
+        "id": "minecraft:coal",
+        "metadata": 1,
+        "count": 2,
+        "name": "R76 Tempered Charcoal",
+        "repair_cost": 5,
+        "repair_tag_id": 3
+      },
+      {
+        "id": "minecraft:coal",
+        "metadata": 1,
+        "count": 2,
+        "name": "R76 Tempered Charcoal",
+        "repair_cost": 2,
+        "repair_tag_id": 3
+      },
+      {
+        "id": "minecraft:iron_ingot",
+        "metadata": 0,
+        "count": 2,
+        "name": null,
+        "repair_cost": 0,
+        "repair_tag_id": 0
+      }
+    ],
+    "matches": {
+      "width_json": true,
+      "width_snbt_wrong_byte": false,
+      "product_count_json": true,
+      "product_cost_snbt": true,
+      "product_cost_json_same_value": false,
+      "empty_site": false
+    },
+    "shutdown_saves": 1
+  },
+  "recipe_fixture_sha256": "27413a8f45e3d17aa067be717e38314ec14b94c68a039c6388c0190723611f93",
+  "save_sha256": {
+    "level.dat": "f5fc4d89997c1cc87151e525cd09f02d7a8fb675118b1f6a400c4214cbdcc379",
+    "region/r.-1.-1.mca": "0aad293fc6fff3376c800cde1ff09ec932899f12f1a9d2d3350214f964eb5979"
+  },
+  "runtime": {
+    "path": "D:\\codex\\2026-12-01\\qi-wa\\work\\forge-validation\\run\\rb-active-instance",
+    "policy": "discard_after_receipt"
+  }
+}

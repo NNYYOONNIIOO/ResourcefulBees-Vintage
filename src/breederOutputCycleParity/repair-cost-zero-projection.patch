@@ -1,0 +1,23 @@
+diff --git a/src/main/java/com/teamresourceful/resourcefulbees/breeder/BreederItemComponents.java b/src/main/java/com/teamresourceful/resourcefulbees/breeder/BreederItemComponents.java
+index 06b2c9f6..5263649f 100644
+--- a/src/main/java/com/teamresourceful/resourcefulbees/breeder/BreederItemComponents.java
++++ b/src/main/java/com/teamresourceful/resourcefulbees/breeder/BreederItemComponents.java
+@@ -8,0 +9 @@ import net.minecraft.nbt.NBTTagByte;
++import net.minecraft.nbt.NBTTagCompound;
+@@ -45,2 +46,12 @@ final class BreederItemComponents {
+-                    case "minecraft:repair_cost":
+-                        stack.setRepairCost(nonNegative(value));
++                    case "minecraft:repair_cost": {
++                        int cost = nonNegative(value);
++                        if (cost != 0) {
++                            stack.setRepairCost(cost);
++                        } else {
++                            // 26.3 folds zero into the item default; a legacy RepairCost:0 tag blocks merging.
++                            NBTTagCompound tag = stack.getTagCompound();
++                            if (tag != null && tag.hasKey("RepairCost")) {
++                                tag.removeTag("RepairCost");
++                                if (tag.hasNoTags()) stack.setTagCompound(null);
++                            }
++                        }
+@@ -47,0 +59 @@ final class BreederItemComponents {
++                    }

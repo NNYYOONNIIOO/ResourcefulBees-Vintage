@@ -1,0 +1,43 @@
+import org.gradle.api.tasks.bundling.Jar
+import org.gradle.api.tasks.compile.JavaCompile
+
+gradle.projectsEvaluated {
+    def p = gradle.rootProject
+    def root = p.projectDir.parentFile.parentFile
+    def work = p.findProperty('portWorkDir')
+    if (work == null || p.file(work).canonicalFile != new File(root, 'work/forge-validation/port-build').canonicalFile) {
+        throw new GradleException('Use the established work/forge-validation/port-build directory')
+    }
+    def probeDir = p.file('src/r67DataClient')
+    def lanes = ['breeder', 'centrifuge', 'trades', 'jei']
+    def out = new File(p.buildDir, 'r67-data-client')
+    def compile = p.tasks.create('compileR67DataClientProbe', JavaCompile) {
+        dependsOn p.tasks.classes, p.tasks.verifyFfdMapping
+        source(([probeDir] + lanes.collect { new File(probeDir, it) }).collect { new File(it, 'java') })
+        classpath = p.sourceSets.main.output + p.configurations.compileClasspath
+        destinationDir = new File(out, 'classes')
+        sourceCompatibility = targetCompatibility = '1.8'
+        options.encoding = 'UTF-8'
+        options.compilerArgs += ['-proc:none']
+    }
+    def probe = p.tasks.create('r67DataClientProbeJar', Jar) {
+        dependsOn compile
+        from compile.destinationDir
+        from lanes.collect { new File(new File(probeDir, it), 'resources') }
+        destinationDir = out
+        archiveName = 'rb-r67-data-client-mcp.jar'
+        duplicatesStrategy = DuplicatesStrategy.FAIL
+        preserveFileTimestamps = false
+        reproducibleFileOrder = true
+    }
+    def remap = p.buildscript.classLoader.loadClass('net.minecraftforge.gradle.userdev.tasks.RenameJar')
+    def mcpToSrg = p.tasks.getByName('createMcpToSrg')
+    p.tasks.create('r67DataClientSrgProbeJar', remap) {
+        dependsOn probe, mcpToSrg
+        input probe.archivePath
+        mappings mcpToSrg.outputs.files.singleFile
+        setOutput(new File(out, 'srg/rb-r67-data-client.jar'))
+        setClasspath(compile.classpath)
+        setArgs(['--in-jar', '{input}', '--out-jar', '{output}', '--srg-in', '{mappings}', '--live'])
+    }
+}

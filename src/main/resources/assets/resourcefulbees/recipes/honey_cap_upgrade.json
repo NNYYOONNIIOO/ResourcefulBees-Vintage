@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " G ",
+    "HMH",
+    " G "
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "H": {
+      "item": "farmers_future_delight:honey_block"
+    },
+    "M": {
+      "item": "resourcefulbees:waxed_machine_block"
+    }
+  },
+  "result": {
+    "item": "resourcefulbees:honey_cap_upgrade"
+  }
+}

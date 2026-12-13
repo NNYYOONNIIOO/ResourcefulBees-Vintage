@@ -1,0 +1,28 @@
+import org.gradle.api.tasks.bundling.Jar
+
+// A separate stock witness, never included in the production mod.
+gradle.projectsEvaluated {
+    def p = gradle.rootProject
+    if (!p.hasProperty('portWorkDir') || p.file(p.property('portWorkDir')).canonicalFile.toPath().startsWith(p.projectDir.canonicalFile.toPath())) {
+        throw new GradleException('Use an external -PportWorkDir for the machine intake probe')
+    }
+    def source = p.sourceSets.create('machineHoneyIntakeProbe') {
+        java.srcDir('src/machineHoneyIntakeSmoke/java')
+        compileClasspath += p.configurations.compileClasspath
+    }
+    def jar = p.tasks.create('machineHoneyIntakeProbeJar', Jar) {
+        from source.output
+        archiveName = 'rb-machine-honey-intake-probe.jar'
+        destinationDir = new File(p.buildDir, 'machine-honey-intake-probe')
+    }
+    def rename = p.buildscript.classLoader.loadClass('net.minecraftforge.gradle.userdev.tasks.RenameJar')
+    def mcpToSrg = p.tasks.getByName('createMcpToSrg')
+    p.tasks.create('machineHoneyIntakeSrgProbeJar', rename) {
+        dependsOn jar, mcpToSrg
+        input jar.archivePath
+        mappings mcpToSrg.outputs.files.singleFile
+        setOutput(new File(p.buildDir, 'machine-honey-intake-probe/srg/rb-machine-honey-intake-probe.jar'))
+        setClasspath(source.compileClasspath)
+        setArgs(['--in-jar', '{input}', '--out-jar', '{output}', '--srg-in', '{mappings}', '--live'])
+    }
+}
