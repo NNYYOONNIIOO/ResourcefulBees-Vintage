@@ -45,7 +45,7 @@ def native_trace():
         generator = {'pos': [172, 224, 248], 'loaded': True, 'block': 'resourcefulbees:honey_generator',
                      'tile': 'com.teamresourceful.resourcefulbees.generator.TileHoneyGenerator',
                      'face': 'east', 'same_tile': True, 'capacity': 10000, 'fills': fills}
-        for name, amount in (('water', 128), ('lava', lava), ('resourcefulbees_honey', 0)):
+        for name, amount in (('water', 128), ('lava', lava), ('honey', 0)):
             stack = {'fluid': name, 'amount': amount} if amount else None
             fills[name] = {'offered': 128, 'before': None, 'simulated': amount, 'after_simulated': None,
                            'filled': amount, 'after_filled': deepcopy(stack), 'drained': deepcopy(stack), 'after_drain': None}

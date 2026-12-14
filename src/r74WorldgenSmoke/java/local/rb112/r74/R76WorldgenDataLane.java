@@ -63,7 +63,7 @@ final class R76WorldgenDataLane {
                 && world.getBlockState(GENERATOR_POS).getBlock() == Blocks.AIR, "R76 generator cell must be native air");
         Block block = ForgeRegistries.BLOCKS.getValue(GENERATOR);
         require(block != null && GENERATOR.equals(block.getRegistryName()), "Missing native honey generator block");
-        Fluid honey = FluidRegistry.getFluid("resourcefulbees_honey");
+        Fluid honey = FluidRegistry.getFluid("honey");
         require(honey != null, "Missing registered honey fluid control");
         IBlockState previous = world.getBlockState(GENERATOR_POS);
         JsonObject evidence = new JsonObject();

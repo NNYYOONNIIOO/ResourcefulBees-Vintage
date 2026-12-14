@@ -151,7 +151,8 @@ public final class HoneyContent {
         }
 
         private String forgeFluidName() {
-            // Keep the exact existing name for built-in and ordinary local honeys. Slash separates
+            if (definition == null) return "honey";
+            // Keep existing names for custom honeys. Slash separates
             // the external form unambiguously from the flattened legacy local names.
             if (ResourcefulBees.MOD_ID.equals(stem.getResourceDomain()) && !stem.getResourcePath().contains("/")) {
                 return "resourcefulbees_" + stem.getResourcePath();
@@ -182,9 +183,15 @@ public final class HoneyContent {
             if (!tint.animated()) fluid.setColor(0xFF000000 | tint.rgb());
             fluid.setDensity(props == null ? 1450 : props.density).setTemperature(props == null ? 300 : props.temperature)
                     .setViscosity(props == null ? 5000 : props.viscosity).setLuminosity(props == null ? 0 : props.light);
-            if (FluidRegistry.getFluid(fluid.getName()) != null || !FluidRegistry.registerFluid(fluid)) {
+            // Forge names are global. Share ordinary honey with an earlier provider, but
+            // do not silently merge distinct custom honey definitions.
+            Fluid existing = FluidRegistry.getFluid(fluid.getName());
+            if (existing != null && definition == null) {
+                fluid = existing;
+            } else if (existing != null || !FluidRegistry.registerFluid(fluid)) {
                 throw new IllegalStateException("Duplicate Resourceful Bees fluid " + stem);
             }
+            FluidRegistry.addBucketForFluid(fluid);
             liquid = new BlockHoneyLiquid(fluid, tint, props != null && props.canCreateSources,
                     props == null || props.canSwim, props == null || props.canDrown, props == null || props.canPush,
                     props == null || props.canExtinguish, props == null || props.supportsBoating, props != null && props.canHydrate);

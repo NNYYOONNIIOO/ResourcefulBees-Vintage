@@ -74,7 +74,7 @@ public final class BreedingTooltipProbe {
     private static final String JAR = "resourcefulbees:bee_jar";
     private static final String COAL = "resourcefulbees:coal_bee";
     private static final String RAINBOW_HONEY = "resourcefulbees_rainbow_honey";
-    private static final String HONEY = "resourcefulbees_honey";
+    private static final String HONEY = "honey";
     private static final int WIDTH = 1024, HEIGHT = 768;
     private static final long DEADLINE = System.nanoTime() + TimeUnit.MINUTES.toNanos(3);
     private static IJeiRuntime runtime;

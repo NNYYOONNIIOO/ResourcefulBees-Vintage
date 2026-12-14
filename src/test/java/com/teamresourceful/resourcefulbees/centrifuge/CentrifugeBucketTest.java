@@ -9,6 +9,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Bootstrap;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.profiler.Profiler;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.EnumFacing;
@@ -29,6 +30,8 @@ import net.minecraftforge.common.capabilities.CapabilityInject;
 import net.minecraftforge.common.capabilities.CapabilityManager;
 import net.minecraftforge.event.RegistryEvent;
 import net.minecraftforge.fluids.Fluid;
+import net.minecraftforge.fluids.FluidRegistry;
+import net.minecraftforge.fluids.UniversalBucket;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidUtil;
 import net.minecraftforge.fluids.capability.CapabilityFluidHandler;
@@ -67,6 +70,8 @@ public class CentrifugeBucketTest {
 
     @AfterClass public static void close() throws IOException { if (forge != null) forge.close(); }
 
+    @Test public void everyHoneyHasAForgeBucketForJei() throws Throwable { run("jeiBuckets"); }
+    @Test public void oldHoneyTankSurvivesRename() throws Throwable { run("migrate"); }
     @Test public void earlyShortTankDoesNotHideAnotherFullHoney() throws Throwable { run("laterDifferent"); }
     @Test public void anOffhandStackDrawsOnlyFromTheFirstFullSlotOfTheSameHoney() throws Throwable { run("laterSame"); }
     @Test public void twoShortTanksCannotBeCombinedIntoOneBucket() throws Throwable { run("split"); }
@@ -111,6 +116,36 @@ public class CentrifugeBucketTest {
             assertNotNull(honey);
             assertNotNull(rainbow);
             block = new BlockCentrifuge();
+        }
+
+        public static void jeiBuckets() {
+            assertSame(honey, FluidRegistry.getFluid("honey"));
+            assertNull(FluidRegistry.getFluid("resourcefulbees_honey"));
+            assertSame(rainbow, FluidRegistry.getFluid("resourcefulbees_rainbow_honey"));
+            for (HoneyContent.Variant variant : HoneyContent.variants()) {
+                if (variant.fluid() == null) continue;
+                assertTrue(FluidRegistry.hasBucket(variant.fluid()));
+                FluidStack icon = new FluidStack(variant.fluid(), 250);
+                ItemStack bucket = FluidUtil.getFilledBucket(icon);
+                assertFalse(bucket.isEmpty());
+                FluidStack contained = FluidUtil.getFluidContained(bucket);
+                assertNotNull(contained);
+                assertTrue(contained.isFluidEqual(icon));
+                assertEquals(Fluid.BUCKET_VOLUME, contained.amount);
+            }
+        }
+
+        public static void migrate() {
+            NBTTagCompound old = new NBTTagCompound();
+            old.setString("FluidName", "resourcefulbees_honey");
+            old.setInteger("Amount", 725);
+            NBTTagCompound save = new NBTTagCompound();
+            save.setTag("tank0", old);
+            CentrifugeTanks tanks = new CentrifugeTanks(() -> {});
+            tanks.read(save);
+            assertSame(honey, tanks.contents(0).getFluid());
+            assertEquals(725, tanks.contents(0).amount);
+            assertEquals("honey", tanks.write().getCompoundTag("tank0").getString("FluidName"));
         }
 
         public static void laterDifferent() {
@@ -196,12 +231,18 @@ public class CentrifugeBucketTest {
         }
 
         private static void installForgeBucketContext() throws ReflectiveOperationException {
-            // FluidBucketWrapper reads Forge's singleton even when UniversalBucket is disabled.
-            // Install its default null bucket in this isolated loader without running FML/config IO.
+            // Mirror Forge construction without booting FML in the isolated test loader.
+            Field enabled = FluidRegistry.class.getDeclaredField("universalBucketEnabled");
+            enabled.setAccessible(true);
+            enabled.setBoolean(null, true);
             Field instance = ForgeModContainer.class.getDeclaredField("INSTANCE");
             instance.setAccessible(true);
             instance.set(null, ReflectionFactory.getReflectionFactory().newConstructorForSerialization(
                     ForgeModContainer.class, Object.class.getDeclaredConstructor()).newInstance());
+            UniversalBucket bucket = new UniversalBucket();
+            bucket.setRegistryName("forge", "bucketfilled");
+            ForgeRegistries.ITEMS.register(bucket);
+            ForgeModContainer.getInstance().universalBucket = bucket;
         }
 
         private static void capField(ASMDataTable data, Class<?> owner, String field, Class<?> type) {

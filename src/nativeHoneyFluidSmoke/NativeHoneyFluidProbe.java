@@ -79,7 +79,7 @@ public final class NativeHoneyFluidProbe {
     private static final String[] COLUMNS = {"lava", "water", "honey", "rainbow", "mint"};
     private static final ResourceLocation[] STEMS = {new ResourceLocation("resourcefulbees", "honey"),
             new ResourceLocation("resourcefulbees", "rainbow_honey"), new ResourceLocation(MOD, "orchard/mint_honey")};
-    private static final String[] FORGE_NAMES = {"resourcefulbees_honey", "resourcefulbees_rainbow_honey",
+    private static final String[] FORGE_NAMES = {"honey", "resourcefulbees_rainbow_honey",
             "resourcefulbees_external/rbfluidprobe/orchard/mint_honey"};
     private static final int MINT = 0xFF63CE91;
     private static final BlockPos CHEST = new BlockPos(8, 8, 13);

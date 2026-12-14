@@ -382,7 +382,7 @@ public final class MachineTankGuiProbe {
         if (amount > 0) check(tile.tank().getFluid().getFluid() == fluid(), "wrong synced fluid type");
     }
 
-    private static Fluid fluid() { return FluidRegistry.getFluid(machine == 0 ? "resourcefulbees_catnip_honey" : "resourcefulbees_honey"); }
+    private static Fluid fluid() { return FluidRegistry.getFluid(machine == 0 ? "resourcefulbees_catnip_honey" : "honey"); }
     private static String fluidName() { return new FluidStack(fluid(), 1).getLocalizedName(); }
 
     private static boolean matches(Object gui) {

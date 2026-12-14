@@ -650,7 +650,7 @@ public final class LegacyRecipeBookChecks {
             assertNotNull(fluid);
             FluidStack drained = fluid.drain(1000, true);
             assertNotNull(drained);
-            assertEquals("resourcefulbees_" + name, drained.getFluid().getName());
+            assertEquals("honey".equals(name) ? name : "resourcefulbees_" + name, drained.getFluid().getName());
             assertEquals(1000, drained.amount);
             assertSame(Items.BUCKET, fluid.getContainer().getItem());
             assertEquals(1, fluid.getContainer().getCount());

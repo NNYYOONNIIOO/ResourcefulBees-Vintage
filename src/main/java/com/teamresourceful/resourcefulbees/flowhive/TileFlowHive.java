@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.flowhive;
 
+import com.teamresourceful.resourcefulbees.data.LegacyFluidIds;
 import com.teamresourceful.resourcefulbees.beehouse.TileBeeHouse;
 import com.teamresourceful.resourcefulbees.entity.EntityResourcefulBee;
 import net.minecraft.entity.EntityList;
@@ -47,7 +48,7 @@ public final class TileFlowHive extends TileBeeHouse {
 
     @Override public void readFromNBT(NBTTagCompound tag) {
         super.readFromNBT(tag);
-        nectar.readFromNBT(tag.getCompoundTag("Nectar"));
+        nectar.readFromNBT(LegacyFluidIds.migrateHoney(tag.getCompoundTag("Nectar")));
     }
 
     @Override public NBTTagCompound getUpdateTag() { return writeToNBT(new NBTTagCompound()); }

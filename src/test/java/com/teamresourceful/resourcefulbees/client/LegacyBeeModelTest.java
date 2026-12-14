@@ -5,6 +5,7 @@ import com.google.gson.JsonParser;
 import com.teamresourceful.resourcefulbees.data.BeeDefinition;
 import com.teamresourceful.resourcefulbees.data.BundledDefaults;
 import net.minecraft.client.model.ModelBase;
+import net.minecraft.client.model.ModelBox;
 import net.minecraft.client.model.ModelRenderer;
 import net.minecraft.client.model.TexturedQuad;
 import net.minecraft.client.renderer.block.model.ModelBlock;
@@ -30,6 +31,40 @@ import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 public class LegacyBeeModelTest {
+    @Test
+    public void mushroomDecorationsDoNotChangeJeiFraming() {
+        ResourceLocation fly = new ResourceLocation("resourcefulbees", "bee");
+        LegacyBeeModel moss = new LegacyBeeModel(new ResourceLocation("resourcefulbees", "flower_moss"), fly);
+        BeePreviewFrame base = new LegacyBeeModel(new ResourceLocation("resourcefulbees", "base"), fly).previewFrame;
+        assertEquals(4, visibleCubes(part(moss, "mushroom")));
+        assertEquals(base.span(), moss.previewFrame.span(), 0.001F);
+        assertEquals(base.centerX(), moss.previewFrame.centerX(), 0.001F);
+        assertEquals(base.centerY(), moss.previewFrame.centerY(), 0.001F);
+    }
+
+    @Test
+    public void bothDragonHornsStartInsideTheHeadAndExtendAboveIt() {
+        LegacyBeeModel model = new LegacyBeeModel(new ResourceLocation("resourcefulbees", "dragon"),
+                new ResourceLocation("resourcefulbees", "bee"));
+        ModelRenderer horns = part(model, "horns");
+        ModelRenderer dragon = part(model, "dragon");
+        ModelBox head = part(model, "torso").childModels.get(0).cubeList.get(0);
+        double cos = Math.cos(horns.rotateAngleX), sin = Math.sin(horns.rotateAngleX);
+        assertEquals(2, horns.childModels.size());
+        for (ModelRenderer mesh : horns.childModels) {
+            ModelBox box = mesh.cubeList.get(0);
+            assertTrue(box.posX1 >= head.posX1 && box.posX2 <= head.posX2);
+            for (float z : new float[]{box.posZ1, box.posZ2}) {
+                double y0 = dragon.rotationPointY + horns.rotationPointY - z * sin;
+                double rootZ = dragon.rotationPointZ + horns.rotationPointZ + z * cos + box.posY2 * sin;
+                assertTrue(rootZ >= head.posZ1 && rootZ <= head.posZ2);
+                assertTrue(y0 + box.posY2 * cos >= head.posY1);
+                assertTrue(y0 + box.posY2 * cos <= head.posY2);
+                assertTrue(y0 + box.posY1 * cos < head.posY1);
+            }
+        }
+    }
+
     @Test
     public void originalDefaultBeeGeometryAndFlyTracksBakeWithoutFallbacks() throws Exception {
         BundledDefaults defaults = BundledDefaults.load();

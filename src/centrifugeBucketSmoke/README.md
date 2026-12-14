@@ -46,11 +46,11 @@ python -B "$repo/src/centrifugeBucketSmoke/test_run_release.py" -v
 仅在现有单槽的测试存档，选择可覆盖的相邻空位。站在两台机器之间，使用主手空桶，非潜行生存模式。以下可顺序输入游戏作弊台（不是启动脚本）：
 
 ```mcfunction
-/setblock 11 65 8 resourcefulbees:centrifuge 0 replace {fluids:{tank0:{FluidName:"resourcefulbees_honey",Amount:100},tank1:{FluidName:"resourcefulbees_rainbow_honey",Amount:1000}}}
-/setblock 5 65 8 resourcefulbees:centrifuge 0 replace {fluids:{tank0:{FluidName:"resourcefulbees_honey",Amount:500},tank1:{FluidName:"resourcefulbees_honey",Amount:500}}}
+/setblock 11 65 8 resourcefulbees:centrifuge 0 replace {fluids:{tank0:{FluidName:"honey",Amount:100},tank1:{FluidName:"resourcefulbees_rainbow_honey",Amount:1000}}}
+/setblock 5 65 8 resourcefulbees:centrifuge 0 replace {fluids:{tank0:{FluidName:"honey",Amount:500},tank1:{FluidName:"honey",Amount:500}}}
 ```
 
-给一个空桶并点第一台，然后在已清空主手后重新给一个空桶点第二台。分别记录手持物和界面罐量；也可用 `/testforblock 11 65 8 resourcefulbees:centrifuge -1 {fluids:{tank0:{FluidName:"resourcefulbees_honey",Amount:100},tank1:{Empty:""}}}` 及类似的两罐 500 mB NBT 命令核对。手工做完两次也不等于通过第三行（管道）。
+给一个空桶并点第一台，然后在已清空主手后重新给一个空桶点第二台。分别记录手持物和界面罐量；也可用 `/testforblock 11 65 8 resourcefulbees:centrifuge -1 {fluids:{tank0:{FluidName:"honey",Amount:100},tank1:{Empty:""}}}` 及类似的两罐 500 mB NBT 命令核对。手工做完两次也不等于通过第三行（管道）。
 
 ## R50 / R54 主窗发布包实测
 

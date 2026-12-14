@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.logistics;
 
+import com.teamresourceful.resourcefulbees.data.LegacyFluidIds;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraftforge.fluids.FluidStack;
@@ -53,7 +54,7 @@ final class CourierCargo {
                 if (!items.isEmpty()) items.setCount(Math.max(0, tag.getInteger("Amount")));
                 break;
             case FLUID:
-                fluid = FluidStack.loadFluidStackFromNBT(tag.getCompoundTag("Fluid"));
+                fluid = FluidStack.loadFluidStackFromNBT(LegacyFluidIds.migrateHoney(tag.getCompoundTag("Fluid")));
                 break;
             case ENERGY:
                 energy = tag.getInteger("Energy");

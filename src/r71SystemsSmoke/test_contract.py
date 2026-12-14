@@ -18,7 +18,7 @@ def sample():
                           'round_trip_loot_table_seed_present': present, 'round_trip_loot_table_seed': seed}
     filled = 'resourcefulbees:honey_bucket'
     flow = {'interaction_boundary': 'placed_tile_direct_server_activation', 'actor': 'unspawned_probe_player',
-            'tank_setup': 'internal_fill', 'fluid': 'resourcefulbees_honey', 'filled_bucket': filled,
+            'tank_setup': 'internal_fill', 'fluid': 'honey', 'filled_bucket': filled,
             'placement': {'blocked': 'FAIL', 'clear': 'SUCCESS', 'roof': 'resourcefulbees:beehouse_top', 'facing': 'south'},
             'automation': {'offset': 120, 'remaining_mb': 250,
                            'ports': {face: False for face in ['down', 'up', 'north', 'south', 'west', 'east', 'unsided']}}}
@@ -99,7 +99,7 @@ class SmokeContract(unittest.TestCase):
             if offset >= 3:
                 row['fresh'] = (pending if offset < 7 else output).copy()
             rows.append(row)
-        evidence = {'recipe': 'rbr71:solidification/live_blockdata', 'fluid': 'resourcefulbees_honey', 'time': 3,
+        evidence = {'recipe': 'rbr71:solidification/live_blockdata', 'fluid': 'honey', 'time': 3,
                     'batch_mb': 250, 'start_world_tick': 45, 'samples': rows,
                     'capabilities': {'fill_face': 'up', 'simulate_drain_face': 'north', 'item_handler_down': False},
                     'merge': {'offset': 3, 'command_success_count': 1, 'affected_blocks': 1, 'same_tile': True,

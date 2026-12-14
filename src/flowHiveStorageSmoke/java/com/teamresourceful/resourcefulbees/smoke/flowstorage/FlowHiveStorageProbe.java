@@ -73,7 +73,7 @@ public final class FlowHiveStorageProbe {
     private static final EnumFacing FACE = EnumFacing.WEST;
     private static final String NAME = "FFD storage probe";
     private static final ResourceLocation HONEY_SOURCE = new ResourceLocation("resourcefulbees", "honey_fluid_source");
-    private static final String FORGE_HONEY = "resourcefulbees_honey";
+    private static final String FORGE_HONEY = "honey";
     private static final int EMPTY = 0, DELIVERY = 250, OCCUPATION = 300;
     // Keep each headless phase below 2859's 300-tick idle cutoff for worlds without players.
     private static final int WET_CHECKPOINT = 123, DRY_CHECKPOINT = 41;

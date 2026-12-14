@@ -311,7 +311,7 @@ def validate_cold_server(seen, picked):
     require(exact(seen.get('player'), {'player_uuid': picked['player_uuid'], 'recipe_book': True, 'advancement_done': True,
                    'charcoal_in_c_wax': True, 'coal_in_c_wax': False, 'stick_in_c_wax': False, 'stick_in_minecraft_wax': True}),
             'Native player progression or the separate startup wax tags changed')
-    gold = {'fluid': 'resourcefulbees_honey', 'amount': 431, 'batch': 'gold', 'serial': 9007199254740993, 'serial_type': 'TAG_Long'}
+    gold = {'fluid': 'honey', 'amount': 431, 'batch': 'gold', 'serial': 9007199254740993, 'serial_type': 'TAG_Long'}
     require(exact(seen.get('loaded_flow'), {**gold, 'pos': picked['flow_pos'], 'nbt_matches_tank': True})
             and exact(seen.get('startup_flow'), gold), 'Wrong native Flow Hive stack or loaded recipe')
     quote_fields = {'uuid', 'profession', 'career_level', 'ffd_level', 'experience', 'offer_count', 'buy', 'buy_count',

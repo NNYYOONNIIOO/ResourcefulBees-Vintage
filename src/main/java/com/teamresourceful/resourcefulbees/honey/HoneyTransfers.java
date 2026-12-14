@@ -35,12 +35,13 @@ public final class HoneyTransfers {
     }
 
     public static boolean bucket(IFluidHandler tank, EntityPlayer player, EnumHand hand) {
-        if (FluidUtil.interactWithFluidHandler(player, hand, tank)) return true;
-        if (player.getHeldItem(hand).getItem() != Items.BUCKET) return false;
+        // Prefer the dedicated recipe item over Forge's generic NBT bucket.
+        if (player.getHeldItem(hand).getItem() != Items.BUCKET) return FluidUtil.interactWithFluidHandler(player, hand, tank);
         FluidStack simulated = tank.drain(Fluid.BUCKET_VOLUME, false);
         if (simulated == null || simulated.amount != Fluid.BUCKET_VOLUME) return false;
         HoneyContent.Variant honey = variant(simulated.getFluid());
-        if (honey == null || tank.drain(simulated, true) == null) return false;
+        if (honey == null || simulated.tag != null) return FluidUtil.interactWithFluidHandler(player, hand, tank);
+        if (tank.drain(simulated, true) == null) return false;
         if (!player.capabilities.isCreativeMode) give(player, hand, new ItemStack(honey.bucket()));
         play(player, SoundEvents.ITEM_BUCKET_FILL);
         return true;

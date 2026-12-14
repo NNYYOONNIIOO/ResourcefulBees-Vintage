@@ -116,7 +116,7 @@ class AnvilContractTest(unittest.TestCase):
         player = '01a69d3f-4c9c-4bc2-8a60-ad4b02f21cd3'
         flow_pos = [530, 4, -3]
         flow = {'amount': 431, 'batch': 'gold', 'serial': 9007199254740993, 'serial_type': 'TAG_Long',
-                'fluid': 'resourcefulbees_honey'}
+                'fluid': 'honey'}
         old = {'uuid': 'f33e24a6-5df0-48d6-82d7-954369aceb43', 'profession': 'resourcefulbees:beekeeper',
                'career_level': 1, 'ffd_level': 1, 'experience': 3, 'offer_count': 1, 'buy': 'resourcefulbees:gold_rose_bush',
                'buy_count': 2, 'buy_b': 'minecraft:bucket', 'buy_b_count': 1, 'sell': 'minecraft:paper', 'sell_count': 2,

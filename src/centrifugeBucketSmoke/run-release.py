@@ -117,6 +117,7 @@ def launch(root, paths, proof):
                '-Dhttps.proxyHost=127.0.0.1', '-Dhttps.proxyPort=9',
                '-Dsun.net.client.defaultConnectTimeout=4000', '-Dsun.net.client.defaultReadTimeout=4000',
                f'-Djava.library.path={natives}', f'-Dorg.lwjgl.librarypath={natives}', f'-Dnet.java.games.input.librarypath={natives}',
+               "-Drb.centrifugeBucket.legacy=" + str(proof['expected'] == 'legacy').lower(),
                '-Drb.centrifugeBucket.probe=true', f'-Drb.centrifugeBucket.game={profile}', f"-Drb.centrifugeBucket.run={proof['run_id']}",
                '-cp', os.pathsep.join(map(str, cp)), forge['mainClass'], '--username', 'RBCentrifugeQA',
                '--version', forge['id'], '--gameDir', str(profile), '--assetsDir', str(assets), '--assetIndex', str(index),

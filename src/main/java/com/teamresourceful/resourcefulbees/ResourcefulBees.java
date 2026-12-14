@@ -32,6 +32,7 @@ import com.teamresourceful.resourcefulbees.registry.ColonyContent;
 import net.minecraftforge.fml.common.Loader;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.ModContainer;
+import net.minecraftforge.fluids.FluidRegistry;
 import net.minecraftforge.fml.common.SidedProxy;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
@@ -54,6 +55,11 @@ public final class ResourcefulBees {
     public static final String MOD_ID = "resourcefulbees";
     public static final String DEFAULT_DISPLAY_NAME = "Resourceful Bees: Vintage";
     public static final String FFD_MOD_ID = "farmers_future_delight";
+
+    public ResourcefulBees() {
+        // JEI 4 resolves fluid clicks through Forge's universal bucket, enabled before preInit.
+        FluidRegistry.enableUniversalBucket();
+    }
 
     @SidedProxy(clientSide = "com.teamresourceful.resourcefulbees.proxy.ClientProxy",
             serverSide = "com.teamresourceful.resourcefulbees.proxy.CommonProxy")

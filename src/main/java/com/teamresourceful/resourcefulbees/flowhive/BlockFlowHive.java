@@ -92,16 +92,16 @@ public final class BlockFlowHive extends BlockBeeHouse {
 
     private static boolean fillCreativeBucket(IFluidHandler tank, EntityPlayer player, ItemStack held) {
         // Forge's creative stow helper returns the original empty bucket, losing the filled result.
-        FluidActionResult transfer = FluidUtil.tryFillContainer(held, tank, Fluid.BUCKET_VOLUME, player, true);
+        FluidStack full = tank.drain(Fluid.BUCKET_VOLUME, false);
+        if (full == null || full.amount != Fluid.BUCKET_VOLUME) return false;
+        HoneyContent.Variant honey = HoneyTransfers.variant(full.getFluid());
         ItemStack filled;
-        if (transfer.isSuccess()) {
+        if (honey == null || full.tag != null) {
+            FluidActionResult transfer = FluidUtil.tryFillContainer(held, tank, Fluid.BUCKET_VOLUME, player, true);
+            if (!transfer.isSuccess()) return false;
             filled = transfer.getResult();
         } else {
-            // Mod honey uses a dedicated bucket rather than Forge's universal bucket.
-            FluidStack full = tank.drain(Fluid.BUCKET_VOLUME, false);
-            if (full == null || full.amount != Fluid.BUCKET_VOLUME) return false;
-            HoneyContent.Variant honey = HoneyTransfers.variant(full.getFluid());
-            if (honey == null || honey.bucket() == null || tank.drain(full, true) == null) return false;
+            if (honey.bucket() == null || tank.drain(full, true) == null) return false;
             filled = new ItemStack(honey.bucket());
             player.world.playSound(null, player.getPosition(), SoundEvents.ITEM_BUCKET_FILL, SoundCategory.BLOCKS, 1F, 1F);
         }

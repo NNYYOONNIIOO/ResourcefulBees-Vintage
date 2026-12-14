@@ -47,7 +47,7 @@ class ReleaseContract(unittest.TestCase):
 
     def test_reject_client_and_server_disagreement_or_wrong_native_face(self):
         wrong_client = MIXED.rsplit('\t', 2)[0] + '\tminecraft:bucket\t1'
-        wrong_dose = MIXED.replace('resourcefulbees_rainbow_honey\t1000', 'resourcefulbees_honey\t1000')
+        wrong_dose = MIXED.replace('resourcefulbees_rainbow_honey\t1000', 'honey\t1000')
         for mixed in (wrong_client, wrong_dose, MIXED.replace('\twest\t', '\tup\t')):
             with self.subTest(mixed=mixed), self.assertRaisesRegex(ValueError, 'mixed'):
                 RUNNER['validate_trace'](trace(mixed), NONCE, 'candidate')

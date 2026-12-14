@@ -96,6 +96,8 @@ final class LegacyBeeModel extends ModelBase {
         textureHeight = desc.get("texture_height").getAsInt();
         Map<String, float[]> pivots = new LinkedHashMap<>();
         Map<ModelRenderer, Float> previewCubes = new LinkedHashMap<>();
+        boolean flowerMoss = new ResourceLocation("resourcefulbees", "geckolib/models/flower_moss.geo.json").equals(path);
+        boolean dragon = new ResourceLocation("resourcefulbees", "geckolib/models/dragon.geo.json").equals(path);
         JsonArray bones = geometry.getAsJsonArray("bones");
         for (JsonElement e : bones) {
             JsonObject bone = e.getAsJsonObject();
@@ -119,13 +121,20 @@ final class LegacyBeeModel extends ModelBase {
             }
             atPivot(part, pivot, parentPivot);
             float[] angles = vector(bone, "rotation", new float[3]);
+            // The stock horns pivot in front of the head. In legacy Y-down space
+            // their tips must tilt toward +Z, otherwise the roots float above the skull.
+            if (dragon && "horns".equals(name) && angles[0] < 0F) angles[0] = -angles[0];
             setAngles(part, angles[0], angles[1], angles[2]);
             baseAngles.put(name, angles);
             if (bone.has("cubes")) {
                 for (JsonElement cube : bone.getAsJsonArray("cubes")) {
                     JsonObject data = cube.getAsJsonObject();
                     ModelRenderer mesh = bakeCube(this, pivot, bone, data);
-                    previewCubes.put(mesh, inflate(bone, data));
+                    // Keep the four transparent 16x16 mushroom planes in the render,
+                    // but frame the JEI icon by the same body and wings as a base bee.
+                    if (!flowerMoss || !(name.startsWith("frontMushroom") || name.startsWith("backMushroom"))) {
+                        previewCubes.put(mesh, inflate(bone, data));
+                    }
                     parents.put(mesh, part);
                     if (replacementBones.contains(name)) {
                         replacementCubes.computeIfAbsent(name, key -> new ArrayList<>()).add(mesh);

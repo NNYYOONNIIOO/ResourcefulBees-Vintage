@@ -57,7 +57,7 @@ public final class BeeconGpuProbe {
     private static final String RUN = System.getProperty("rb.beeconGpu.runId", "");
     private static final String WORLD = "RBBeeconGpuWest";
     private static final ResourceLocation BLOCK = new ResourceLocation("resourcefulbees", "ender_beecon");
-    private static final String FLUID = "resourcefulbees_honey", STILL = "resourcefulbees:block/honey/honey_still";
+    private static final String FLUID = "honey", STILL = "resourcefulbees:block/honey/honey_still";
     private static final String TILE = "com.teamresourceful.resourcefulbees.beecon.TileBeecon";
     private static final String RENDERER = "com.teamresourceful.resourcefulbees.client.RenderBeecon";
     private static final int EDGE = 160, TILE_SIDE = 16, AMOUNT = 32000, CAPACITY = 64000, META = 3;

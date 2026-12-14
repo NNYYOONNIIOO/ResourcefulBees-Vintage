@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.centrifuge;
 
+import com.teamresourceful.resourcefulbees.data.LegacyFluidIds;
 import com.teamresourceful.resourcefulbees.honey.HoneyTransfers;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Items;
@@ -59,7 +60,7 @@ final class CentrifugeTanks implements IFluidHandler {
 
     void read(NBTTagCompound tag) {
         for (int i = 0; i < tanks.length; i++) {
-            tanks[i].readFromNBT(tag.getCompoundTag("tank" + i));
+            tanks[i].readFromNBT(LegacyFluidIds.migrateHoney(tag.getCompoundTag("tank" + i)));
             FluidStack contents = tanks[i].getFluid();
             if (contents != null) {
                 if (contents.amount <= 0) tanks[i].setFluid(null);

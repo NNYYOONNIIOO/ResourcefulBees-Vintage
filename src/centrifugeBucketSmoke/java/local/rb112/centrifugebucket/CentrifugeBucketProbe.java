@@ -58,7 +58,7 @@ public final class CentrifugeBucketProbe {
     private static final String RUN = System.getProperty("rb.centrifugeBucket.run", "");
     private static final String SCHEMA = "rb-centrifuge-bucket-actions-v1";
     private static final String WORLD = "rb112-centrifuge-bucket";
-    private static final String HONEY = "resourcefulbees_honey", RAINBOW = "resourcefulbees_rainbow_honey";
+    private static final String HONEY = Boolean.getBoolean("rb.centrifugeBucket.legacy") ? "resourcefulbees_honey" : "honey", RAINBOW = "resourcefulbees_rainbow_honey";
     private static final BlockPos STAND = new BlockPos(8, 65, 8), PIPE = new BlockPos(8, 65, 11);
     private static final Trial[] TRIALS = {
             new Trial("mixed", new BlockPos(11, 65, 8), EnumFacing.WEST, 100, RAINBOW, 1000),

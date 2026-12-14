@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.honey;
 
+import com.teamresourceful.resourcefulbees.data.LegacyFluidIds;
 import com.teamresourceful.resourcefulbees.data.MachineRecipeRuntime;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.nbt.NBTTagCompound;
@@ -81,7 +82,7 @@ public abstract class TileHoneyTank extends TileEntity {
     }
 
     private void readTank(NBTTagCompound tag) {
-        tank.readFromNBT(tag.getCompoundTag("tank"));
+        tank.readFromNBT(LegacyFluidIds.migrateHoney(tag.getCompoundTag("tank")));
         FluidStack fluid = tank.getFluid();
         if (fluid != null) {
             if (fluid.amount <= 0) tank.setFluid(null);

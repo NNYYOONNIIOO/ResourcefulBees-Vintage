@@ -10,7 +10,6 @@ import net.minecraft.client.renderer.entity.Render;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.util.ResourceLocation;
 import org.lwjgl.BufferUtils;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL12;
@@ -24,7 +23,6 @@ import java.util.concurrent.atomic.AtomicInteger;
 public final class GuiEntityPreview {
     static final float YAW = -135F;
     private static final int SIZE = 16;
-    private static final ResourceLocation FLOWER_MOSS = new ResourceLocation("resourcefulbees", "flower_moss");
     private static final AtomicInteger NEXT_ID = new AtomicInteger(-1);
     private static final IntBuffer SCISSOR_BOX = BufferUtils.createIntBuffer(16);
     private static final FloatBuffer LIGHT_POSITION = BufferUtils.createFloatBuffer(4);
@@ -86,10 +84,7 @@ public final class GuiEntityPreview {
         RenderResourcefulBee bees = renderer instanceof RenderResourcefulBee && entity instanceof EntityResourcefulBee
                 ? (RenderResourcefulBee) renderer : null;
         EntityResourcefulBee bee = bees == null ? null : (EntityResourcefulBee) entity;
-        // 26.3 centers the flower-moss view on half the collision height, not the whole
-        // (mostly transparent) decoration mesh. Let the 16x16 viewport clip the top exactly
-        // as in JEI upstream; fitting the full bind mesh makes the body and wings too small.
-        if (fitIngredientMesh && bees != null && !FLOWER_MOSS.equals(bee.definition().model())) {
+        if (fitIngredientMesh && bees != null) {
             BeePreviewFrame frame = bees.previewFrame();
             float meshScale = bees.modelScale(bee);
             if (frame.valid() && meshScale > 0F) {

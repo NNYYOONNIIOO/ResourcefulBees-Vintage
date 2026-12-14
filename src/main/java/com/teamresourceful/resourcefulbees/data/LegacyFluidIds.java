@@ -1,6 +1,7 @@
 package com.teamresourceful.resourcefulbees.data;
 
 import com.teamresourceful.resourcefulbees.registry.HoneyContent;
+import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidRegistry;
@@ -12,6 +13,14 @@ public final class LegacyFluidIds {
     static final ResourceLocation EMPTY = new ResourceLocation("minecraft", "empty");
 
     private LegacyFluidIds() {}
+
+    /** Upgrade old machine/courier saves without registering a second JEI fluid. */
+    public static NBTTagCompound migrateHoney(NBTTagCompound stack) {
+        if (!"resourcefulbees_honey".equals(stack.getString("FluidName"))) return stack;
+        NBTTagCompound migrated = stack.copy();
+        migrated.setString("FluidName", "honey");
+        return migrated;
+    }
 
     static boolean isRegistered(ResourceLocation id) { return EMPTY.equals(id) || resolve(id) != null; }
 

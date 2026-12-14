@@ -28,7 +28,7 @@ MARKER = (43, 68)  # GL framebuffer coordinates, origin at lower left
 TEXEL = {'r54': (12, 13), 'r55': (3, 13)}
 FIXTURE = {'protocol': PROTOCOL, 'projection': 'west:+z-right:y-up:ortho-v1', 'edge': EDGE,
            'integrated_remote': True, 'block': 'resourcefulbees:ender_beecon', 'metadata': 3,
-           'server_mb': 32000, 'client_mb': 32000, 'capacity_mb': 64000, 'fluid': 'resourcefulbees_honey',
+           'server_mb': 32000, 'client_mb': 32000, 'capacity_mb': 64000, 'fluid': 'honey',
            'renderer': 'com.teamresourceful.resourcefulbees.client.RenderBeecon',
            'sprite': 'resourcefulbees:block/honey/honey_still', 'frame_count': 32,
            'binding_before': 0, 'mag_filter': 9728, 'max_level': 0}

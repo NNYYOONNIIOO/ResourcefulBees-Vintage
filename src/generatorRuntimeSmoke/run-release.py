@@ -109,7 +109,7 @@ def validate_solidification(proof, phase):
 
     def row(offset, short, mb, item=''):
         return dict(tick=end + offset, pos='9,96,8' if short else '7,96,8', mb=mb, item=item, damage=0,
-                    count=int(bool(item)), fluid=('resourcefulbees_rainbow_honey' if short else 'resourcefulbees_honey')
+                    count=int(bool(item)), fluid=('resourcefulbees_rainbow_honey' if short else 'honey')
                     if mb else '')
 
     ordinary_final = row(0, False, 0, 'farmers_future_delight:honey_block')

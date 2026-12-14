@@ -131,7 +131,7 @@ def verify_evidence(name, row, start, end):
                     'untouched': product if delta >= 4 else pending,
                     **({'fresh': product if delta >= 7 else pending} if delta >= 3 else {})}
                    for delta in (*range(8), 120)]
-        verify_values(row, {'recipe': 'rbr71:solidification/live_blockdata', 'fluid': 'resourcefulbees_honey', 'time': 3,
+        verify_values(row, {'recipe': 'rbr71:solidification/live_blockdata', 'fluid': 'honey', 'time': 3,
                             'batch_mb': 250, 'start_world_tick': start,
                             'capabilities': {'fill_face': 'up', 'simulate_drain_face': 'north', 'item_handler_down': False},
                             'merge': {'offset': 3, 'command_success_count': 1, 'affected_blocks': 1, 'same_tile': True,
@@ -139,7 +139,7 @@ def verify_evidence(name, row, start, end):
     elif name == 'flow':
         filled = 'resourcefulbees:honey_bucket'
         verify_values(row, {'interaction_boundary': 'placed_tile_direct_server_activation', 'actor': 'unspawned_probe_player',
-                            'tank_setup': 'internal_fill', 'fluid': 'resourcefulbees_honey', 'filled_bucket': filled,
+                            'tank_setup': 'internal_fill', 'fluid': 'honey', 'filled_bucket': filled,
                             'placement': {'blocked': 'FAIL', 'clear': 'SUCCESS', 'roof': 'resourcefulbees:beehouse_top', 'facing': 'south'},
                             'automation': {'offset': 120, 'remaining_mb': 250,
                                            'ports': dict.fromkeys(('down', 'up', 'north', 'south', 'west', 'east', 'unsided'), False)}}, name)

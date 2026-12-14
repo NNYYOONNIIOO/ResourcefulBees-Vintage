@@ -125,7 +125,7 @@ def _generator(value, stage, label):
         _exact(value[key], fact, f'{label}/{key}')
     _need(type(value['capacity']) is int and AMOUNT <= value['capacity'] <= 2**31 - 1, label + '/capacity: too small')
     fills = value['fills']
-    _fields(fills, ('water', 'lava', 'resourcefulbees_honey'), label + '/fills')
+    _fields(fills, ('water', 'lava', 'honey'), label + '/fills')
     for name in fills:
         accepted = name == 'water' or name == 'lava' and stage in ('startup', 'restored')
         amount = AMOUNT if accepted else 0

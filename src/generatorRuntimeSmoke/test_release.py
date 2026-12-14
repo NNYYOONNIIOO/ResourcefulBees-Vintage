@@ -96,7 +96,7 @@ class SolidificationEvidenceTests(unittest.TestCase):
             return dict(tick=tick, pos=pos, fluid=fluid, mb=mb, item=item, count=count, damage=0)
 
         left, right = '7,96,8', '9,96,8'
-        honey, rainbow = 'resourcefulbees_honey', 'resourcefulbees_rainbow_honey'
+        honey, rainbow = 'honey', 'resourcefulbees_rainbow_honey'
         identity = dict(witness('write'), world_tick=301, status='OBSERVED')
         writer = dict(identity, phase='solidification-write', rows=dict(
             ordinary_loaded=row(100, left, honey, 1000), short_loaded=row(299, right, rainbow, 1000),
