@@ -1,7 +1,0 @@
-{
-  "resourcefulbees:bottle/v1": {"color": "#e7a74e"},
-  "resourcefulbees:fluid/v1": {
-    "rendering": {"color": "#e7a74e"},
-    "attributes": {"supportsBoating": true}
-  }
-}
