@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.centrifuge;
 
+import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
@@ -124,9 +125,9 @@ public final class CentrifugeRecipe {
             JsonElement values = pool.get("pool");
             if (values == null || !values.isJsonArray()) throw new IllegalArgumentException("Expected a " + key + " pool array");
             for (JsonElement value : values.getAsJsonArray()) {
-                JsonObject entry = MachineRecipeData.object(value, key + " pool entry");
+                JsonObject entry = poolEntry(value, key, values.getAsJsonArray().size());
                 double weight = bounded(entry, "weight", 1, 1, item ? 1000 : Double.MAX_VALUE);
-                entries.add(template(entry.get(key), item, weight));
+                entries.add(template(entry.has(key) ? entry.get(key) : entry, item, weight));
                 total += weight;
             }
             if (entries.isEmpty() || !Double.isFinite(total)) throw new IllegalArgumentException("Invalid " + key + " pool");
@@ -135,10 +136,45 @@ public final class CentrifugeRecipe {
         return Collections.unmodifiableList(result);
     }
 
+    // ZS entries use ["mod:item:meta", count, weight] or {"id": "mod:fluid", "amount": mB}.
+    // Keep wrapped 26.3 entries intact, including their components and default weights.
+    private static JsonObject poolEntry(JsonElement value, String key, int size) {
+        if (!value.isJsonArray()) {
+            JsonObject entry = MachineRecipeData.object(value, key + " pool entry");
+            if (!entry.has(key) && !entry.has("id")) throw new IllegalArgumentException("Missing " + key + " output ID");
+            return entry;
+        }
+        JsonArray tuple = value.getAsJsonArray();
+        if (tuple.size() != 3 && !(tuple.size() == 2 && size == 1)) {
+            throw new IllegalArgumentException("Expected [id, quantity, weight] in " + key + " pool (weight optional for a single entry)");
+        }
+        JsonObject entry = new JsonObject();
+        entry.add("id", tuple.get(0));
+        entry.add("item".equals(key) ? "count" : "amount", tuple.get(1));
+        if (tuple.size() == 3) entry.add("weight", tuple.get(2));
+        return entry;
+    }
+
+    private static ResourceLocation outputId(JsonElement value, boolean item) {
+        if (item && value != null && value.isJsonPrimitive() && value.getAsJsonPrimitive().isString()) {
+            String id = value.getAsString();
+            int suffix = id.lastIndexOf(':');
+            if (suffix > id.indexOf(':')) {
+                String meta = id.substring(suffix + 1);
+                if (!meta.matches("[0-9]{1,5}") || Integer.parseInt(meta) >= 32767) {
+                    throw new IllegalArgumentException("Invalid item metadata in " + id);
+                }
+                ResourceLocation base = MachineRecipeData.identifier(new JsonPrimitive(id.substring(0, suffix)), "item output");
+                return new ResourceLocation(base.getResourceDomain(), base.getResourcePath() + "/meta/" + Integer.parseInt(meta));
+            }
+        }
+        return MachineRecipeData.identifier(value, item ? "item output" : "fluid output");
+    }
+
     private static Output template(JsonElement value, boolean item, double weight) {
         String field = item ? "item" : "fluid";
         JsonObject template = value != null && value.isJsonObject() ? value.getAsJsonObject() : null;
-        ResourceLocation id = MachineRecipeData.identifier(template == null ? value : template.get("id"), field + " output");
+        ResourceLocation id = outputId(template == null ? value : template.get("id"), item);
         if (template == null) return new Output(id, item ? 1 : Fluid.BUCKET_VOLUME, weight, null);
         CentrifugeOutputComponents components = null;
         if (template.has("components")) {

@@ -72,9 +72,14 @@ public final class NaturalBeeNests implements IWorldGenerator {
         DimensionType type = world.provider.getDimensionType();
         Placement placement = type == DimensionType.OVERWORLD ? Placement.OVERWORLD : type == DimensionType.NETHER ? Placement.NETHER
                 : type == DimensionType.THE_END ? Placement.END : null;
-        if (placement == null || chunks.getLoadedChunk(chunkX, chunkZ) == null) return;
-
         BeeSpawnRules rules = BeeNaturalSpawns.rulesFor(world);
+        int dimension = world.provider.getDimension();
+        boolean customSurface = placement == null;
+        if (customSurface) {
+            if (rules == null || !rules.hasDimension(dimension)) return;
+            placement = Placement.OVERWORLD;
+        }
+        if (chunks.getLoadedChunk(chunkX, chunkZ) == null) return;
         // FFD wraps Forge generation in its legacy height scope. This generator understands its full height.
         try (FFDHeightHooks.WorldgenHeightScope ignored = FFDHeightHooks.enterExtendedWorldgenHeight()) {
             int minY = FFDHeightHooks.minY(world);
@@ -85,9 +90,10 @@ public final class NaturalBeeNests implements IWorldGenerator {
                 BlockPos origin = new BlockPos((chunkX << 4) + random.nextInt(16), minY, (chunkZ << 4) + random.nextInt(16));
                 Biome biome = LegacyBeeBiomes.biomeAt(world, origin);
                 ResourceLocation biomeId = biome.getRegistryName();
-                LegacyBeeBiomes.Habitat habitat = rules == null ? LegacyBeeBiomes.find(biomeId)
+                LegacyBeeBiomes.Habitat habitat = customSurface ? new LegacyBeeBiomes.Habitat(Region.OVERWORLD)
+                        : rules == null ? LegacyBeeBiomes.find(biomeId)
                         : rules.nestHabitat(biomeId, placement.region);
-                if (habitat == null || habitat.region != placement.region || pool(rules, biomeId).isEmpty()) continue;
+                if (habitat == null || habitat.region != placement.region || pool(rules, biomeId, world).isEmpty()) continue;
 
                 BlockPos pos = placement == Placement.NETHER
                         ? ceilingSite(terrain, random, origin, minY, maxY)
@@ -110,9 +116,12 @@ public final class NaturalBeeNests implements IWorldGenerator {
         }
     }
 
-    private static BeeSpawnRules.Pool pool(@Nullable BeeSpawnRules rules, @Nullable ResourceLocation biome) {
-        return rules == null ? BeeSpawnRules.defaultsAt(biome, DefaultBeeSpawns.catalogRareMask(), BeeContent::isDefined)
-                : rules.pool(biome);
+    private static BeeSpawnRules.Pool pool(@Nullable BeeSpawnRules rules, @Nullable ResourceLocation biome, World world) {
+        if (rules == null) return BeeSpawnRules.defaultsAt(biome, DefaultBeeSpawns.catalogRareMask(), BeeContent::isDefined);
+        DimensionType type = world.provider.getDimensionType();
+        int dimension = world.provider.getDimension();
+        return type != DimensionType.OVERWORLD && type != DimensionType.NETHER && type != DimensionType.THE_END
+                && rules.hasDimension(dimension) ? rules.boundPool(biome, dimension) : rules.nestPool(biome, dimension);
     }
 
     /** First air above the highest non-air block, including leaves and fluids (not MOTION_BLOCKING). */
@@ -172,7 +181,7 @@ public final class NaturalBeeNests implements IWorldGenerator {
         int max = Math.min(WorldGenConfig.hiveMaxBees, HiveTier.ONE.maxBees());
         if (max <= 0) return;
         Biome biome = LegacyBeeBiomes.biomeAt(world, pos);
-        BeeSpawnRules.Pool pool = pool(BeeNaturalSpawns.rulesFor(world), biome.getRegistryName());
+        BeeSpawnRules.Pool pool = pool(BeeNaturalSpawns.rulesFor(world), biome.getRegistryName(), world);
         // The donor resolves the pool first, but even an empty pool still consumes the count draw.
         int count = occupantCount(max, random);
         if (pool.isEmpty()) return;

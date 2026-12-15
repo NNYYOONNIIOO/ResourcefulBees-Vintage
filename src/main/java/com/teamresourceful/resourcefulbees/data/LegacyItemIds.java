@@ -61,7 +61,28 @@ public final class LegacyItemIds {
         return AIR.equals(id) ? ForgeRegistries.ITEMS.containsKey(id) : !resolveItem(id).isEmpty();
     }
 
+    // A legal resource path for pre-flattening IDs: mod:registry_name/meta/number.
+    static int variant(ResourceLocation id) {
+        String path = id.getResourcePath();
+        int split = path.lastIndexOf("/meta/");
+        if (split <= 0) return -1;
+        try {
+            int meta = Integer.parseInt(path.substring(split + 6));
+            return meta >= 0 && meta < 32767 ? meta : -1;
+        } catch (NumberFormatException invalid) { return -1; }
+    }
+
+    static ResourceLocation baseId(ResourceLocation id) {
+        String path = id.getResourcePath();
+        return new ResourceLocation(id.getResourceDomain(), path.substring(0, path.lastIndexOf("/meta/")));
+    }
+
     public static ItemStack resolveItem(ResourceLocation id) {
+        int meta = variant(id);
+        if (meta >= 0) {
+            Item variantItem = ForgeRegistries.ITEMS.getValue(baseId(id));
+            return variantItem == null || variantItem == Items.AIR ? ItemStack.EMPTY : new ItemStack(variantItem, 1, meta);
+        }
         if (id.getResourceDomain().equals("minecraft")) {
             String name = id.getResourcePath();
             switch (name) {

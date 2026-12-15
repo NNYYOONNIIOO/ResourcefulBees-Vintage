@@ -148,7 +148,7 @@ public class BeeModelResourcePackTest {
     }
 
     // Actual Forge 1.12 fallback/priority/reload logic, with only the pack bytes supplied in memory.
-    private static final class Pack implements IResourcePack {
+    static final class Pack implements IResourcePack {
         final String name;
         final Map<ResourceLocation, byte[]> assets = new HashMap<>();
         final Map<ResourceLocation, Integer> opened = new HashMap<>(), closed = new HashMap<>();

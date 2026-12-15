@@ -31,6 +31,21 @@ import static org.junit.Assert.*;
 public class LegacyFlowerDisplayTest {
     @BeforeClass public static void bootstrap() { Bootstrap.register(); }
 
+    @Test public void metadataSelectorsMatchExactBlocksAndKeepTheSameJeiAndProductVariant() {
+        BeeSelector selector = selector("[\"minecraft:wool/meta/3\",\"minecraft:wool/meta/12\"]");
+        for (int i = 0; i < 16; i++) {
+            IBlockState state = Blocks.WOOL.getStateFromMeta(i);
+            assertEquals(i == 3 || i == 12, LegacyBeeIngredients.isFlower(selector, blockAccess(state, null), BlockPos.ORIGIN));
+        }
+        assertFalse(LegacyBeeIngredients.isFlower(selector, blockAccess(Blocks.STONE.getStateFromMeta(3), null), BlockPos.ORIGIN));
+        ResourceLocation id = new ResourceLocation("minecraft:wool/meta/3");
+        IBlockState state = LegacyBeeIngredients.flowerDisplayState(id);
+        assertSame(Blocks.WOOL.getStateFromMeta(3), state);
+        ItemStack product = LegacyItemIds.requireItem(id);
+        assertEquals(3, product.getMetadata());
+        assertTrue(ItemStack.areItemStacksEqual(product, LegacyBeeIngredients.flowerDisplayItems(id, state).get(0)));
+    }
+
     @Test
     public void resolvesPinnedTagsWithoutInventingMissingMembers() {
         Set<ResourceLocation> flowers = LegacyBeeIngredients.flowerBlockIds(selector("\"#minecraft:flowers\""));

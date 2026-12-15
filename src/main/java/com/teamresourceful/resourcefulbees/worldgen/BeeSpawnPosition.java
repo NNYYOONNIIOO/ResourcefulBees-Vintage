@@ -23,9 +23,15 @@ final class BeeSpawnPosition {
     }
 
     private final List<Condition> conditions;
+    @Nullable final Integer dimensionId;
 
     private BeeSpawnPosition(List<Condition> conditions) {
+        this(conditions, null);
+    }
+
+    private BeeSpawnPosition(List<Condition> conditions, @Nullable Integer dimensionId) {
         this.conditions = Collections.unmodifiableList(conditions);
+        this.dimensionId = dimensionId;
     }
 
     static BeeSpawnPosition maximumLight(int max) {
@@ -54,6 +60,8 @@ final class BeeSpawnPosition {
         }
         if (present(json, "structures")) add(conditions,
                 BeeSpawnStructurePredicate.parse(json.get("structures"), locationTags.structures));
+        Integer dimensionId = present(json, "dimensionId")
+                ? BeeSpawnRules.integer(json.get("dimensionId"), "dimensionId", Integer.MIN_VALUE, Integer.MAX_VALUE) : null;
         if (present(json, "dimension")) {
             int dimension = dimension(BeeSpawnRules.location(json.get("dimension"), "spawnPredicate.dimension"));
             conditions.add((world, pos, biome) -> dimension == world.provider.getDimension());
@@ -75,7 +83,7 @@ final class BeeSpawnPosition {
             conditions.add((world, pos, biome) -> sky == (world.provider.hasSkyLight() ? world.canSeeSky(pos)
                     : BeeNaturalSpawns.hasDirectNativeEndSky(world, pos)));
         }
-        return new BeeSpawnPosition(conditions);
+        return new BeeSpawnPosition(conditions, dimensionId);
     }
 
     private static boolean present(JsonObject json, String field) {
@@ -88,6 +96,7 @@ final class BeeSpawnPosition {
     }
 
     boolean matches(World world, BlockPos pos, Biome biome) {
+        if (dimensionId != null && dimensionId != world.provider.getDimension()) return false;
         for (Condition condition : conditions) if (!condition.test(world, pos, biome)) return false;
         return true;
     }

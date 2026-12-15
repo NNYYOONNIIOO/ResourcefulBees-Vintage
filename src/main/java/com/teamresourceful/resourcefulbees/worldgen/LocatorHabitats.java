@@ -41,12 +41,22 @@ public final class LocatorHabitats {
     public static List<ResourceLocation> candidates(WorldServer world) {
         Set<ResourceLocation> ids = new TreeSet<>();
         BiomeProvider provider = world.getBiomeProvider();
+        BeeSpawnRules rules = BeeNaturalSpawns.rulesFor(world);
+        int dimension = world.provider.getDimension();
+        DimensionType type = world.provider.getDimensionType();
+        boolean customSurface = rules != null && rules.hasDimension(dimension) && type != DimensionType.OVERWORLD
+                && type != DimensionType.NETHER && type != DimensionType.THE_END;
         if (world.provider.isNether() && NetherGeneration.source(world) != null) {
             // The legacy fixed-biome provider alone cannot describe FFD's modern Nether.
             for (FFDVerticalBiome biome : new FFDVerticalBiome[]{FFDVerticalBiome.NETHER_WASTES,
                     FFDVerticalBiome.CRIMSON_FOREST, FFDVerticalBiome.WARPED_FOREST,
                     FFDVerticalBiome.SOUL_SAND_VALLEY, FFDVerticalBiome.BASALT_DELTAS}) {
                 add(ids, NetherBiomeSource.legacy(biome));
+            }
+        } else if (customSurface) {
+            for (Biome biome : ForgeRegistries.BIOMES) {
+                if (provider.isFixedBiome() && biome != provider.getFixedBiome()) continue;
+                for (BeeSpawnRules.Row row : rules.boundPool(biome.getRegistryName(), dimension).rows) ids.add(row.species);
             }
         } else if (provider.isFixedBiome()) {
             add(ids, provider.getFixedBiome());
@@ -61,6 +71,7 @@ public final class LocatorHabitats {
                 if (habitat != null && habitat.region == region) add(ids, biome);
             }
         }
+        if (rules != null) ids.removeIf(id -> !rules.allowsDimension(id, dimension));
         return new ArrayList<>(ids);
     }
 

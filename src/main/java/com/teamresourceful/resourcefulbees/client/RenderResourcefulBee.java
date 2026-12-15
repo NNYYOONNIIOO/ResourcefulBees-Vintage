@@ -75,6 +75,16 @@ public final class RenderResourcefulBee extends RenderLiving<EntityResourcefulBe
 
     BeePreviewFrame previewFrame() { return model.previewFrame; }
 
+    @Override
+    public void doRender(EntityResourcefulBee bee, double x, double y, double z, float yaw, float partialTicks) {
+        // Keep damage, base and layer passes on the same uncached geometry during combat.
+        if (bee.hurtTime > 0 || bee.deathTime > 0 || bee.getAnger() > 0 || bee.hasStung()) {
+            model.withImmediatePreview(() -> super.doRender(bee, x, y, z, yaw, partialTicks));
+        } else {
+            super.doRender(bee, x, y, z, yaw, partialTicks);
+        }
+    }
+
     void renderPreview(EntityResourcefulBee bee, float partialTicks) {
         // This is an isolated GUI draw, not a world-manager render pass. Optimizers can
         // batch RenderManager's ModelRenderer calls and read the vanilla ModelBox UVs

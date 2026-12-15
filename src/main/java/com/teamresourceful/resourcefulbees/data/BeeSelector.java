@@ -5,7 +5,9 @@ import net.minecraft.util.ResourceLocation;
 
 import javax.annotation.Nullable;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.LinkedHashSet;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
@@ -13,10 +15,18 @@ import java.util.Set;
 public final class BeeSelector {
     private final Set<ResourceLocation> ids;
     private final ResourceLocation tag;
+    private final Map<ResourceLocation, Integer> blockVariants;
 
     private BeeSelector(Set<ResourceLocation> ids, @Nullable ResourceLocation tag) {
         this.ids = Collections.unmodifiableSet(ids);
         this.tag = tag;
+        // Flower searches visit many positions. Parse the legacy suffix just once per selector.
+        Map<ResourceLocation, Integer> masks = new HashMap<>();
+        for (ResourceLocation id : ids) {
+            int meta = LegacyItemIds.variant(id);
+            if (meta >= 0 && meta < 16) masks.merge(LegacyItemIds.baseId(id), 1 << meta, (a, b) -> a | b);
+        }
+        blockVariants = masks.isEmpty() ? Collections.emptyMap() : Collections.unmodifiableMap(masks);
     }
 
     public static BeeSelector read(@Nullable JsonElement value, @Nullable String defaultId) {
@@ -55,6 +65,7 @@ public final class BeeSelector {
         return value.getAsString();
     }
 
+    int blockVariantMask(ResourceLocation id) { return blockVariants.getOrDefault(id, 0); }
     public Set<ResourceLocation> ids() { return ids; }
     public Optional<ResourceLocation> tag() { return Optional.ofNullable(tag); }
     public boolean isEmpty() { return ids.isEmpty() && tag == null; }

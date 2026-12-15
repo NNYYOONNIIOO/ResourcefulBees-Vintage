@@ -75,6 +75,7 @@ public final class BeeSpawnRules {
 
     private final Map<ResourceLocation, Pool> pools;
     private final Map<ResourceLocation, BeeSpawnPosition> positions;
+    private final Map<Integer, Map<ResourceLocation, Pool>> dimensionPools = new HashMap<>();
     private final Map<ResourceLocation, Class<? extends EntityLiving>> types;
     private final Map<ResourceLocation, Set<ResourceLocation>> tags;
     final boolean changesPools;
@@ -86,6 +87,19 @@ public final class BeeSpawnRules {
         this.types = Collections.unmodifiableMap(new HashMap<>(types));
         this.tags = Collections.unmodifiableMap(new HashMap<>(tags));
         this.changesPools = pools.values().stream().anyMatch(pool -> pool.changesDefaults);
+        // Only explicitly dimension-bound rows opt a modded dimension into surface nests.
+        // Do not classify its biomes as overworld or import unrelated default species.
+        pools.forEach((biome, pool) -> {
+            Map<Integer, List<Row>> indexed = new HashMap<>();
+            for (Row row : pool.rows) {
+                BeeSpawnPosition predicate = positions.get(row.species);
+                if (predicate != null && predicate.dimensionId != null) {
+                    indexed.computeIfAbsent(predicate.dimensionId, ignored -> new ArrayList<>()).add(row);
+                }
+            }
+            indexed.forEach((dimension, rows) -> dimensionPools.computeIfAbsent(dimension, ignored -> new HashMap<>())
+                    .put(biome, new Pool(rows, true)));
+        });
     }
 
     public static Map<ResourceLocation, List<ResourceLocation>> projectedTags(Set<ResourceLocation> registeredBiomes) {
@@ -268,6 +282,29 @@ public final class BeeSpawnRules {
     }
 
     Pool pool(@Nullable ResourceLocation biome) { return pools.getOrDefault(biome, Pool.EMPTY); }
+    boolean hasDimension(int dimension) { return dimensionPools.containsKey(dimension); }
+
+    Pool boundPool(@Nullable ResourceLocation biome, int dimension) {
+        return dimensionPools.getOrDefault(dimension, Collections.emptyMap()).getOrDefault(biome, Pool.EMPTY);
+    }
+
+    boolean allowsDimension(ResourceLocation species, int dimension) {
+        BeeSpawnPosition predicate = positions.get(species);
+        return predicate == null || predicate.dimensionId == null || predicate.dimensionId == dimension;
+    }
+
+    Pool nestPool(@Nullable ResourceLocation biome, int dimension) {
+        Pool pool = pool(biome);
+        if (dimensionPools.isEmpty()) return pool;
+        for (Row row : pool.rows) {
+            if (!allowsDimension(row.species, dimension)) {
+                List<Row> rows = new ArrayList<>(pool.rows);
+                rows.removeIf(r -> !allowsDimension(r.species, dimension));
+                return rows.isEmpty() ? Pool.EMPTY : new Pool(rows, pool.changesDefaults);
+            }
+        }
+        return pool;
+    }
     @Nullable BeeSpawnPosition position(ResourceLocation species) { return positions.get(species); }
     Class<? extends EntityLiving> type(ResourceLocation species) { return types.get(species); }
 
@@ -283,6 +320,12 @@ public final class BeeSpawnRules {
             Map<ResourceLocation, Set<ResourceLocation>> tags, Set<ResourceLocation> biomes) {
         if (value != null && value.isJsonPrimitive()) {
             String text = string(value, field);
+            if (text.endsWith(":*")) {
+                String namespace = text.substring(0, text.length() - 2);
+                Set<ResourceLocation> selected = new HashSet<>();
+                for (ResourceLocation biome : biomes) if (namespace.equals(biome.getResourceDomain())) selected.add(biome);
+                return selected;
+            }
             if (text.startsWith("#")) {
                 ResourceLocation tag = id(text.substring(1), field);
                 Set<ResourceLocation> resolved = tags.get(tag);

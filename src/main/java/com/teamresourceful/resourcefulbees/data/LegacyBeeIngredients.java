@@ -186,15 +186,18 @@ public final class LegacyBeeIngredients {
     }
 
     public static boolean isVanillaFlower(IBlockAccess world, BlockPos pos) {
-        return isFlower(flowerTags(world).getOrDefault(mc("flowers"), Collections.emptySet()), world, pos);
+        return isFlower(flowerTags(world).getOrDefault(mc("flowers"), Collections.emptySet()), world, pos, world.getBlockState(pos));
     }
 
     public static boolean isFlower(BeeSelector selector, IBlockAccess world, BlockPos pos) {
-        return isFlower(members(selector, flowerTags(world)), world, pos);
+        IBlockState state = world.getBlockState(pos);
+        Block block = state.getBlock();
+        int mask = selector.blockVariantMask(block.getRegistryName());
+        if (mask != 0 && (mask & (1 << block.getMetaFromState(state))) != 0) return true;
+        return isFlower(members(selector, flowerTags(world)), world, pos, state);
     }
 
-    private static boolean isFlower(Set<ResourceLocation> accepted, IBlockAccess world, BlockPos pos) {
-        IBlockState state = world.getBlockState(pos);
+    private static boolean isFlower(Set<ResourceLocation> accepted, IBlockAccess world, BlockPos pos, IBlockState state) {
         Block block = state.getBlock();
         if (block == Blocks.BED) {
             if (accepted.contains(LEGACY_BED)) return true;
@@ -285,6 +288,11 @@ public final class LegacyBeeIngredients {
     /** Invert the pollination aliases to get one representative legacy state, without a world. */
     @Nullable
     public static IBlockState flowerDisplayState(ResourceLocation id) {
+        int meta = LegacyItemIds.variant(id);
+        if (meta >= 0) {
+            Block target = ForgeRegistries.BLOCKS.getValue(LegacyItemIds.baseId(id));
+            return target == null || target == Blocks.AIR || meta > 15 ? null : target.getStateFromMeta(meta);
+        }
         String name = id.getResourcePath();
         boolean vanilla = "minecraft".equals(id.getResourceDomain());
         if (vanilla) {

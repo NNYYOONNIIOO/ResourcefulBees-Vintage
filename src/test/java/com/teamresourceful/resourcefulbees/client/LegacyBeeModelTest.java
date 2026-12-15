@@ -9,6 +9,8 @@ import net.minecraft.client.model.ModelBox;
 import net.minecraft.client.model.ModelRenderer;
 import net.minecraft.client.model.TexturedQuad;
 import net.minecraft.client.renderer.block.model.ModelBlock;
+import net.minecraft.client.resources.SimpleReloadableResourceManager;
+import net.minecraft.client.resources.data.MetadataSerializer;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.Vec3d;
 import org.junit.Test;
@@ -19,6 +21,10 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.Reader;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.DirectoryStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
@@ -31,6 +37,49 @@ import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 public class LegacyBeeModelTest {
+    @Test public void mysticMaterialBeesBakeDistinctBackPiecesInsteadOfEmptyCrystalBones() throws Exception {
+        Set<String> ornaments = new HashSet<>(Arrays.asList("portal", "sapling", "leaf", "sunburst", "billet", "flame",
+                "eldritch_eye", "dense_core", "lantern", "visor", "cut_shield", "cog", "infinity_loop"));
+        int crystals = 0, count = 0;
+        Path configs = Paths.get("mystic-star/config/resourcefulbees/bees/mystic");
+        try (DirectoryStream<Path> files = Files.newDirectoryStream(configs, "*.json")) {
+            for (Path file : files) {
+                String name = file.getFileName().toString().replace(".json", "");
+                String path = "geckolib/models/mystic_" + name + ".geo.json";
+                assertNull(getClass().getResource("/assets/resourcefulbees/" + path));
+                SimpleReloadableResourceManager manager = new SimpleReloadableResourceManager(new MetadataSerializer());
+                BeeModelResourcePackTest.Pack pack = new BeeModelResourcePackTest.Pack("external").put(
+                        new ResourceLocation("resourcefulbees", path), new String(Files.readAllBytes(
+                                Paths.get("mystic-star/resources/resourcefulbees", path)), StandardCharsets.UTF_8));
+                manager.reloadResources(Collections.singletonList(pack));
+                LegacyBeeModel base = new LegacyBeeModel(new ResourceLocation("resourcefulbees", "mystic_" + name),
+                        new ResourceLocation("resourcefulbees", "bee"), Collections.emptySet(), () -> manager);
+                LegacyBeeModel model = base.selectedGeometry();
+                assertTrue(model != base);
+                assertPng("mystic/" + name, model.textureWidth, model.textureHeight);
+                assertPng("mystic/" + name + "_angry", model.textureWidth, model.textureHeight);
+                int backPieces = 0;
+                for (ModelRenderer bone : model.boxList) {
+                    if ("crystals".equals(bone.boxName)) crystals++;
+                    else if (!ornaments.remove(bone.boxName)) continue;
+                    assertTrue(name, visibleCubes(bone) > 3);
+                    backPieces++;
+                }
+                assertEquals(name, 1, backPieces);
+                count++;
+            }
+        }
+        assertEquals(26, count);
+        assertEquals(13, crystals);
+        assertTrue(ornaments.toString(), ornaments.isEmpty());
+        try (InputStream stream = resource("textures/entity/mystic/infinity_glow.png")) {
+            assertNotNull(stream);
+            BufferedImage mask = ImageIO.read(stream);
+            assertTrue((mask.getRGB(38, 36) >>> 24) > 0);
+            assertEquals(0, mask.getRGB(0, 0) >>> 24);
+        }
+    }
+
     @Test
     public void mushroomDecorationsDoNotChangeJeiFraming() {
         ResourceLocation fly = new ResourceLocation("resourcefulbees", "bee");
@@ -183,7 +232,10 @@ public class LegacyBeeModelTest {
         }
     }
 
-    private InputStream resource(String path) {
+    private InputStream resource(String path) throws java.io.IOException {
+        if (path.startsWith("textures/entity/mystic/")) {
+            return Files.newInputStream(Paths.get("mystic-star/resources/resourcefulbees", path));
+        }
         return getClass().getResourceAsStream("/assets/resourcefulbees/" + path);
     }
 

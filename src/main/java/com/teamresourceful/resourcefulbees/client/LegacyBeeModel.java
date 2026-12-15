@@ -81,8 +81,19 @@ final class LegacyBeeModel extends ModelBase {
 
     private LegacyBeeModel(ResourceLocation geometry, JsonObject animations, Set<String> replacementBones,
                            Supplier<IResourceManager> resources) {
-        this(firstGeometry(read(geometry.getResourceDomain(), geometry.getResourcePath())), animations, replacementBones,
+        this(bundledOrBase(geometry), animations, replacementBones,
                 geometry, resources);
+    }
+
+    // Pack-only models have no classpath entry. Keep the requested path for PackedGeometry
+    // so it can resolve the active pack on first render and after every resource reload.
+    private static JsonObject bundledOrBase(ResourceLocation geometry) {
+        String domain = geometry.getResourceDomain();
+        String path = geometry.getResourcePath();
+        if (LegacyGeometry.class.getResource("/assets/" + domain + "/" + path) == null) {
+            return firstGeometry(read("resourcefulbees", "geckolib/models/base.geo.json"));
+        }
+        return firstGeometry(read(domain, path));
     }
 
     LegacyBeeModel(JsonObject geometry, JsonObject animations, Set<String> replacementBones) {

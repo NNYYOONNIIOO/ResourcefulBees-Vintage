@@ -130,8 +130,11 @@ public final class BeeTraitRuntime {
     }
 
     private static List<Path> modSources() {
-        return Loader.instance().getActiveModList().stream().map(ModContainer::getSource)
+        List<Path> sources = Loader.instance().getActiveModList().stream().map(ModContainer::getSource)
                 .filter(Objects::nonNull).map(File::toPath).collect(Collectors.toList());
+        Path local = Loader.instance().getConfigDir().toPath().resolve(ResourcefulBees.MOD_ID).resolve("pack");
+        if (java.nio.file.Files.isDirectory(local)) sources.add(local);
+        return sources;
     }
 
     private static BeeSpawnRules spawnRules(LegacyDataPacks.Snapshot resources, CandidateTags tags) throws IOException {

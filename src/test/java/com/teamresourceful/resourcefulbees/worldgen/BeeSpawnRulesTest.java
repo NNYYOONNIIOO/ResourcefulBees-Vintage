@@ -48,6 +48,7 @@ import java.net.Proxy;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -76,6 +77,39 @@ public class BeeSpawnRulesTest {
 
     @Rule public final TemporaryFolder scratch = new TemporaryFolder();
     @BeforeClass public static void bootstrap() { Bootstrap.register(); }
+
+    @Test public void mysticPackKeepsDimensionSpecificSpeciesOutOfOtherNests() throws IOException {
+        Path pack = Paths.get("mystic-star/config/resourcefulbees/pack");
+        Map<ResourceLocation, LegacyDataPacks.Resource> modifiers = LegacyDataPacks.load(
+                Collections.singletonList(pack), scratch.newFolder().toPath(), BeeSpawnRules.MODIFIERS).get(BeeSpawnRules.MODIFIERS);
+        Map<ResourceLocation, Class<? extends EntityLiving>> types = bundled();
+        Set<ResourceLocation> custom = new HashSet<>();
+        for (LegacyDataPacks.Resource resource : modifiers.values()) {
+            ResourceLocation bee = id(resource.object().getAsJsonObject("spawn").get("type").getAsString());
+            custom.add(bee);
+            types.put(bee, EntityPig.class);
+        }
+        Set<ResourceLocation> biomes = new HashSet<>(Biome.REGISTRY.getKeys());
+        ResourceLocation twilight = id("twilightforest:twilight_forest");
+        biomes.add(twilight);
+        BeeSpawnRules rules = BeeSpawnRules.prepare(modifiers, tags(biomes), biomes, types, false, false);
+        assertEquals(18, custom.size());
+        assertEquals(12, rules.boundPool(id("plains"), 0).rows.size());
+        assertEquals(2, rules.boundPool(id("hell"), -1).rows.size());
+        assertEquals(4, rules.boundPool(twilight, 7).rows.size());
+        assertEquals(4, rules.pool(twilight).rows.size());
+        assertTrue(rules.nestPool(twilight, 0).isEmpty());
+        assertTrue(rules.boundPool(id("plains"), 7).isEmpty());
+        assertTrue(rules.boundPool(id("deep_ocean"), 0).isEmpty());
+        assertFalse(rules.hasDimension(1));
+        TestWorld world = new TestWorld(null, Biomes.PLAINS, null, false);
+        for (BeeSpawnRules.Row row : rules.pool(twilight).rows) {
+            world.provider.setDimension(0);
+            assertFalse(rules.position(row.species).matches(world, NEST, Biomes.PLAINS));
+            world.provider.setDimension(7);
+            assertTrue(rules.position(row.species).matches(world, NEST, Biomes.PLAINS));
+        }
+    }
 
     @Test public void noPackMatchesFixedR72RowsAndEveryWeightTicket() throws IOException {
         Map<ResourceLocation, Class<? extends EntityLiving>> types = bundled();
