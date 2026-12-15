@@ -1,7 +1,0 @@
-{
-  "required": true,
-  "package": "rb26.r89survey.mixin",
-  "compatibilityLevel": "JAVA_25",
-  "client": ["OverworldCheckpoint", "NoChunkScheduling", "NoChunkTicks"],
-  "injectors": {"defaultRequire": 1}
-}

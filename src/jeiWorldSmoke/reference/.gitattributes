@@ -1,2 +1,0 @@
-# Empty match columns are significant trailing tabs in the reference TSV.
-flower-domains.tsv text eol=lf whitespace=-blank-at-eol

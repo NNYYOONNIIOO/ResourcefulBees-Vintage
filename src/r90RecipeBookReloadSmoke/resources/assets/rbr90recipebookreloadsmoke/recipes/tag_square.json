@@ -1,6 +1,0 @@
-{
-  "type": "minecraft:crafting_shaped",
-  "pattern": ["TT", "TT"],
-  "key": {"T": {"type": "resourcefulbees:item_tag", "tag": "c:chains"}},
-  "result": {"item": "minecraft:clock"}
-}

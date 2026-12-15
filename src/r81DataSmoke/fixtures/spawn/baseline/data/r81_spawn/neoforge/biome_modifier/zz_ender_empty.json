@@ -1,8 +1,0 @@
-{
-  "neoforge:conditions": [{"type": "neoforge:tag_empty", "tag": "r81_spawn:candidate_only"}],
-  "neoforge:value": {
-    "type": "resourcefulbees:spawns",
-    "whitelist": "#minecraft:is_overworld",
-    "spawn": {"type": "resourcefulbees:ender_bee", "weight": 67, "count": 3}
-  }
-}

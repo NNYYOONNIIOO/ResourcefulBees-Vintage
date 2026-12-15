@@ -1,8 +1,0 @@
-{
-  "neoforge:conditions": [{"type": "neoforge:tag_empty", "registry": "minecraft:worldgen/biome", "tag": "minecraft:is_overworld"}],
-  "neoforge:value": {
-    "type": "resourcefulbees:spawns",
-    "whitelist": "#minecraft:is_overworld",
-    "spawn": {"type": "resourcefulbees:ender_bee", "weight": 83, "count": 6}
-  }
-}

@@ -1,7 +1,0 @@
-{
-  "required": true,
-  "package": "rb26.endscout.mixin",
-  "compatibilityLevel": "JAVA_25",
-  "client": ["EndCacheObserver", "EndHolderObserver"],
-  "injectors": {"defaultRequire": 1}
-}
