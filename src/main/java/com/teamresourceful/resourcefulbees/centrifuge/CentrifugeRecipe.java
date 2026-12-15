@@ -124,8 +124,15 @@ public final class CentrifugeRecipe {
             double total = 0;
             JsonElement values = pool.get("pool");
             if (values == null || !values.isJsonArray()) throw new IllegalArgumentException("Expected a " + key + " pool array");
-            for (JsonElement value : values.getAsJsonArray()) {
-                JsonObject entry = poolEntry(value, key, values.getAsJsonArray().size());
+            JsonArray rows = values.getAsJsonArray();
+            // A flat fluid pool ["mod:fluid", mB] represents one output.
+            if (!item && rows.size() > 0 && rows.get(0).isJsonPrimitive()) {
+                if (rows.size() != 2) throw new IllegalArgumentException("Expected [fluid ID, amount] in fluid pool");
+                rows = new JsonArray();
+                rows.add(values);
+            }
+            for (JsonElement value : rows) {
+                JsonObject entry = poolEntry(value, key, rows.size());
                 double weight = bounded(entry, "weight", 1, 1, item ? 1000 : Double.MAX_VALUE);
                 entries.add(template(entry.has(key) ? entry.get(key) : entry, item, weight));
                 total += weight;
@@ -136,7 +143,7 @@ public final class CentrifugeRecipe {
         return Collections.unmodifiableList(result);
     }
 
-    // ZS entries use ["mod:item:meta", count, weight] or {"id": "mod:fluid", "amount": mB}.
+    // ZS pool entries: ["mod:item:meta", count, weight] or ["mod:fluid", mB, weight].
     // Keep wrapped 26.3 entries intact, including their components and default weights.
     private static JsonObject poolEntry(JsonElement value, String key, int size) {
         if (!value.isJsonArray()) {
