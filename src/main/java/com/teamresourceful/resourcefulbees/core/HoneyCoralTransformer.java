@@ -26,7 +26,7 @@ final class HoneyCoralTransformer {
         MethodNode scan = null;
         for (MethodNode method : coral.methods) {
             if (!"hasWater".equals(method.name) || !SCAN.equals(method.desc)
-                    || (method.access & (Opcodes.ACC_PRIVATE | Opcodes.ACC_STATIC)) != (Opcodes.ACC_PRIVATE | Opcodes.ACC_STATIC)) continue;
+                    || (method.access & Opcodes.ACC_STATIC) == 0) continue;
             scan = method;
             for (AbstractInsnNode instruction : method.instructions.toArray()) {
                 if (!(instruction instanceof MethodInsnNode)) continue;
@@ -46,6 +46,6 @@ final class HoneyCoralTransformer {
     }
 
     private static IllegalStateException unexpected() {
-        return new IllegalStateException("Unexpected FFD solid coral hydration predicate (verified against FFD 1.7.1 / Curse 9983436)");
+        return new IllegalStateException("Unexpected FFD solid coral hydration predicate (expected one containsWater call in static hasWater)");
     }
 }

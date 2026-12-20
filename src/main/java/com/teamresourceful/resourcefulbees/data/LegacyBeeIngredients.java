@@ -64,7 +64,7 @@ public final class LegacyBeeIngredients {
     // Source IDs backed by the shipped FFD dependency. Other 26.3 flowers are not added here.
     private static final String[] FFD_FLOWERS = {"cornflower", "lily_of_the_valley", "wither_rose", "golden_dandelion",
             "flowering_azalea_leaves", "flowering_azalea", "spore_blossom", "pitcher_plant", "mangrove_propagule",
-            "cherry_leaves", "pink_petals", "torchflower"};
+            "cherry_leaves", "pink_petals", "torchflower", "open_eyeblossom", "closed_eyeblossom", "cactus_flower"};
     private static final Set<String> FFD_ID_ALIASES = new LinkedHashSet<>(Arrays.asList(
             "bone_block", "netherite_block", "crimson_fungus", "warped_fungus", "crimson_nylium", "warped_nylium",
             "sweet_berry_bush", "cave_vines",
@@ -83,12 +83,12 @@ public final class LegacyBeeIngredients {
         BLOCK_TAGS.put(mc("beds"), Collections.unmodifiableSet(BED_VARIANTS.keySet()));
         // The pinned block and item tags share this order (expand small_flowers first).
         // Leave unavailable newer vanilla entries out, without aliasing them to different flowers.
-        Set<ResourceLocation> smallFlowers = ids("dandelion");
+        Set<ResourceLocation> smallFlowers = ids("dandelion", "open_eyeblossom");
         smallFlowers.addAll(ids(RED_FLOWERS));
-        smallFlowers.addAll(ids("cornflower", "lily_of_the_valley", "wither_rose", "torchflower", "golden_dandelion"));
+        smallFlowers.addAll(ids("cornflower", "lily_of_the_valley", "wither_rose", "torchflower", "closed_eyeblossom", "golden_dandelion"));
         Set<ResourceLocation> allFlowers = new LinkedHashSet<>(smallFlowers);
         allFlowers.addAll(ids("sunflower", "lilac", "peony", "rose_bush", "pitcher_plant", "flowering_azalea_leaves", "flowering_azalea",
-                "mangrove_propagule", "cherry_leaves", "pink_petals", "chorus_flower", "spore_blossom"));
+                "mangrove_propagule", "cherry_leaves", "pink_petals", "chorus_flower", "spore_blossom", "cactus_flower"));
         ITEM_TAGS.put(SMALL_FLOWERS, Collections.unmodifiableSet(smallFlowers));
         ITEM_TAGS.put(FLOWERS, Collections.unmodifiableSet(allFlowers));
         BLOCK_TAGS.put(SMALL_FLOWERS, ITEM_TAGS.get(SMALL_FLOWERS));

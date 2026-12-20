@@ -3,6 +3,7 @@ package com.teamresourceful.resourcefulbees.core;
 import org.junit.Test;
 import org.objectweb.asm.ClassReader;
 import org.objectweb.asm.ClassWriter;
+import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.AbstractInsnNode;
 import org.objectweb.asm.tree.ClassNode;
 import org.objectweb.asm.tree.MethodInsnNode;
@@ -23,7 +24,20 @@ public class HoneyCoralTransformerTest {
     private static final String HOOK = "com/teamresourceful/resourcefulbees/honey/HoneyCoralHydration";
 
     @Test public void changesOnlyTheSolidCoralPredicateInThePinnedClass() throws IOException {
-        byte[] input = pinnedClass(CORAL);
+        assertPredicateReplacement(pinnedClass(CORAL));
+    }
+
+    @Test public void supportsPublicStaticScanFromFfd181() throws IOException {
+        ClassNode coral = read(pinnedClass(CORAL));
+        for (MethodNode method : coral.methods) {
+            if ("hasWater".equals(method.name)) method.access = (method.access & ~Opcodes.ACC_PRIVATE) | Opcodes.ACC_PUBLIC;
+        }
+        ClassWriter writer = new ClassWriter(0);
+        coral.accept(writer);
+        assertPredicateReplacement(writer.toByteArray());
+    }
+
+    private static void assertPredicateReplacement(byte[] input) {
         ClassNode expected = read(input);
         int replacements = 0;
         for (MethodNode method : expected.methods) {

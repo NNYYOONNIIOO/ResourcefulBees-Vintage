@@ -59,14 +59,17 @@ public class LegacyFlowerDisplayTest {
 
     @Test
     public void flowerFoodTagKeepsTheOrderOfTheRepresentablePinnedEntries() {
-        String[] ordered = {"dandelion", "poppy", "blue_orchid", "allium", "azure_bluet", "red_tulip",
+        String[] ordered = {"dandelion", "open_eyeblossom", "poppy", "blue_orchid", "allium", "azure_bluet", "red_tulip",
                 "orange_tulip", "white_tulip", "pink_tulip", "oxeye_daisy", "cornflower", "lily_of_the_valley",
-                "wither_rose", "torchflower", "golden_dandelion", "sunflower", "lilac", "peony", "rose_bush",
+                "wither_rose", "torchflower", "closed_eyeblossom", "golden_dandelion", "sunflower", "lilac", "peony", "rose_bush",
                 "pitcher_plant", "flowering_azalea_leaves", "flowering_azalea", "mangrove_propagule", "cherry_leaves",
-                "pink_petals", "chorus_flower", "spore_blossom"};
+                "pink_petals", "chorus_flower", "spore_blossom", "cactus_flower"};
         List<ResourceLocation> expected = Arrays.stream(ordered).map(path -> new ResourceLocation("minecraft", path))
                 .collect(Collectors.toList());
         assertEquals(expected, new ArrayList<>(LegacyBeeIngredients.flowerItemIds()));
+        List<ResourceLocation> small = expected.subList(0, expected.indexOf(new ResourceLocation("minecraft:sunflower")));
+        assertEquals(small, new ArrayList<>(LegacyBeeIngredients.smallFlowerItemIds()));
+        assertEquals(new HashSet<>(small), LegacyBeeIngredients.flowerBlockIds(selector("\"#minecraft:small_flowers\"")));
         assertEquals(new HashSet<>(expected), LegacyBeeIngredients.flowerBlockIds(selector("\"#minecraft:flowers\"")));
     }
 
