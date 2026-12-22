@@ -121,7 +121,10 @@ public final class LegacyItemIds {
                     return ffd.isEmpty() ? exact(id) : ffd;
                 default:
                     for (int i = 0; i < DYES.length; i++) {
-                        if (name.equals(DYES[i] + "_dye")) return new ItemStack(Items.DYE, 1, i);
+                        if (name.equals(DYES[i] + "_dye")) {
+                            ItemStack dye = exact(new ResourceLocation(ResourcefulBees.FFD_MOD_ID, name));
+                            return dye.isEmpty() ? new ItemStack(Items.DYE, 1, i) : dye;
+                        }
                     }
                     ItemStack flattened = projectWorkbenchMetadata(name);
                     if (!flattened.isEmpty()) return flattened;
