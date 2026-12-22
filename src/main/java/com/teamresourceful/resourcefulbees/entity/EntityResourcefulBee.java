@@ -7,6 +7,7 @@ import com.teamresourceful.resourcefulbees.data.BeeTraitRuntime;
 import com.teamresourceful.resourcefulbees.data.BeeTraits;
 import com.teamresourceful.resourcefulbees.data.LegacyBeeIngredients;
 import com.teamresourceful.resourcefulbees.logistics.CourierData;
+import com.teamresourceful.resourcefulbees.registry.BeeContent;
 import com.teamresourceful.resourcefulbees.registry.BeekeeperContent;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.Entity;
@@ -24,6 +25,7 @@ import net.minecraft.entity.ai.attributes.RangedAttribute;
 import net.minecraft.entity.passive.EntityAnimal;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.MobEffects;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.datasync.DataParameter;
@@ -37,6 +39,7 @@ import net.minecraft.util.EnumParticleTypes;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.RayTraceResult;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.World;
@@ -665,6 +668,12 @@ public abstract class EntityResourcefulBee extends EntityBee {
     @Override public void setInWeb() {
         // The built-in Spider ability skips cobweb slowdown; Forge 1.12 exposes a state-less web hook.
         if (definition == null || BeeAbilities.first(this, Type.SPIDER) == null) super.setInWeb();
+    }
+
+    @Override
+    public ItemStack getPickedResult(RayTraceResult target) {
+        Item egg = BeeContent.egg(definition.id());
+        return egg == null ? ItemStack.EMPTY : new ItemStack(egg);
     }
 
     public BeeDefinition definition() { return definition; }

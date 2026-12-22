@@ -7,12 +7,15 @@ import com.teamresourceful.resourcefulbees.config.BeeConfig;
 import com.teamresourceful.resourcefulbees.data.BeeDefinition;
 import com.teamresourceful.resourcefulbees.data.BeeSelector;
 import com.teamresourceful.resourcefulbees.data.BundledDefaults;
+import com.teamresourceful.resourcefulbees.item.ItemBeeEgg;
+import com.teamresourceful.resourcefulbees.registry.BeeContent;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.passive.EntityCow;
 import net.minecraft.entity.passive.EntityPig;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Bootstrap;
+import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.pathfinding.PathNavigate;
 import net.minecraft.pathfinding.PathNavigateFlying;
@@ -20,6 +23,7 @@ import net.minecraft.profiler.Profiler;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.RayTraceResult;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.GameType;
 import net.minecraft.world.World;
@@ -68,6 +72,29 @@ public class BeeEntityFlowerTest {
     @After public void restoreGlobals() {
         BeeConfig.manualMode = previousManualMode;
         EntityFlowerTags.bindServerSnapshot(Collections::emptyMap);
+    }
+
+    @Test public void pickBlockReturnsTheDedicatedEggForTheTargetSpecies() throws Exception {
+        EntityResourcefulBee bee = bee(new TestWorld(true), "[]");
+        ResourceLocation id = bee.definition().id();
+        Field field = BeeContent.class.getDeclaredField("EGGS");
+        field.setAccessible(true);
+        @SuppressWarnings("unchecked")
+        Map<ResourceLocation, ItemBeeEgg> eggs = (Map<ResourceLocation, ItemBeeEgg>) field.get(null);
+        ItemBeeEgg egg = new ItemBeeEgg(id);
+        ItemBeeEgg previous = eggs.put(id, egg);
+        try {
+            RayTraceResult hit = new RayTraceResult(bee);
+            ItemStack picked = bee.getPickedResult(hit);
+            assertSame(egg, picked.getItem());
+            assertEquals(1, picked.getCount());
+            assertFalse(picked.hasTagCompound());
+            eggs.remove(id);
+            assertTrue(bee.getPickedResult(hit).isEmpty());
+        } finally {
+            if (previous == null) eggs.remove(id);
+            else eggs.put(id, previous);
+        }
     }
 
     @Test public void selectsARegisteredLiveEntityInRangeAndRequestsItsBlockCenter() {
